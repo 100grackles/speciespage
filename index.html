@@ -748,8 +748,433 @@ button.side-link,button.ql{width:100%;text-align:left}
 @media (max-width:1023px){.callout.id{background:linear-gradient(to bottom,var(--bg-transparent) 33%,var(--id-muted) 100%)}}
 /* mobile: the breadcrumb above the species name shows only "Bird Guide" (no family, no chevron) */
 @media (max-width:1023px){.page-head .eyebrow i,.page-head .eyebrow [data-bind="family"]{display:none!important}}
+/* desktop layout (Figma Landing): 260px sidebar; the content block's right edge lines up with the main navigation,
+   both 20px from the page edge. At 1440 that puts the content at x 337–1420, as in Figma. */
+@media (min-width:1024px){
+  :root{--sidebar-w:260px}
+  .topnav{padding-right:20px}
+  main{padding:0 20px 80px 40px}
+  .wrap{margin:0 0 0 auto}
+}
+@media (min-width:1024px) and (max-width:1279px){main{padding:0 20px 80px 32px}}
+/* similar species: each card is a link plus its own Compare button (Figma chip position: 18px in, 6px on mobile) */
+.sim-item{position:relative;flex-shrink:0;scroll-snap-align:start}
+.sim-compare{position:absolute;top:18px;right:18px;z-index:4}
+@media (max-width:1023px){.sim-compare{top:6px;right:6px;font-size:12.2px;padding:6px 11px 5px;border-radius:15px}}
+/* desktop: the card row bleeds off the right edge of the screen and under the sidebar; the first card starts at the content edge */
+@media (min-width:1024px){
+  .sidebar{z-index:20}
+  #simScroll{margin-left:calc(var(--bleed-l,0px) * -1);margin-right:calc(var(--bleed-r,0px) * -1);padding-left:var(--bleed-l,0px);padding-right:var(--bleed-r,0px);scroll-padding-left:var(--bleed-l,0px)}
+}
+/* ===================== EMAIL PROP (Figma "Email Prop/Desktop" + "Email Prop/Mobile") =====================
+   Icons/yellow-background card, 1px UI/subtle-border-accent, radius 40, Nice Drop Shadow. Two rings centered on the
+   photo in Icons/yellow-foreground: a 268px disc at 5% and a 197px 1px ring at 15%. Light/dark come from the tokens. */
+.email-prop{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:26px;margin:42px 0 24px;padding:60px;
+  background:var(--icons-yellow-background);border:1px solid var(--ui-subtle-border-accent);border-radius:40px;box-shadow:0 4px 14px rgba(0,0,0,.05);color:var(--ui-foreground)}
+.ep-row{display:grid;grid-template-columns:135px 357px 409px;align-items:center;justify-content:center;gap:26px;width:100%}
+.ep-photo{position:relative;width:135px;height:135px}
+.ep-photo::before,.ep-photo::after{content:"";position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none}
+.ep-photo::before{width:268px;height:268px;background:var(--icons-yellow-foreground);opacity:.05}
+.ep-photo::after{width:197px;height:197px;border:1px solid var(--icons-yellow-foreground);opacity:.15}
+.ep-photo img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--ui-subtle-border-ui);background:var(--ui-background-accent);display:block}
+.ep-title{margin:0;font-family:var(--font-serif);font-weight:700;font-size:33px;line-height:42px;letter-spacing:-.165px;color:var(--icons-yellow-foreground);overflow-wrap:break-word}
+.ep-form{display:flex;flex-direction:column;align-items:flex-start;gap:20px;margin:0}
+.ep-fields{display:flex;align-items:center;gap:10px;width:100%;background:var(--ui-focus-background);border:1px solid var(--ui-subtle-border-accent);border-radius:7px}
+.ep-pair{display:contents}
+.ep-field{position:relative;display:flex;flex-direction:column;gap:1px;height:57px;padding:9px 12.83px 0;border-radius:7px;cursor:text;min-width:0}
+.ep-email{width:169px;flex:none}
+.ep-zip{width:66px;flex:none}
+.ep-phone{flex:1 1 0}
+.ep-zip::before,.ep-phone::before{content:"";position:absolute;left:-5.5px;top:7px;width:1px;height:42.6px;background:var(--ui-subtle-border-accent)}
+.ep-field span{font-weight:var(--w-bold);font-size:12px;line-height:normal;color:var(--ui-foreground);white-space:nowrap}
+.ep-field input{width:100%;min-width:0;padding:0;margin:0;border:0;background:transparent;font:inherit;font-weight:var(--w-book);font-size:15.5px;line-height:22px;color:var(--ui-foreground);outline:none;-webkit-appearance:none;appearance:none}
+.ep-field input::placeholder{color:var(--ui-foreground-muted);opacity:1}
+.ep-field:focus-within{outline:3px solid var(--primary-id);outline-offset:-1px}
+.ep-btn{padding:11px 21px 10px;border-radius:20px;background:#feab01;color:rgba(22,27,38,.9);font-weight:var(--w-med);font-size:16px;line-height:normal;letter-spacing:.64px}
+.ep-btn:hover{filter:brightness(.95)}
+.ep-status{margin:0;font-weight:var(--w-med);font-size:15.5px;line-height:22px;color:var(--ui-foreground)}
+.ep-legal{margin:0;max-width:625px;text-align:center;font-weight:var(--w-book);font-size:12.5px;line-height:17px;letter-spacing:.125px;color:var(--ui-foreground-accent)}
+.ep-legal a{font-weight:var(--w-med);color:inherit;text-decoration:underline;text-underline-position:from-font}
+/* narrower desktops: photo + headline on one row, form below */
+@media (min-width:1024px) and (max-width:1279px){
+  .ep-row{grid-template-columns:135px minmax(0,1fr);justify-content:stretch}
+  .ep-form{grid-column:1 / -1}
+  .ep-fields{max-width:520px}
+}
+/* mobile (Figma "Email Prop/Mobile"): 30px padding, everything stacked and left-aligned; email in its own box, zip + phone share one */
+@media (max-width:1023px){
+  .email-prop{align-items:stretch;margin:20px 0;padding:30px}
+  .ep-row{grid-template-columns:minmax(0,1fr);justify-content:stretch}
+  .ep-photo{width:120px;height:120px}
+  .ep-title{font-size:23px;line-height:29px;letter-spacing:-.115px}
+  .ep-fields{flex-direction:column;align-items:stretch;gap:10px;background:none;border:0;border-radius:0}
+  .ep-pair{display:flex;align-items:center;gap:17px;background:var(--ui-focus-background);border:1px solid var(--ui-subtle-border-accent);border-radius:7px}
+  .ep-email{width:auto;background:var(--ui-focus-background);border:1px solid var(--ui-subtle-border-accent);border-radius:7px;height:59px}
+  .ep-zip{width:92px}
+  .ep-zip::before{display:none}
+  .ep-phone::before{left:-9px}
+  .ep-legal{max-width:none;text-align:left}
+}
+/* desktop: the fine print sits in a 102px box, text centered vertically (Figma) */
+@media (min-width:1024px){.ep-legal{min-height:102px;display:flex;align-items:center;justify-content:center}}
+/* the photo's 4px translucent border sits over the card, not over the image's loading color */
+.ep-photo img{background-clip:content-box}
+
+/* ===================== WHERE TO SEE (Figma "Centers Desktop" / mobile "Where to Find the …") ===================== */
+.where-section{padding-top:80px}
+.where-intro{display:flex;flex-direction:column;gap:16px;max-width:557px;padding-bottom:20px}
+.where-intro .h5{margin:0}
+.ws-m{display:none}
+.centers{list-style:none;margin-top:0;margin-bottom:0;padding:6px 42px 14px 0;gap:24px}
+.center{position:relative;display:flex;flex-direction:column;align-items:center;gap:15px;width:227px;padding:30px 25px;overflow:hidden;text-align:center;
+  background:var(--ui-focus-background);border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.center-photo{width:150px;height:150px;flex:none;border-radius:50%;overflow:hidden;background:var(--ui-background-accent)}
+.center-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.center-txt{display:flex;flex-direction:column;align-items:center;gap:15px}
+.center h3{margin:0;width:177px;font-family:var(--font-serif);font-weight:400;font-size:19.3px;line-height:25px;color:var(--ui-foreground);overflow-wrap:break-word}
+.center-loc{margin:0;font-weight:var(--w-med);font-size:12.5px;line-height:15px;letter-spacing:.25px;color:var(--ui-foreground);white-space:nowrap}
+.center-amen{display:flex;gap:15px;height:15px;list-style:none;margin:0;padding:0;font-size:15px;line-height:15px;color:var(--ui-foreground-muted)}
+.center-tag{position:absolute;top:10.31px;right:10px;z-index:1;padding:6px 10px;border-radius:30px;background:var(--icons-green-background);color:var(--icons-green-foreground);
+  font-weight:var(--w-med);font-size:13px;line-height:normal;letter-spacing:.195em;text-transform:uppercase}
+.where-wrap .scroll-next{top:138px}
+@media (min-width:1024px){
+  #centerScroll{margin-left:calc(var(--bleed-l,0px) * -1);margin-right:calc(var(--bleed-r,0px) * -1);padding-left:var(--bleed-l,0px);padding-right:var(--bleed-r,0px);scroll-padding-left:var(--bleed-l,0px)}
+}
+/* mobile: "Where to Find the …", taller cards with a bold sans name and small green caps location */
+@media (max-width:1023px){
+  .where-section{padding-top:40px}
+  .where-intro{gap:10px;padding-bottom:8px}
+  .where-intro .body2{font-size:18px;line-height:29px}
+  .ws-d{display:none}
+  .ws-m{display:inline}
+  .centers{padding:15px var(--pad) 12px}
+  .center{width:258px;height:383px;justify-content:center;padding:15px;border-radius:12.35px}
+  .center-txt{gap:16px}
+  .center h3{width:213px;font-family:var(--font-sans);font-weight:var(--w-bold);font-size:21.6px;line-height:23.92px}
+  .center-loc{font-size:10px;line-height:normal;letter-spacing:.195em;text-transform:uppercase;color:var(--ui-primary)}
+  .center-tag{top:11px}
+}
+/* no sideways page scrolling: the card rows' edge-bleed and any rounding never widen the page.
+   clip (not hidden) keeps the sticky sidebar working */
+html{overflow-x:clip}
+/* scroll arrows sit at the vertical middle of their row's cards (not a fixed offset).
+   Each row has a little more padding below the cards than above, so shift up by half the difference. */
+.sim-wrap .scroll-next{top:calc(50% - 5px);transform:translateY(-50%)}
+.where-wrap .scroll-next{top:calc(50% - 4px);transform:translateY(-50%)}
+/* Email Prop takes the species accent, like the navigation (Figma blue-bird version: Azure 200 at 30% card, Azure foreground text + rings).
+   Card = the sidebar's selected-item tint at 30% over the page; headline + rings = the accent text color. Sign Up stays brand yellow. */
+.email-prop{background:var(--ui-background-muted);background:color-mix(in srgb,var(--side-active) 30%,var(--ui-background))}
+.ep-title{color:var(--orange)}
+.ep-photo::before{background:var(--orange)}
+.ep-photo::after{border-color:var(--orange)}
+
+/* ===================== COMPARE (from the Audubon Bird Guide page, scoped to #cmpBack) ===================== */
+#cmpBack{--paper:var(--ui-background);--stroke:var(--ui-subtle-border-accent);--sand:var(--ui-background-muted);--sky:var(--icons-azure-background);--navy:var(--icons-azure-foreground);--serif:var(--font-serif);--muted:var(--ui-foreground-muted);--wrap:var(--ui-background-accent);--blue:var(--ui-primary-id);--scrim-30:rgba(22,27,38,.35);--s-surface:var(--ui-focus-background);--s-fg:var(--ui-foreground);--s-fg-muted:var(--ui-foreground-muted);--s-fg-accent:var(--ui-foreground-accent);--s-bg:var(--ui-background);--s-bg-muted:var(--ui-background-muted);--s-border:var(--ui-subtle-border-accent);--s-border-ui:var(--ui-subtle-border-ui);--s-primary-id:var(--ui-primary-id);--s-shadow:0 4px 10px var(--scrim-20)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #cmpBack{--scrim-30:rgba(0,0,0,.5)}}
+:root[data-theme="dark"] #cmpBack{--scrim-30:rgba(0,0,0,.5)}
+#cmpBack .sound{position:absolute;top:12px;right:12px;z-index:2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(22,27,38,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff}
+#cmpBack .sound i{font-size:13px}
+/* ---------- compare modal ---------- */
+#cmpBack{position:fixed;inset:0;z-index:70;background:var(--scrim-45);display:none;overflow-y:auto;padding:24px 20px}
+#cmpBack.open{display:flex}
+#cmpBack .modal{margin:auto;width:min(1400px,100%);background:var(--paper);border:1px solid var(--stroke);border-radius:24px;box-shadow:0 10px 40px var(--scrim-30);overflow:visible}
+#cmpBack .modal.is-empty{width:min(681px,100%)}
+#cmpBack .m-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:30px 40px;border-bottom:1px solid var(--stroke)}
+#cmpBack .m-head h2{margin:0;font-size:23px;font-weight:500}
+#cmpBack .m-close .x-svg{width:22px;height:22px}
+#cmpBack .m-close{font-size:25px;color:var(--muted);width:36px;height:36px;display:grid;place-items:center;border-radius:50%}
+#cmpBack .m-close:hover{background:var(--sand)}
+#cmpBack .m-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:76px 40px 70px}
+#cmpBack .m-empty .bird{width:120px;height:120px;border-radius:50%;background:var(--sky);color:var(--navy);display:grid;place-items:center;margin-bottom:22px}
+#cmpBack .m-empty .bird-svg{width:64px;height:54px}
+#cmpBack .m-empty h3{margin:0 0 24px;font-family:var(--serif);font-weight:700;font-size:23px;line-height:28px;max-width:220px}
+#cmpBack .m-body{padding:38px 40px 40px;overflow-x:auto;border-radius:0 0 24px 24px}
+#cmpBack .cmp{display:flex;flex-direction:column;gap:0;min-width:max-content}
+#cmpBack .band{display:flex;gap:25px;padding:30px;border-radius:20px;overflow:clip}
+#cmpBack .band.tint{background:var(--sand)}
+#cmpBack .band+.band{margin-top:38px}
+#cmpBack .band .lab{position:sticky;left:0;z-index:2;width:200px;flex:none;background:inherit}
+/* when the columns scroll sideways, the label's backdrop also covers the band to its left (clipped to the band's rounded shape) */
+#cmpBack .band .lab::before{content:"";position:absolute;top:-30px;bottom:-30px;right:100%;width:400px;background:inherit;pointer-events:none}
+#cmpBack .band .lab::after{content:"";position:absolute;top:-30px;bottom:-30px;left:100%;width:25px;background:inherit;pointer-events:none}
+#cmpBack .band.tint .lab{background:var(--sand)}
+#cmpBack .band:not(.tint) .lab{background:var(--paper)}
+#cmpBack .lab h3{margin:0 0 10px;font-size:16px;font-weight:500}
+#cmpBack .lab p{margin:0;font-size:12px;line-height:16px;max-width:175px}
+#cmpBack .col{width:450px;flex:none;padding-right:30px}
+/* species color rule: 4px, radius 20 (Figma "hr" 65201:77766) */
+#cmpBack .col-bar{height:4px;border-radius:20px;margin-bottom:14px}
+#cmpBack .col-head .who{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#cmpBack .col-head .who img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--wrap);flex:none}
+#cmpBack .col-head .who b{display:block;font-size:18px;font-weight:500;line-height:22px}
+#cmpBack .col-head .who i{display:block;font-family:var(--serif);font-size:15px;color:var(--muted);line-height:18px}
+#cmpBack .col-head .who .x{margin-left:auto;align-self:flex-start;color:var(--muted);width:34px;height:34px;display:grid;place-items:center;border-radius:50%;flex:none}
+#cmpBack .col-head .who .x .x-svg{width:17px;height:17px}
+#cmpBack .col-head .who .x:hover{background:var(--wrap)}
+#cmpBack .gal{position:relative;width:335px;max-width:100%;aspect-ratio:335/222;border-radius:10px;overflow:hidden;background:var(--wrap)}
+#cmpBack .gal::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--ui-subtle-border-accent);pointer-events:none}
+#cmpBack .gal img{width:100%;height:100%;object-fit:cover;display:block}
+#cmpBack .gal button{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgba(22,27,38,.46);color:#fff;display:grid;place-items:center;font-size:12px}
+#cmpBack .gal .prev{left:10px}
+#cmpBack .gal .next{right:10px}
+#cmpBack .cap{margin-top:10px;font-size:12.5px;font-weight:500;color:var(--muted);max-width:335px}
+#cmpBack .desc{font-size:15px;line-height:20px;max-width:400px;margin:0 0 16px}
+#cmpBack .attr h4{display:flex;align-items:center;gap:10px;margin:0;padding:10px 0;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+#cmpBack .attr h4 i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:14px;letter-spacing:0}
+#cmpBack .attr p{margin:0 0 4px;font-size:15px;line-height:19px;max-width:291px}
+#cmpBack .map{width:334px;max-width:100%;aspect-ratio:1;border-radius:10px;outline:1px solid var(--ui-subtle-border-accent);outline-offset:-1px;background:#fff;object-fit:contain;display:block}
+#cmpBack .nomap{width:334px;max-width:100%;aspect-ratio:1;border-radius:10px;border:1px dashed var(--stroke);display:grid;place-items:center;font-size:13px;color:var(--muted);text-align:center;padding:20px}
+#cmpBack .cmp-legend{list-style:none;margin:0;padding:0}
+#cmpBack .cmp-legend li{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px}
+#cmpBack .cmp-legend span{width:15px;height:15px;border-radius:5px;border:1px solid var(--stroke);flex:none}
+#cmpBack .add-col{flex:none;width:333px;padding-top:12px}
+#cmpBack .add{width:50px;height:50px;border-radius:50%;background:var(--blue);color:var(--ui-background);font-size:22px;display:grid;place-items:center}
+#cmpBack .add:hover{filter:brightness(.92)}
+#cmpBack .cmp-note{font-size:12px;color:var(--muted);margin-top:8px}
+#cmpBack .search-pop{position:fixed;z-index:60;padding:6px;background:var(--s-surface);color:var(--s-fg);border:1px solid var(--s-border);border-radius:24px;box-shadow:var(--s-shadow);animation:pop-in .16s ease-out;display:flex;flex-direction:column;overflow:hidden;text-align:left}
+#cmpBack .search-pop[hidden]{display:none}
+@keyframes pop-in{from{opacity:0;transform:translateY(-6px)}}
+#cmpBack .search-field{display:flex;align-items:center;gap:2px;height:50px;padding:0 6px 0 4px;border-radius:25px;background:var(--s-bg);border:1px solid var(--s-border-ui)}
+#cmpBack .search-field:focus-within{outline:3px solid var(--s-primary-id);outline-offset:2px}
+#cmpBack .search-field>svg{width:34px;height:34px;color:var(--s-fg-muted)}
+#cmpBack .search-field input{flex:1;min-width:0;height:100%;padding:0 4px;border:0;background:transparent;color:var(--s-fg);font:inherit;font-weight:var(--w-med);font-size:16px;letter-spacing:.01em;outline:none}
+#cmpBack .search-field input::placeholder{color:var(--s-fg-muted);opacity:1}
+#cmpBack .search-field input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+#cmpBack .search-close{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;color:var(--s-fg-muted);font-size:17px}
+#cmpBack .search-close:hover{background:var(--s-bg-muted);color:var(--s-fg)}
+#cmpBack .search-note{margin:10px 10px 6px;font-weight:var(--w-med);font-size:12.5px;line-height:17px;letter-spacing:.01em;color:var(--s-fg-muted)}
+#cmpBack .search-note:empty{display:none}
+#cmpBack .search-list{list-style:none;margin:6px 0 0;padding:0;flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#cmpBack .search-list:empty{display:none}
+#cmpBack .search-list li{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:16px;cursor:pointer}
+#cmpBack .search-list li[aria-selected="true"]{background:var(--s-bg-muted)}
+#cmpBack .search-list img,#cmpBack .search-list .noimg{width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0;background:var(--s-bg-muted);border:1px solid var(--s-border-ui)}
+#cmpBack .search-list .nm{display:flex;flex-direction:column;gap:2px;min-width:0}
+#cmpBack .search-list b{font-weight:var(--w-med);font-size:16px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cmpBack .search-list em{font-family:var(--font-serif);font-style:italic;font-size:14px;line-height:18px;color:var(--s-fg-accent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cmpBack .search-list small{font-size:12.5px;line-height:16px;color:var(--s-fg-muted)}
+#cmpBack .finder{position:relative;width:min(380px,100%);text-align:left}
+#cmpBack .finder .search-pop{position:absolute;top:calc(100% + 8px);left:0;right:0;max-height:360px;z-index:5}
+#cmpBack .add-col .finder{width:333px}
+#cmpBack .add .plus-svg{width:22px;height:22px}
+#cmpBack .gal button .chev-svg{width:14px;height:14px}
+/* "Add a Species to Compare" pill: UI/primary-id, UI/background text, 7/14/7/15 padding, radius 28, gap 5, 22px plus, Medium 19/24 */
+#cmpBack .add.add-wide{width:auto;height:auto;display:inline-flex;align-items:center;gap:5px;padding:7px 14px 7px 15px;border-radius:28px;
+  font-weight:var(--w-med);font-size:19px;line-height:24px;white-space:nowrap}
+#cmpBack .add.add-wide .plus-svg{width:22px;height:22px}
+@media (max-width:720px){#cmpBack .add.add-wide{font-size:16px;line-height:22px}
+#cmpBack .add.add-wide .plus-svg{width:18px;height:18px}}
+/* ================= Compare on phones — Figma "Compare Mobile" 65266:49652 ================= */
+@media (max-width:720px){#cmpBack{padding:0}
+#cmpBack .modal,#cmpBack .modal.is-empty{width:100%;min-height:100%;min-height:100dvh;border:0;border-radius:0;background:var(--ui-background-muted)}
+#cmpBack .m-head{height:64px;padding:0 20px;border-bottom:1px solid var(--ui-subtle-border-accent);position:sticky;top:0;z-index:6;background:var(--ui-background-muted)}
+#cmpBack .m-head h2{font-size:16px;line-height:27px}
+/* close: 30px UI/background-accent circle with a 17px UI/foreground-muted X (Figma 65271:49779) */
+#cmpBack .m-close{width:30px;height:30px;border-radius:40px;background:var(--ui-background-accent);color:var(--ui-foreground-muted)}
+#cmpBack .m-close:hover{background:var(--ui-background-accent);filter:brightness(.95)}
+#cmpBack .m-close .x-svg{width:13px;height:13px}
+
+}
+#cmpBack .mcmp{position:relative;padding:28px 0 110px;overflow-x:clip}
+#cmpBack .mcmp-find{padding:0 20px 20px}
+#cmpBack .mcmp-find .finder{width:100%}
+#cmpBack .mcmp-swiper{width:330px;max-width:calc(100% - 60px);margin:0 auto;overflow:visible}
+#cmpBack .mcmp-swiper .swiper-wrapper{align-items:flex-start}
+#cmpBack .mcmp-swiper .swiper-slide{height:auto;border-radius:15px}
+#cmpBack .mcmp-hint{margin:18px 0 0;text-align:center;font-size:12.5px;color:var(--ui-foreground-muted)}
+/* card: UI/focus-background, 1px UI/subtle-border-accent, 5px species-color top rule, radius 15, Nice Drop Shadow *//* cards grow to fit the open section; the whole Compare window scrolls, never the inside of a card */
+#cmpBack .mcard{display:flex;flex-direction:column;height:auto;padding-bottom:10px;
+  background:var(--ui-focus-background);border:1px solid var(--ui-subtle-border-accent);border-top:5px solid var(--sp);border-radius:15px;
+  box-shadow:0 4px 10px rgba(101,50,50,.16);overflow:hidden;color:var(--ui-foreground)}
+#cmpBack .mcard-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:20px 20px 8px;flex:none}
+#cmpBack .mcard-head h3{margin:0;font-family:var(--font-serif);font-weight:700;font-size:18px;line-height:27px}
+#cmpBack .mcard-head i{display:block;font-family:var(--font-serif);font-style:italic;font-size:13px;line-height:21px;letter-spacing:.13px;color:var(--ui-foreground-accent)}
+#cmpBack .mcard-head .x{width:30px;height:30px;margin:-2px -6px 0 0;display:grid;place-items:center;border-radius:50%;color:var(--ui-foreground-muted);flex:none}
+#cmpBack .mcard-head .x .x-svg{width:17px;height:17px}
+/* accordion rows: Medium 16, 0.64px tracking, 10/20 padding, 1px UI/subtle-border-ui between rows */
+#cmpBack .msec{display:flex;flex-direction:column;min-height:0;flex:none;border-top:1px solid var(--ui-subtle-border-ui)}
+#cmpBack .msec:first-of-type{border-top-color:transparent}
+#cmpBack .msec-btn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 20px;text-align:left;font-weight:var(--w-med);font-size:16px;line-height:19px;letter-spacing:.64px;color:var(--ui-foreground)}
+#cmpBack .mchev{width:10px;height:5px;color:var(--ui-foreground-muted);transition:transform .2s ease}
+#cmpBack .msec.is-open .mchev{transform:rotate(180deg)}
+#cmpBack .msec-panel{display:none}
+#cmpBack .msec.is-open .msec-panel{display:block;animation:mopen .22s ease-out}
+@keyframes mopen{from{opacity:0}}
+#cmpBack .msec-inner{padding:2px 20px 14px}
+#cmpBack .msec-inner .desc{max-width:none;font-size:14px;line-height:19px;margin:0 0 10px}
+#cmpBack .msec-inner .attr h4{padding:6px 0}
+#cmpBack .msec-inner .attr p{font-size:14px}
+#cmpBack .msec-inner .map{width:100%}
+#cmpBack .mlegend{margin-top:12px;columns:2;column-gap:12px}
+#cmpBack .mlegend li{font-size:11.5px;padding:3px 0;break-inside:avoid}
+#cmpBack .mlegend span{width:12px;height:12px;border-radius:4px}
+#cmpBack .mgal{position:relative;width:100%;aspect-ratio:330/218;background:var(--ui-background-accent);overflow:hidden}
+#cmpBack .mgal img{width:100%;height:100%;object-fit:cover;display:block}
+#cmpBack .mgal button{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgba(22,27,38,.46);color:#fff;display:grid;place-items:center}
+#cmpBack .mgal .prev{left:6px}
+#cmpBack .mgal .next{right:6px}
+#cmpBack .mgal .chev-svg{width:13px;height:13px}
+#cmpBack .mcap{margin:0;padding:10px 20px;font-size:10px;line-height:14px;letter-spacing:.1px;color:var(--ui-foreground)}
+#cmpBack .mrecs{list-style:none;margin:0;padding:0}
+#cmpBack .mrecs li{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px}
+#cmpBack .msound{position:static;flex:none;width:32px;height:32px;background:var(--ui-background-muted);color:var(--ui-foreground-accent);-webkit-backdrop-filter:none;backdrop-filter:none}
+#cmpBack .msound:hover{background:var(--ui-background-accent)}
+#cmpBack .msound[aria-pressed="true"]{background:var(--ui-primary-id);color:var(--ui-background)}
+#cmpBack .mnote{margin:8px 0 0;font-size:13px;line-height:18px;color:var(--ui-foreground-accent)}
+/* "Add Species": UI/primary-id pill, 50px tall, radius 28, Medium 19/24 */
+#cmpBack .madd{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:5;height:50px;display:inline-flex;align-items:center;gap:5px;padding:7px 14px 7px 15px;
+  border-radius:28px;background:var(--ui-primary-id);color:var(--ui-background);font-weight:var(--w-med);font-size:19px;line-height:24px;box-shadow:0 4px 10px var(--scrim-20)}
+#cmpBack .madd .plus-svg{width:22px;height:22px}
+/* if Swiper can't load, cards sit in a native swipeable row */
+#cmpBack .mcmp-swiper.is-fallback{width:100%;max-width:none}
+#cmpBack .mcmp-swiper.is-fallback .swiper-wrapper{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 30px;scrollbar-width:none}
+#cmpBack .mcmp-swiper.is-fallback .swiper-slide{flex:0 0 calc(100% - 60px);scroll-snap-align:center}
+@media (prefers-reduced-motion:reduce){#cmpBack .msec.is-open .msec-panel{animation:none}
+#cmpBack .mchev{transition:none}}
+
+
+#cmpBack .finder .search-pop{position:absolute;top:calc(100% + 8px);left:0;right:0;width:auto;max-height:360px;padding:6px;border-width:1px;border-radius:24px;z-index:5}
+#cmpBack .finder .search-list{max-height:none}
+#cmpBack .search-field{height:50px;margin:0}
+
+/* ===================== IDENTIFICATION (Figma "ID" 65331:53376 · mobile "ID" 65331:54074) =====================
+   Title, four At a Glance callouts, one block per plumage (heading, description, annotated photo, credit),
+   Similar Species, Migration Pattern and the app promo. Same App Colors tokens as the other views. */
+.id-head{display:flex;flex-direction:column;gap:16px;padding-top:36px}
+.id-lockup{display:flex;flex-direction:column;gap:16px}
+.id-title{margin:0;font-family:var(--font-serif);font-weight:700;font-size:41px;line-height:50px;font-variant-numeric:lining-nums proportional-nums}
+.id-sub{margin:0;font-weight:var(--w-bold);font-size:23px;line-height:27px}
+
+/* At a Glance (Figma Infobox): four equal callouts across 990px, 20px apart, 155px tall; they grow if a value wraps */
+.id-traits{display:flex;align-items:stretch;gap:20px;max-width:990px;padding:32px 0 40px}
+.callout.trait{flex:1 1 0;height:auto;min-height:155px;gap:8px;overflow:hidden}
+.trait .v{overflow-wrap:break-word}
+/* Size: the five Bird Guide silhouettes (sparrow, robin, crow, mallard, crane); the species' own sizes at full strength */
+.size-art{position:relative;height:52px;flex:none}
+.size-art svg{position:absolute;bottom:-.32px;width:49px;height:67.32px;color:var(--fg);opacity:.4}
+.size-art svg.on{opacity:1}
+.size-art svg:nth-child(1){left:-14px}
+.size-art svg:nth-child(2){left:10.4px}
+.size-art svg:nth-child(3){left:44.06px}
+.size-art svg:nth-child(4){left:81.68px}
+.size-art svg:nth-child(5){left:129px}
+/* narrower callouts (small desktops, phones) use the mobile frame's tighter row */
+@media (max-width:1279px){
+  .size-art svg{width:38.08px;height:52.32px}
+  .size-art svg:nth-child(2){left:4.97px}
+  .size-art svg:nth-child(3){left:31.13px}
+  .size-art svg:nth-child(4){left:60.36px}
+  .size-art svg:nth-child(5){left:97.14px}
+}
+/* Color: one 30px swatch per plumage color with a 40% ring; swatches shrink to fit when a bird has many colors */
+.swatches{display:flex;gap:9px;flex:none}
+.swatches span{flex:0 1 30px;min-width:0;aspect-ratio:1;border-radius:50%;background:var(--c);border:.73px solid var(--border-strong)}
+/* Tail Shape: the Figma drawing is a long tail, so it shows only for long-tailed birds */
+.tail-art{width:143px;height:49.31px;color:var(--fg);flex:none}
+
+/* plumage blocks: 33px heading, 711px serif description, 990px photo, Book 12.5 credit on the right */
+.id-plumages{display:flex;flex-direction:column;gap:36px;max-width:990px;padding-bottom:96px}
+.plumage{display:flex;flex-direction:column;gap:16px;min-width:0}
+.plumage .body2{max-width:711px}
+.id-fig{margin:0;display:flex;flex-direction:column;gap:10px}
+.id-fig figcaption{text-align:right;font-weight:var(--w-book);font-size:12.5px;line-height:17px;letter-spacing:.01em;color:var(--fg-muted)}
+.id-photo{position:relative;aspect-ratio:990/649;border-radius:16px;overflow:hidden;background:var(--bg-muted);container-type:size;isolation:isolate}
+/* the photo covers the frame like object-fit:cover, and the markers are placed on the photo itself,
+   so a marker stays on its field mark at every frame size */
+.id-stage{position:absolute;left:50%;top:50%;width:max(100cqw,calc(100cqh * var(--r,1.5)));aspect-ratio:var(--r,1.5);transform:translate(-50%,-50%)}
+.id-pins{position:absolute;inset:0;pointer-events:none}
+.id-pins .mark-wrap{pointer-events:auto}
+.id-zoom{display:block;width:100%;height:100%;cursor:zoom-in}
+.id-zoom img{width:100%;height:100%;object-fit:cover}
+.id-zoom:focus-visible{outline:none}
+.id-photo:has(.id-zoom:focus-visible){outline:3px solid var(--primary-id);outline-offset:2px}
+
+/* field-mark markers (Figma "Annotation"): black 15px square in a white 2.77px frame; a white dot shows which one is open */
+.mark-wrap{position:absolute;width:0;height:0;z-index:2}
+.mark-wrap.open{z-index:3}
+.mark{position:absolute;left:-16.5px;top:-16.5px;width:33px;height:33px;display:grid;place-items:center;border-radius:8px}
+.mark::before{content:"";width:20.54px;height:20.54px;border:2.77px solid #fff;border-radius:5.77px;background:#000;box-shadow:0 2.2px 24.4px rgba(0,0,0,.25);transition:transform .15s ease}
+.mark::after{content:"";position:absolute;left:12px;top:12px;width:9px;height:9px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .15s ease}
+.mark:hover::before{transform:scale(1.12)}
+.mark[aria-expanded="true"]::after{transform:scale(1)}
+/* tooltip (Figma "Tooltip"): cream card, 15px padding, radius 8, Medium 15.5/22, arrow under the marker.
+   Bottom Left by default; Bottom Right near the photo's right edge; Top variants near its top edge */
+.tip{position:absolute;left:-21.5px;bottom:21.5px;display:none;width:max-content;max-width:min(350px,calc(100cqw - 40px));padding:15px;border-radius:8px;
+  background:#fff9f0;color:#392a13;font-weight:var(--w-med);font-size:15.5px;line-height:22px;text-align:left;filter:drop-shadow(0 4px 10px rgba(0,0,0,.15))}
+.tip svg{position:absolute;left:15px;bottom:-6.73px;width:12.86px;height:9.73px}
+.mark[aria-expanded="true"]+.tip{display:block;animation:tip-in .16s ease-out}
+@keyframes tip-in{from{opacity:0;transform:translateY(4px)}}
+.mark-wrap.r .tip{left:auto;right:-21.5px}
+.mark-wrap.r .tip svg{left:auto;right:15px}
+.mark-wrap.b .tip{bottom:auto;top:21.5px}
+.mark-wrap.b .tip svg{bottom:auto;top:-6.73px;transform:rotate(180deg)}
+
+/* similar species: same cards and Compare buttons as the landing page; the row bleeds to the screen edge on desktop */
+.id-sim{padding-bottom:80px}
+@media (min-width:1024px){
+  #idSimScroll{margin-left:calc(var(--bleed-l,0px) * -1);margin-right:calc(var(--bleed-r,0px) * -1);padding-left:var(--bleed-l,0px);padding-right:var(--bleed-r,0px);scroll-padding-left:var(--bleed-l,0px)}
+}
+
+/* Migration Pattern (Figma "Frequency"): 40 weekly bars across 990px, month labels, a 2.83px line for today */
+.id-mig .sec-head{margin-bottom:16px}
+.id-place{margin:0;font-weight:var(--w-bold);font-size:23px;line-height:27px}
+.id-chart{position:relative;max-width:990px;margin-top:16px;padding:56.57px 0 14.14px}
+.id-bars{display:flex;align-items:flex-end;justify-content:space-between;height:141.43px}
+.id-bars span{flex:none;width:14.14px;height:calc(var(--h) * 1.8517px);border-radius:17px;background:var(--az300)}
+.id-months{display:flex;justify-content:space-between;margin-top:28.29px}
+.id-months>span{width:45px;text-align:center;font-weight:var(--w-med);font-size:15px;line-height:34.69px;color:var(--fg-accent)}
+.id-months .ms,.m-only{display:none}
+.id-now{position:absolute;left:25.14%;top:5.66px;width:2.83px;height:217.8px;background:var(--fg);border:1px solid var(--surface);border-radius:11.3px}
+.id-loc-m{display:none}
+.promo.promo-id{margin-top:56px;border-radius:16px}
+
+@media (max-width:1023px){
+  .id-head{gap:8px;padding-top:17px}
+  .id-head .eyebrow i,.id-head .eyebrow [data-bind="family"]{display:none!important}
+  .id-lockup{gap:4px}
+  .id-title{font-size:27px;line-height:37px;letter-spacing:-.015em}
+  .id-sub{font-size:19px;line-height:24px;letter-spacing:.02em}
+  /* callouts: a swipeable row of 160px tiles, same fill and border as desktop */
+  .id-traits{gap:10px;max-width:none;overflow-x:auto;margin:0 calc(var(--pad) * -1);padding:24px var(--pad) 4px;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);scrollbar-width:none}
+  .id-traits::-webkit-scrollbar{display:none}
+  .callout.trait{flex:0 0 160px;min-height:158px;gap:0;scroll-snap-align:start}
+  .swatches span{flex-basis:23.05px;border-width:.56px}
+  .tail-art{width:120px;height:44.03px}
+  /* plumage blocks: 8px between heading, text, photo and credit; 28px between blocks */
+  .id-plumages{gap:28px;padding:24px 0 28px}
+  .plumage{gap:8px}
+  .plumage .body2{font-size:18px;line-height:29px;letter-spacing:.01em}
+  .id-photo{aspect-ratio:350/263;border-radius:8px}
+  .id-fig{gap:8px}
+  .id-fig figcaption{text-align:left;color:var(--fg-accent)}
+  .tip{max-width:min(240px,calc(100cqw - 24px));padding:12px}
+  .id-sim{padding-bottom:0}
+  .id-sim .sec-head{margin-bottom:8px}
+  .id-sim .sec-head .btn{display:none}
+  .id-sim .sim-more{margin-top:4px}
+  .id-mig{padding-top:48px}
+  .id-mig .sec-head{margin-bottom:8px}
+  .id-mig .sec-head .btn{display:none}
+  .id-place{font-weight:var(--w-med);font-size:15px;line-height:15px;letter-spacing:.03em}
+  .m-only{display:inline}
+  .id-chart{margin-top:23px;padding:20px 0 5px}
+  .id-bars{height:50px}
+  .id-bars span{width:5px;height:calc(var(--h) * .6546px);border-radius:6px}
+  .id-months{margin-top:10px}
+  .id-months>span{width:12px;font-size:10.4px;line-height:12.27px}
+  .id-months .ml{display:none}
+  .id-months .ms{display:inline}
+  .id-now{top:2px;width:1px;height:77px;border:0;border-radius:4px;background:var(--fg-muted)}
+  .id-loc-m{display:inline-flex;margin-top:28px}
+  .promo.promo-id{margin-top:28px}
+  .promo-id .stores{display:none}
+}
+@media (prefers-reduced-motion:reduce){.mark[aria-expanded="true"]+.tip{animation:none}}
 </style>
 <noscript><style>.is-loading [data-view].on{display:block!important}.api-status.loading{display:none!important}</style></noscript>
+<!-- Swiper (cards effect for Compare on phones), pinned -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.css">
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.js" defer></script>
 </head>
 <body class="view-species is-loading">
 
@@ -780,6 +1205,13 @@ button.side-link,button.ql{width:100%;text-align:left}
   <symbol id="i-chev" viewBox="0 0 6 4"><path opacity="0.5" d="M3.00 4C2.93 4 2.86 3.98 2.80 3.96C2.73 3.93 2.68 3.89 2.62 3.83L0.14 1.01C0.04 0.90 -0.00 0.76 0.00 0.59C0.00 0.42 0.05 0.28 0.15 0.17C0.25 0.06 0.37 0.00 0.53 0.00C0.68 0.00 0.80 0.06 0.90 0.17L3.00 2.55L5.11 0.16C5.21 0.04 5.33 -0.00 5.48 0.00C5.63 0.00 5.75 0.06 5.85 0.17C5.95 0.28 6 0.42 6 0.60C6 0.77 5.95 0.91 5.85 1.02L3.37 3.83C3.32 3.89 3.26 3.93 3.20 3.96C3.14 3.98 3.07 4 3.00 4Z" fill="currentColor"/></symbol>
   <symbol id="i-search" viewBox="0 0 34 34"><path d="M23.96 25.25L18.19 19.47C17.73 19.84 17.20 20.13 16.61 20.34C16.01 20.55 15.38 20.66 14.70 20.66C13.04 20.66 11.63 20.09 10.48 18.93C9.32 17.78 8.75 16.37 8.75 14.70C8.75 13.04 9.32 11.63 10.48 10.47C11.63 9.32 13.04 8.75 14.70 8.75C16.37 8.75 17.78 9.32 18.93 10.47C20.09 11.63 20.66 13.04 20.66 14.70C20.66 15.38 20.55 16.01 20.34 16.61C20.13 17.20 19.84 17.73 19.47 18.19L25.25 23.96L23.96 25.25ZM14.70 18.83C15.85 18.83 16.82 18.43 17.63 17.63C18.43 16.82 18.83 15.85 18.83 14.70C18.83 13.56 18.43 12.58 17.63 11.78C16.82 10.98 15.85 10.58 14.70 10.58C13.56 10.58 12.58 10.98 11.78 11.78C10.98 12.58 10.58 13.56 10.58 14.70C10.58 15.85 10.98 16.82 11.78 17.63C12.58 18.43 13.56 18.83 14.70 18.83Z" fill="currentColor"/></symbol>
   <symbol id="i-loc" viewBox="0 0 8 10"><path d="M4 5C4.27 5 4.51 4.90 4.70 4.70C4.90 4.51 5 4.27 5 4C5 3.72 4.90 3.48 4.70 3.29C4.51 3.09 4.27 3 4 3C3.72 3 3.48 3.09 3.29 3.29C3.09 3.48 3 3.72 3 4C3 4.27 3.09 4.51 3.29 4.70C3.48 4.90 3.72 5 4 5ZM4 10C2.65 8.85 1.65 7.79 0.99 6.81C0.33 5.83 0 4.93 0 4.1C0 2.85 0.40 1.85 1.20 1.11C2.01 0.37 2.94 0 4 0C5.05 0 5.98 0.37 6.79 1.11C7.59 1.85 8 2.85 8 4.1C8 4.93 7.66 5.83 7.00 6.81C6.34 7.79 5.34 8.85 4 10Z" fill="currentColor"/></symbol>
+  <!-- Identification: Size ID silhouettes (Figma "Size ID" 65331:53452) and the long-tail drawing (Figma "Tails" 65331:53483), recolored to currentColor -->
+  <symbol id="i-size-sparrow" viewBox="0 0 49 68"><path fill="currentColor" d="M17.3468 55.349C12.8161 53.4623 13.1383 53.4355 13.4803 53.4425C14.1473 53.4567 14.8144 53.4468 15.4814 53.4468C15.8015 53.4468 16.193 53.562 16.4247 53.4185C16.7455 53.22 17.0437 53.3641 17.3355 53.2821C17.6203 53.2023 17.8902 53.0617 18.1778 53.003C18.4322 52.9515 18.7042 52.9493 18.9643 52.9719C19.2872 53.0002 19.5698 52.9041 19.8426 52.7656C20.3061 52.5296 20.7555 52.266 21.2233 52.0378C21.4211 51.9417 21.6501 51.8527 21.8627 51.8562C22.2012 51.8619 22.3121 51.3651 22.6909 51.5234C23.3508 51.1362 24.0525 50.9327 24.8241 50.8543C25.2255 50.8133 25.6452 50.5645 25.9745 50.2607C26.2896 49.9703 26.5609 49.6043 26.9241 49.4015C27.3502 49.1641 27.8321 48.9281 28.3381 48.9747C28.8051 49.0178 29.2828 49.1309 29.6375 49.4983C29.7484 49.6135 29.8523 49.7399 29.9788 49.8353C30.4402 50.1858 30.4402 50.1787 29.9922 50.631C29.7011 50.9249 29.3768 51.1913 29.1952 51.5814C29.1379 51.7043 28.7239 52.678 28.697 52.8165C28.5571 53.5415 28.2179 54.2028 27.7601 54.7392C27.3665 55.1999 26.7348 55.4429 26.161 55.6733C25.6819 55.8662 25.2544 56.2025 24.7111 56.2343C24.5634 56.2428 24.4192 56.3036 24.2708 56.3276C23.9204 56.3855 23.5657 56.423 23.2173 56.4937C22.9778 56.5424 23.0732 56.7706 23.1014 56.8872C23.1735 57.1911 24.0066 57.6228 24.3457 57.6221C24.5281 57.6221 24.6093 57.2702 24.8163 57.5013C24.9139 57.6101 24.9577 57.7662 25.0502 57.8814C25.135 57.9867 25.2509 58.0849 25.1216 58.2065C25.0799 58.246 24.9449 58.1973 24.8566 58.174C24.569 58.0969 24.2829 58.0129 23.9967 57.9316C23.8596 57.8927 23.2922 57.9252 23.2809 57.9909C23.2067 58.4319 23.0237 58.2199 22.8174 58.0984C22.6718 58.0121 22.4944 57.9549 22.3263 57.9401C22.1369 57.9231 22.132 57.8291 22.1214 57.6836C22.1157 57.6037 22.0521 57.4758 21.9906 57.4596C21.5448 57.343 21.5511 56.9529 21.6967 56.7205C21.8677 56.4477 21.7674 56.3446 21.6013 56.2082C21.4056 56.0471 21.1992 55.8973 20.9887 55.7545C20.7597 55.5998 20.4163 55.6281 20.3103 55.2585C20.28 55.1532 20.0122 55.0557 19.8546 55.0578C19.1247 55.0684 18.5177 54.6565 17.8337 54.5102C17.3511 54.4071 16.9476 54.0347 16.4184 54.0651C16.2382 53.8234 15.9782 53.9343 15.7556 53.9315C14.8483 53.9188 13.941 53.9181 13.0337 53.9315C12.802 53.935 12.6409 53.8679 17.344 55.3475C22.2493 57.4193 22.5439 57.6157 22.8583 57.7606C23.0173 57.8341 23.2434 57.8009 23.3268 57.5967C23.353 57.5331 23.2427 57.4158 23.1996 57.3204C23.1594 57.2314 23.136 57.1331 23.0866 57.0505C22.8273 56.618 22.6018 56.5919 22.2337 56.9445C22.1977 56.9791 22.1659 57.0187 17.344 55.3475L17.3468 55.349Z"/><path fill="currentColor" d="M22.4804 59.2112C22.8203 59.2112 23.1602 59.2162 23.5001 59.2098C23.7679 59.2049 23.7707 59.1879 23.6393 58.8763C23.6046 58.7943 23.5884 58.7053 23.5516 58.5781C23.7248 58.6467 23.8689 58.658 23.9311 58.7357C24.4526 59.3815 25.1599 59.4296 25.9032 59.3822C25.9209 59.3808 25.9407 59.4176 26.0021 59.4783C25.8827 59.5002 25.7916 59.5024 25.7124 59.5356C25.6333 59.5688 25.5308 59.6161 25.5005 59.6847C25.3485 60.0267 25.3648 60.0147 25.0581 59.8225C24.6539 59.5695 24.2272 59.3639 23.729 59.3709C23.31 59.3766 22.8917 59.3723 22.4727 59.3723C22.4755 59.3186 22.4776 59.2649 22.4804 59.2112Z"/></symbol>
+  <symbol id="i-size-robin" viewBox="0 0 49 68"><path fill="currentColor" d="M33.4634 45.0884C33.3397 45.0968 33.1729 45.058 33.0995 45.1237C32.8832 45.3166 32.5978 45.3668 32.3766 45.5067C31.8297 45.8543 31.6036 46.4465 31.5506 47.0697C31.5216 47.4166 31.4128 47.8074 31.6976 48.1232C31.7258 49.3598 31.836 50.6295 31.0425 51.6916C30.6539 52.2116 30.3303 52.7819 29.7092 53.1528C28.9863 53.5853 28.3673 54.2021 27.7413 54.7801C27.5675 54.9412 27.3088 54.9858 27.1986 55.255C27.0757 55.5553 26.8305 55.8089 26.8919 56.1686C26.9435 56.4675 26.7612 56.7975 27.0417 57.0731C27.1039 57.1345 27.0509 57.3133 27.0509 57.5189C26.7655 57.054 26.5344 56.6788 26.3055 56.3022C26.28 56.2605 26.2553 56.2117 26.2518 56.1651C26.2376 55.9609 26.326 55.7023 26.0737 55.6054C25.8886 55.5341 25.6695 55.5362 25.4646 55.5305C25.0908 55.5199 24.717 55.5249 24.3432 55.5284C23.8161 55.5327 23.5992 55.7121 23.5292 56.2265C23.5052 56.4046 23.5257 56.589 23.4239 56.7826C23.4042 56.6611 23.3497 56.5332 23.3709 56.4187C23.4444 56.0202 23.0756 55.7863 23.0191 55.4366C23.0134 55.3991 22.8085 55.3391 22.7435 55.3751C22.2432 55.6528 21.6172 55.6153 21.167 56.0287C21.0307 56.1538 20.8123 56.1955 20.6258 56.2591C20.5424 56.2873 20.4449 56.2753 20.3537 56.281C20.37 56.1898 20.3651 56.0873 20.4067 56.0103C20.4668 55.8994 20.5883 55.8174 20.6322 55.703C20.6639 55.6196 20.6124 55.5051 20.5975 55.4041C20.5064 55.4175 20.4082 55.4133 20.3255 55.4465C19.6408 55.7263 19.1377 56.2894 18.4926 56.63C17.8771 56.9551 17.3585 57.4348 16.6773 57.6645C16.0371 57.88 15.4874 57.7627 14.9376 57.437C14.6183 57.2476 14.2876 57.0773 13.9258 56.8787C14.2459 56.4993 14.7313 56.3721 15.1687 56.1785C15.2994 56.1206 15.4478 56.1354 15.5898 56.0287C16.0272 55.7001 16.6257 55.6549 17.0228 55.2324C17.1161 55.1327 17.2857 55.0621 17.4235 55.0557C17.7245 55.0423 17.9407 54.8819 18.1739 54.7293C18.4021 54.5795 18.6459 54.453 18.8854 54.3208C19.1024 54.2014 19.3377 54.1294 19.5581 54.0036C20.033 53.7329 20.3848 53.3422 20.7113 52.95C21.3253 52.2116 21.9146 51.4549 22.5894 50.768C22.8968 50.455 23.1279 50.0643 23.4494 49.7689C24.2931 48.9938 25.1389 48.2158 26.0447 47.517C26.3486 47.2831 26.6983 47.0252 27.0615 46.898C27.4975 46.7446 27.5646 46.4005 27.684 46.0748C27.8282 45.6805 27.9186 45.2749 28.1264 44.894C28.3172 44.5429 28.4882 44.2751 28.9263 44.3132C29.5495 43.8928 30.1713 44.3796 30.7966 44.3252C30.9203 44.3146 31.0906 44.4263 31.1824 44.5316C31.552 44.9527 32.029 44.9788 32.5328 44.9569C32.8225 44.9442 33.1136 44.9548 33.404 44.9548C33.4231 44.9993 33.4422 45.0438 33.4612 45.0891L33.4634 45.0884Z"/><path fill="currentColor" d="M27.6182 58.407C27.9136 58.7581 28.2132 59.1058 28.5022 59.4626C28.6477 59.6428 28.8116 59.7191 29.0498 59.6965C29.4094 59.6626 29.7719 59.6697 30.1422 59.9643C29.6384 59.9961 29.2222 60.0625 28.7587 59.9064C28.4054 59.787 27.927 59.7566 27.6019 59.9035C27.1264 60.1183 26.7992 59.9544 26.4297 59.6909C26.5548 59.6909 26.7293 59.6379 26.7964 59.7C27.0416 59.9269 27.2387 59.8958 27.479 59.6979C27.5645 59.628 27.8266 59.6449 27.8273 59.6195C27.8316 59.3679 27.9531 59.0987 27.751 58.8641C27.6571 58.7546 27.5822 58.6288 27.4988 58.5101C27.5383 58.4755 27.5786 58.4416 27.6182 58.407Z"/><path fill="currentColor" d="M23.6923 56.9851C23.6732 57.3744 23.6993 57.744 23.9113 58.0853C24.0512 58.3107 24.0378 58.6929 24.2194 58.8138C24.425 58.9508 24.7755 58.8555 25.0581 58.8972C25.1987 58.9183 25.3266 59.0201 25.6043 59.1558C24.7826 59.2462 24.1106 59.302 23.4598 59.4907C23.3672 59.5175 23.1651 59.3437 22.98 59.3649C22.9609 59.367 22.9291 59.3027 22.9143 59.2646C22.9108 59.2547 22.9482 59.213 22.9673 59.2123C23.1001 59.2073 23.2337 59.2144 23.3665 59.2088C23.6916 59.1953 23.8732 58.9028 23.7481 58.5544C23.6555 58.2958 23.676 58.021 23.5488 57.7574C23.4471 57.5468 23.5283 57.2479 23.5283 56.9879C23.5827 56.9865 23.6379 56.9865 23.6923 56.9851Z"/></symbol>
+  <symbol id="i-size-crow" viewBox="0 0 49 68"><path fill="currentColor" d="M38.6935 37.3496C37.929 37.6549 37.1425 37.5475 36.3674 37.5948C35.7103 37.6351 35.0637 37.7298 34.567 38.2738C33.7063 39.2157 33.4435 39.143 33.0548 40.4382C33.0117 40.5809 32.9531 40.7265 32.9482 40.8727C32.9333 41.2727 32.8909 41.6818 32.9545 42.0718C33.076 42.8215 32.6726 43.4709 32.6231 44.1825C32.2719 44.5534 32.1306 45.0473 31.8685 45.4713C31.424 46.1913 30.8778 46.8308 30.357 47.4936C30.0348 47.9034 29.6299 48.2221 29.3155 48.6383C28.9806 49.0813 28.5884 49.5215 28.1284 49.819C27.4147 50.2811 26.983 51.0959 26.1315 51.3658C25.6256 51.8745 25.0914 52.3607 24.9275 53.1097C24.8915 53.2743 24.8279 53.4686 24.7099 53.5739C24.3241 53.9187 24.4096 54.3166 24.5297 54.7214C24.6703 55.1956 24.8116 55.6711 24.9833 56.1346C25.2681 56.9013 25.6588 57.6178 26.0312 58.3449C26.1188 58.5152 26.198 58.5519 26.3273 58.6071C26.5046 58.682 26.817 58.7448 26.8304 58.8438C26.8749 59.1879 27.1067 59.0035 27.2494 59.055C27.272 59.0635 27.308 59.0939 27.3045 59.1052C27.2932 59.1441 27.2692 59.2091 27.248 59.2098C26.9357 59.2183 26.966 59.3384 27.1017 59.5546C27.1717 59.6662 26.9145 59.7737 26.7534 59.6663C26.6445 59.5935 26.5788 59.443 26.4651 59.3942C25.8659 59.137 25.302 58.7491 24.5897 58.8883C24.3933 58.9264 24.1827 58.8939 23.975 58.7653C24.199 58.7547 24.4237 58.7519 24.647 58.7314C24.7968 58.718 25.0271 58.7279 25.0766 58.6431C25.1847 58.4565 25.2631 58.2092 25.2377 58.0008C25.2052 57.7323 25.1458 57.444 25.0554 57.1995C24.7643 56.4145 24.4315 55.64 24.0393 54.9009C23.8457 54.5356 23.8414 54.1357 23.6676 53.7711C23.5291 53.4806 23.8047 52.6758 24.0386 52.3381C24.1538 52.1727 24.281 52.013 24.3728 51.8357C24.4286 51.7283 24.4781 51.5686 24.4357 51.476C24.4025 51.4039 24.2251 51.3863 24.1085 51.3665C23.3977 51.2485 22.8367 51.4569 22.3866 52.0533C21.9626 52.6158 21.3507 53.0079 20.9684 53.6283C20.5911 54.2402 20.5197 54.8578 20.6865 55.5291C20.8723 56.2795 21.0532 57.0306 21.251 57.7775C21.3394 58.1117 21.4355 58.4488 21.5782 58.7618C21.6588 58.9377 21.9492 58.9681 21.9817 59.214C22.1802 59.1815 22.3873 59.2811 22.5802 59.101C22.6975 58.9921 22.7342 59.0331 22.6904 59.3002C22.6642 59.4627 22.7264 59.5645 22.9024 59.5313C23.1984 59.4769 23.4556 59.5977 23.7143 59.7002C23.763 59.7199 23.8104 59.8274 23.8012 59.886C23.7934 59.9355 23.7022 60.0097 23.6507 60.0075C23.4761 60.0012 23.2755 60.0867 23.137 59.9015C23.0126 59.7348 22.8974 59.6634 22.7349 59.8789C22.6551 59.9849 22.5144 60.0457 22.4007 60.127C22.2113 59.8577 21.8093 60.1835 21.6319 59.8471C21.5725 59.7341 21.4482 59.6564 21.3542 59.561C21.1514 59.3539 20.9691 59.1123 20.6158 59.207C20.572 59.219 20.466 59.1448 20.4561 59.096C20.4441 59.036 20.5027 58.9024 20.5289 58.9031C20.6893 58.9059 20.7197 58.8402 20.7783 58.689C21.0263 58.0481 20.6836 57.4786 20.5826 56.8879C20.5225 56.536 20.2307 56.2293 20.1381 55.8774C19.9806 55.2761 19.5962 54.7327 19.6471 54.0784C19.6916 53.5117 19.8597 52.998 20.2703 52.5734C20.5381 52.2964 20.7755 51.9876 21.0073 51.6788C21.2277 51.3856 21.1012 50.951 20.7324 50.9023C20.3883 50.857 20.2448 50.4281 19.8223 50.5468C19.5255 50.6302 19.1863 50.5631 18.8663 50.5631C18.4925 50.5631 18.1194 50.5631 17.7456 50.5631C17.3675 50.5631 17.3796 50.5482 16.9464 50.1999C16.7789 50.0656 16.5451 49.9335 16.3444 49.9377C15.8816 49.9483 15.3982 49.7844 14.9538 50.0451C14.9128 50.0692 14.8549 50.0868 14.8096 50.0791C14.1235 49.9646 13.472 50.2607 12.7937 50.2444C12.4877 50.2373 12.1995 50.272 11.8935 50.3864C11.0767 50.6917 10.2245 50.886 9.3681 51.069C9.09464 51.1277 8.82825 51.1955 8.54844 51.199C8.50957 51.199 8.4375 51.1432 8.4375 51.1135C8.43821 51.0422 8.47424 50.9086 8.49403 50.9086C8.82189 50.9128 8.92859 50.4027 9.31439 50.5595C9.69313 50.214 10.1722 50.0649 10.6329 49.8763C10.7015 49.848 10.7665 49.7759 10.799 49.7081C10.8272 49.6487 10.8202 49.5625 10.8018 49.4961C10.794 49.4678 10.7106 49.4353 10.6711 49.4445C10.4775 49.489 10.2895 49.5569 10.0952 49.5979C9.92066 49.6346 9.71998 49.6042 9.56877 49.6798C9.3363 49.7957 9.13209 49.778 8.83744 49.6812C9.02751 49.5802 9.1547 49.5011 9.29178 49.4431C9.56453 49.3279 9.87614 49.2721 10.1086 49.1047C10.3679 48.9167 10.6449 48.8559 10.9346 48.7683C11.5006 48.5973 12.0164 48.2921 12.5683 48.0751C12.8283 47.9727 13.1717 48.1606 13.3505 47.8391C13.9335 47.9557 14.2422 47.495 14.5842 47.1912C15.3318 46.5277 16.2335 46.0698 16.9634 45.4119C17.4947 44.9329 18.243 44.906 18.7066 44.3732C19.3644 44.2962 19.8279 43.7295 20.4971 43.6631C20.6547 43.6476 20.7932 43.4857 20.9507 43.4137C21.6227 43.1035 22.2784 42.7579 22.9935 42.5453C23.2027 42.4831 23.4246 42.3707 23.5722 42.216C24.0054 41.763 24.5834 41.5482 25.1169 41.2917C25.6447 41.0381 26.1577 40.7201 26.7611 40.6184C26.9943 40.5788 27.2331 40.4431 27.4183 40.2891C27.5872 40.1492 27.7066 39.9372 27.8126 39.7379C28.091 39.2143 28.3715 38.6893 28.6117 38.1481C28.8513 37.6075 29.2328 37.1532 29.6031 36.7285C29.9903 36.2855 30.5556 35.9873 31.0721 35.6735C31.3406 35.5103 31.6657 35.3845 31.9752 35.3556C32.9368 35.2658 33.8667 35.3739 34.6595 36.0148C34.8998 36.2091 35.169 36.3385 35.4997 36.3088C35.7018 36.2911 35.8806 36.3349 36.0855 36.4416C36.3625 36.5865 36.7235 36.6161 37.0479 36.6147C37.7057 36.6119 38.2703 36.7723 38.6928 37.3503L38.6935 37.3496Z"/></symbol>
+  <symbol id="i-size-mallard" viewBox="0 0 49 68"><path fill="currentColor" d="M15.3597 56.9909C15.7639 56.7676 15.8359 56.384 15.8027 55.9261C15.7681 55.4484 15.7709 54.9644 15.8055 54.486C15.8218 54.2542 15.6981 54.1002 15.6374 53.9101C15.5469 53.6275 15.3258 53.8169 15.171 53.7681C14.5075 53.5597 13.8772 53.2608 13.283 52.9174C12.351 52.3789 11.5299 51.661 10.5647 51.1657C10.3612 51.0611 10.229 50.8251 10.0474 50.6689C9.90753 50.5488 9.73442 50.5071 9.64114 50.2888C9.56483 50.11 9.25181 50.0464 9.11826 49.874C8.984 49.7009 8.93101 49.525 8.67522 49.4126C8.37915 49.2826 8.1594 48.9604 7.92975 48.7011C7.33479 48.0298 6.51513 47.7683 5.72656 47.4306C5.75765 47.3953 5.79581 47.309 5.85304 47.2928C6.5222 47.1077 7.12634 46.7466 7.79267 46.5622C8.73952 46.3007 9.57614 45.816 10.3887 45.2945C10.6728 45.1122 10.9703 45.0225 11.2692 44.8995C11.7256 44.713 12.151 44.4515 12.594 44.2318C13.6794 43.6934 14.8241 43.3019 15.9476 42.856C17.0527 42.4172 18.1847 42.0689 19.3054 41.6831C19.3753 41.6591 19.4403 41.594 19.5067 41.5948C19.9222 41.599 20.2889 41.5262 20.6769 41.3135C21.0118 41.1305 21.4661 41.1298 21.8703 41.1178C22.7239 41.0916 23.5789 41.0945 24.4325 41.1171C24.7851 41.1263 25.1362 41.2125 25.4874 41.2711C25.8125 41.3255 26.1297 41.2125 26.4781 41.4011C26.7586 41.5524 27.1663 41.4895 27.5224 41.5615C28.0397 41.6654 28.5583 41.7509 29.0671 41.9057C29.373 41.9982 29.3949 41.8576 29.4274 41.4647C29.4924 40.6705 29.1936 39.9159 29.2473 39.1273C29.2776 38.6758 29.2416 38.22 29.255 37.7664C29.284 36.7736 29.4995 35.8225 29.9164 34.9181C29.968 34.8064 30.0153 34.6912 30.0528 34.5739C30.2768 33.8659 30.6986 33.2759 31.1629 32.7113C31.5169 32.2803 31.9882 32.1319 32.5266 32.1369C32.9272 32.1411 33.3293 32.1623 33.7271 32.1326C34.669 32.0634 35.3869 32.4725 36.0639 33.0816C36.5952 33.56 36.9337 34.1486 37.234 34.7661C37.3668 35.0403 37.4615 35.3265 37.6968 35.5342C37.894 35.708 38.0473 35.9228 38.2374 36.1073C38.7984 36.6521 39.4195 37.0294 40.1614 37.2873C40.5501 37.4223 40.8553 37.7989 41.1994 38.0646C41.2588 38.1098 41.3252 38.1458 41.3881 38.1861C41.309 38.2525 41.2383 38.3373 41.1479 38.3797C41.0821 38.4108 40.9832 38.4073 40.9119 38.3825C40.3049 38.1748 39.6767 38.1133 39.0422 38.0575C38.6903 38.0264 38.3236 37.9579 37.9971 37.8681C37.7117 37.7904 37.4149 37.5883 37.1075 37.5205C36.4454 37.3749 35.8314 37.0266 35.1149 37.0937C34.7312 37.1297 34.3673 37.2506 33.985 37.2972C33.5681 37.3488 33.2834 37.7515 33.0806 38.1571C32.7322 38.8524 32.6142 39.5633 32.9477 40.2833C33.094 40.5991 33.3145 40.8945 33.5526 41.151C34.0875 41.7276 34.6782 42.2498 35.1347 42.8998C35.7819 43.822 36.2603 44.8253 36.6228 45.8874C36.5097 46.442 36.8348 46.9579 36.7789 47.5019C36.6532 48.7201 36.2659 49.8337 35.5049 50.8216C35.2852 51.107 34.9333 51.2427 34.7771 51.5437C34.6153 51.8553 34.2973 51.9578 34.0847 52.198C33.8494 52.4637 33.5639 52.7188 33.2495 52.8743C32.5619 53.2148 31.9535 53.7271 31.2003 53.9123C30.7629 54.0197 30.3835 54.2656 29.9199 54.3193C29.5108 54.3666 29.125 54.5871 28.7194 54.6909C28.3527 54.7842 27.9747 54.8436 27.598 54.8817C26.8264 54.9601 26.0527 55.0138 25.2818 55.0774C25.1906 55.3799 25.3447 55.7155 25.0967 55.9805C25.0507 56.0299 25.0917 56.184 25.1242 56.2787C25.3588 56.9591 25.6344 57.6191 25.7658 58.3398C25.8527 58.8175 26.3728 58.9708 26.8003 59.0387C27.7895 59.1962 28.7731 59.4238 29.7892 59.3807C29.9305 59.375 30.0775 59.5043 30.192 59.6909C30.0125 59.6909 29.833 59.6979 29.6543 59.6894C29.2904 59.6718 28.9053 59.6548 28.636 59.9269C28.4163 60.1494 28.1669 59.7106 27.9973 60.0117C27.5408 59.9339 27.0646 60.16 26.6095 59.8746C26.4555 59.7785 26.105 59.7636 25.9983 59.8682C25.6733 60.189 25.404 59.9262 25.1645 59.8244C24.8373 59.6852 24.5293 59.5488 24.1654 59.5227C23.8566 59.5008 23.793 59.3029 23.9682 59.0153C24.0212 58.9284 24.1004 58.8571 24.1611 58.7744C24.3448 58.5243 24.4699 58.2621 24.453 57.9321C24.4296 57.4799 24.4049 57.0199 24.4593 56.5726C24.5123 56.1395 24.2714 55.7742 24.2749 55.3566C24.2763 55.1785 24.1209 55.0555 23.8969 55.0407C23.357 55.0032 22.796 55.016 22.2893 54.8598C21.9268 54.7482 21.5326 54.8217 21.192 54.6104C21.0747 54.5376 20.8874 54.568 20.732 54.5666C20.0911 54.563 19.4495 54.5411 18.8107 54.5729C18.3105 54.5977 17.8603 54.4231 17.3905 54.3207C17.1976 54.2783 17.0004 54.2578 16.7955 54.226C16.6605 54.7821 16.8874 55.2322 17.0096 55.6858C17.1297 56.131 17.271 56.5578 17.2435 57.0319C17.2159 57.511 17.3558 57.8445 17.6773 58.2904C18.0978 58.874 18.8595 59.2704 19.5357 59.3849C20.0939 59.4796 20.6479 59.5637 21.2231 59.5764C20.9263 59.7799 20.5553 59.6082 20.2571 59.8449C19.4954 60.449 18.644 60.107 17.8201 60.0124C17.4859 59.6654 16.9764 59.5276 16.7489 59.0415C16.5178 58.5483 16.2408 58.0727 15.9483 57.6127C15.8063 57.3895 15.5823 57.2185 15.3604 56.9881L15.3597 56.9909Z"/></symbol>
+  <symbol id="i-size-heron" viewBox="0 0 49 68"><path fill="currentColor" d="M19.8115 44.1945C19.3487 44.0666 19.0088 44.2807 18.6718 44.4263C17.8104 44.7972 16.9371 45.1548 16.1216 45.6126C15.2758 46.0875 14.423 46.5546 13.5899 47.0577C12.7674 47.5551 12.0354 48.1698 11.2228 48.6758C10.8313 48.9196 10.5056 49.27 10.1501 49.5718C9.76998 49.8947 9.56224 50.3207 9.39336 50.78C9.151 51.4421 8.61963 51.6774 7.95684 51.6852C7.53005 51.6901 7.10256 51.6923 6.67506 51.6845C6.20305 51.676 5.77979 51.8562 5.40671 52.0957C5.15162 52.2597 4.8923 52.4003 4.62803 52.5416C4.50862 52.6052 4.43796 52.7055 4.29169 52.5932C4.1221 52.4632 4.05215 52.2865 4.11857 52.1085C4.21326 51.8555 4.31783 51.5757 4.50226 51.3927C4.91915 50.9786 5.00041 50.4112 5.20533 49.9159C5.41943 49.3986 5.67592 48.8856 5.74164 48.2871C5.8017 47.7395 6.15783 47.2315 6.28926 46.6839C6.40019 46.2217 6.50124 45.7526 6.68778 45.3251C6.87786 44.8905 7.05451 44.439 7.12375 43.9917C7.17887 43.6363 7.57669 43.5077 7.52086 43.0922C7.48695 42.8385 7.71377 42.546 7.8353 42.2761C8.01831 41.8712 8.20203 41.4656 8.40271 41.0699C8.59278 40.6947 8.93054 40.3873 8.91641 39.921C9.28667 39.5323 9.44 39.0144 9.70639 38.5643C9.965 38.129 10.1855 37.6747 10.5515 37.3143C10.5896 37.2769 10.6589 37.2394 10.6603 37.2012C10.6787 36.5399 11.2058 36.1406 11.4955 35.6255C11.793 35.097 12.2141 34.637 12.5914 34.1558C13.0189 33.6096 13.4634 33.0768 13.8916 32.5306C14.9141 31.2262 16.0474 30.0229 17.2374 28.8732C17.5334 28.587 17.8684 28.3397 18.1877 28.0776C18.5071 27.8154 18.7509 27.4847 19.1275 27.2622C19.5183 27.0318 19.8087 26.6375 20.2009 26.369C20.9265 25.8723 21.6452 25.3642 22.4132 24.936C23.3742 24.4011 24.4235 24.0916 25.5039 24.3163C26.3151 24.4852 27.1906 24.5969 27.8534 25.2052C28.4017 25.3141 28.7204 25.8885 29.3295 25.9182C29.4623 25.9246 29.6481 26.104 29.8213 26.044C30.053 25.9634 30.2742 25.8412 30.4826 25.7098C31.4366 25.1099 31.7672 24.1079 32.1495 23.1321C32.5417 22.1329 32.4618 21.0935 32.464 20.0598C32.464 19.9333 32.0831 19.3072 31.9064 19.1716C31.4288 18.8048 30.92 18.4643 30.318 18.3738C29.6142 18.2685 29.0744 17.7251 28.3536 17.6962C27.7396 17.1422 27.0033 16.6921 26.8479 15.7679C26.8083 15.534 26.5673 15.3255 26.5532 15.0973C26.5193 14.5553 26.2932 14.0395 26.3681 13.4813C26.402 13.2276 26.4048 12.9852 26.5278 12.7429C26.6274 12.5464 26.5758 12.2984 26.6253 12.0695C26.7214 11.6208 26.9171 11.1566 26.8401 10.6252C26.4486 10.7602 26.1815 10.9368 25.9434 11.182C25.3216 11.8222 24.685 12.4468 23.9586 13.0156C24.0052 12.9146 24.0335 12.7994 24.1006 12.716C24.3931 12.3528 24.8355 12.1161 25.0036 11.6469C25.559 11.3403 25.8311 10.7531 26.2911 10.3475C26.7511 9.94262 27.1256 9.43386 27.6082 9.06289C28.4801 8.39162 29.3655 7.726 30.4021 7.30911C30.8239 7.13952 31.2458 6.98477 31.7114 6.9876C32.5389 6.99325 33.3684 7.02222 34.1937 6.97912C34.8565 6.9445 35.3759 7.26671 35.8542 7.60871C36.2217 7.87156 36.5948 8.19024 36.799 8.64459C36.9212 8.91733 37.2194 9.02968 37.4844 9.06078C38.0186 9.12366 38.4355 9.47484 38.9619 9.57448C39.436 9.66421 39.867 9.95887 40.332 10.1214C40.9163 10.3263 41.4746 10.6195 42.0504 10.7983C42.6503 10.9841 43.1146 11.4802 43.7717 11.4865C44.6098 12.025 45.5785 12.2878 46.4469 12.7613C46.5006 12.7902 46.5685 12.9103 46.5572 12.9224C46.4999 12.986 46.425 13.0531 46.3452 13.0736C45.9714 13.1668 45.6619 12.9153 45.3128 12.8637C45.192 12.846 45.0782 12.7782 44.9567 12.7598C44.5525 12.6991 44.1017 12.7422 43.7548 12.5712C43.3923 12.3938 43.0164 12.4751 42.6525 12.3274C42.2172 12.1508 41.6993 12.1818 41.2181 12.1147C40.8923 12.0695 40.5673 12.0123 40.2429 11.955C39.9186 11.8978 39.5505 12.1105 39.2664 11.7974C39.2544 11.784 39.2148 11.7953 39.188 11.796C38.6439 11.8024 38.1111 11.748 37.5692 11.6554C36.8039 11.5247 36.0153 11.5077 35.236 11.4816C34.4361 11.4547 33.6334 11.4555 32.8335 11.4816C32.2407 11.5014 31.6464 11.5629 31.0592 11.6476C30.9038 11.6703 30.7568 11.8314 30.6303 11.9536C30.0163 12.5472 29.8806 13.1393 30.2304 13.8904C30.4212 14.3009 30.7985 14.5278 31.221 14.6811C31.8337 14.903 32.4703 15.0316 33.1063 15.1552C33.7267 15.2753 34.1132 15.5361 34.5717 16.047C34.9173 16.4321 35.2275 16.832 35.5179 17.2588C35.797 17.6686 35.8578 18.1406 35.9708 18.5921C36.0203 18.7879 36.0733 18.9751 36.1461 19.1631C36.2181 19.3475 36.2761 19.5418 36.3043 19.7368C36.3305 19.9199 36.2923 20.112 36.3135 20.2965C36.3538 20.6498 36.4386 20.9988 36.464 21.3521C36.4909 21.7238 36.5043 22.1033 36.4633 22.4721C36.3637 23.3773 36.4358 24.3142 36.0005 25.1614C35.9744 26.1153 35.4204 26.8983 35.1335 27.7674C34.9886 28.2062 34.6756 28.5948 34.4114 28.9877C34.0432 29.5332 33.6546 30.0653 33.2624 30.5945C33.1373 30.7634 32.9777 30.9068 32.8286 31.0566C31.7347 32.1526 30.6466 33.2542 29.5414 34.3388C28.9309 34.938 28.4674 35.6432 27.9608 36.3229C27.6103 36.7928 27.3884 37.3242 27.0591 37.7997C26.7482 38.2491 26.5087 38.7473 26.2112 39.2073C26.0042 39.5274 25.7816 39.8468 25.5173 40.1195C24.8673 40.7915 24.2235 41.4677 23.4004 41.9546C23.1177 42.1213 22.8655 42.3785 22.8252 42.8329C22.7637 43.5225 22.3744 44.1606 22.3708 44.8785C22.067 45.2028 22.0585 45.6579 21.8607 46.0288C21.6671 46.392 21.5625 46.7687 21.5646 47.1898C21.5759 49.5392 21.5264 51.8894 21.5872 54.2374C21.619 55.4726 21.8359 56.7014 22.2366 57.8856C22.4592 58.5428 22.5468 59.2416 22.8471 59.8761C22.8782 59.9419 22.8697 60.0401 22.8464 60.1129C22.8202 60.1941 22.7573 60.3248 22.7079 60.3262C22.5962 60.3291 22.445 60.298 22.38 60.221C22.2896 60.1143 22.2203 59.9532 22.2189 59.8147C22.2126 59.3695 21.9836 59.0035 21.8416 58.6064C21.7582 58.3732 21.6911 58.1351 21.6134 57.8998C21.4261 57.3366 21.2403 56.7727 21.046 56.2124C20.8841 55.746 20.788 55.2543 20.4892 54.8388C20.4241 54.7483 20.4503 54.5865 20.4503 54.4572C20.4475 53.309 20.3669 52.153 20.4771 51.016C20.5527 50.2345 20.6022 49.4587 20.6072 48.6772C20.6079 48.5239 20.4326 48.4235 20.2772 48.4871C20.2185 48.5111 20.1493 48.5691 20.133 48.6249C19.9366 49.3174 19.7359 50.0014 19.3621 50.6309C19.2144 50.8797 19.2879 51.2132 19.1954 51.5177C18.9798 52.225 18.8837 54.7059 19.0307 55.4429C19.107 55.8259 19.1431 56.199 19.1727 56.582C19.2024 56.9621 19.2476 57.3451 19.3331 57.7161C19.507 58.4714 19.6681 59.2317 19.8772 59.9758C19.9288 60.1595 19.8645 60.1863 19.7981 60.2641C19.6857 60.3941 19.5522 60.3686 19.4752 60.2386C19.3621 60.0486 19.2279 59.8472 19.1961 59.6366C18.994 58.2976 18.3835 57.0632 18.2061 55.7192C17.8203 55.0868 17.9334 54.3795 17.8733 53.6912C17.7998 52.8461 18.062 52.0604 18.2535 51.2747C18.375 50.7779 18.4195 50.2388 18.6866 49.7767C18.5566 49.3032 18.9636 48.9839 19.0491 48.5585C19.1424 48.0928 19.324 47.6194 19.5607 47.1721C19.7522 46.811 19.7705 46.3412 19.7988 45.9151C19.8362 45.3576 19.808 44.7951 19.808 44.1945H19.8115Z"/></symbol>
+  <symbol id="i-tail" viewBox="0 0 143 49.31"><path fill="currentColor" d="M75.8234 16.3309C76.0352 17.2665 75.654 16.9635 75.3186 17.2001C74.6431 17.6764 73.524 18.1091 72.8486 18.5855C72.5132 18.8221 72.1319 18.5191 72.3437 19.4546C76.2967 20.5242 80.45 20.3178 84.5357 20.2573C85.4496 20.2438 86.2962 19.8442 87.2095 19.8336C101.637 19.666 115.991 19.3334 130.43 19.5457C130.957 19.6989 131.609 19.9124 131.806 20.5013C131.903 20.7932 132.193 26.2195 132.146 26.6525C132.031 27.7016 131.051 28.2835 130.106 28.4358C123.331 29.5276 113.982 27.6599 106.922 28.4767C98.2375 28.0259 89.3395 27.8645 80.6507 27.6819C77.5457 27.6166 75.2937 27.9402 72.3435 28.8558C71.3162 29.8708 76.0104 30.0814 75.4353 31.5872C67.4713 33.6102 59.5305 35.9925 51.4769 37.6637C47.9765 38.3901 43.5623 39.5923 40.0527 39.433C38.822 39.3772 31.9658 38.3247 31.2395 37.8897C30.1091 37.2128 31.3959 35.9605 31.1977 35.4988C30.9739 34.9775 29.196 33.6741 28.6621 32.9664C28.0199 32.1152 27.9096 30.3747 26.7275 29.8372C24.8896 29.0015 21.0261 30.2609 18.99 27.8873C18.3497 27.141 18.3401 25.6573 17.5883 25.3927L10.885 24.5442C10.772 23.5204 10.9027 23.9259 11.4521 23.7532C12.9152 23.2934 17.0497 23.3368 17.8589 22.8003C18.5916 22.3146 18.0582 20.2868 20.9396 19.2661C22.7538 18.6234 25.5477 19.0072 26.728 18.4736C27.9057 17.9412 28.0219 16.1924 28.6621 15.344C29.196 14.6363 30.9739 13.3329 31.1977 12.8115C31.3959 12.3499 30.1091 11.0976 31.2395 10.4207C31.9231 10.0113 38.5047 8.97066 39.6874 8.89886C43.1206 8.69043 47.7055 9.89752 51.1592 10.577C59.4329 12.2049 67.5817 14.5711 75.8234 16.3309Z"/></symbol>
 </svg>
 
 <a class="sr-only" href="#main">Skip to main content</a>
@@ -802,7 +1234,7 @@ button.side-link,button.ql{width:100%;text-align:left}
           <li><a class="side-link" href="#species" data-nav="species"><i class="fa-regular fa-book"></i>Summary</a></li>
           <li><a class="side-link" href="#conservation"><i class="fa-regular fa-globe"></i>Conservation</a></li>
           <li><a class="side-link" href="#gallery" data-nav="gallery"><i class="fa-regular fa-camera"></i>Photos</a></li>
-          <li><a class="side-link" href="#identification"><i class="fa-regular fa-bird"></i>Identification</a></li>
+          <li><a class="side-link" href="#identification" data-nav="identification"><i class="fa-regular fa-bird"></i>Identification</a></li>
           <li data-sound-item><button class="side-link" type="button" data-sound aria-pressed="false"><i class="fa-regular fa-volume" data-sound-icon></i>Sound</button></li>
           <li><a class="side-link" href="#explore"><i class="fa-regular fa-binoculars"></i>Explore</a></li>
         </ul>
@@ -878,7 +1310,7 @@ button.side-link,button.ql{width:100%;text-align:left}
         <button class="slide" type="button" data-src="https://media.audubon.org/nas_birdapi/web_apa_2015_robertbunch_279427_baltimore_oriole_kk-adult-female-and-nestling.jpg?width=1840&amp;auto=webp&amp;quality=80&amp;fit=bounds&amp;disable=upscale" data-cap="Adult female and nestling. Photo: Robert Bunch/Audubon Photography Awards"><img src="https://media.audubon.org/nas_birdapi/web_apa_2015_robertbunch_279427_baltimore_oriole_kk-adult-female-and-nestling.jpg?width=720&amp;auto=webp&amp;quality=80&amp;fit=bounds&amp;disable=upscale" alt="Baltimore Oriole, adult female and nestling" loading="lazy"><span>Adult female and nestling.</span></button>
       </div>
 
-      <div class="glance" id="identification">
+      <div class="glance" id="glance">
         <div>
           <h2 class="h5">At a Glance</h2>
           <p class="body2" id="glanceText">One of the most brilliantly colored songbirds in the east, flaming orange and black, sharing the heraldic colors of the coat of arms of 17th-century Lord Baltimore. Widespread east of the Great Plains, Baltimore Orioles are often very common in open woods and groves in summer. Their bag-shaped hanging nests, artfully woven of plant fibers, are familiar sights in the shade trees in towns. This bird was formerly considered to belong to the same species as the western Bullock’s Oriole, under the combined name of Northern Oriole.</p>
@@ -922,17 +1354,6 @@ button.side-link,button.ql{width:100%;text-align:left}
         </div>
       </section>
 
-      <section class="acc-section" aria-labelledby="behTitle" id="behSection">
-        <h2 class="h5" id="behTitle">Behavior &amp; Ecology</h2>
-        <div class="acc">
-          <details data-field="bird_feeding"><summary><span class="ic c-red"><i class="fa-solid fa-fork"></i></span>Feeding<i class="fa-regular fa-chevron-down chev"></i></summary><div class="panel">Forages by searching for insects among foliage of trees and shrubs. Sometimes flies out to catch insects in midair. Visits flowers for nectar, and will come to sugar-water feeders; also will come to pieces of fruit put out at feeders.</div></details>
-          <details data-field="bird_diet"><summary><span class="ic c-azure"><i class="fa-solid fa-spoon"></i></span>Diet<i class="fa-regular fa-chevron-down chev"></i></summary><div class="panel">Insects, berries, nectar. In summer feeds mostly on insects, especially caterpillars, including hairy types avoided by many birds; also eats beetles, grasshoppers, wasps, bugs, and others, plus spiders and snails.</div></details>
-          <details data-field="bird_habitat"><summary><span class="ic c-green"><i class="fa-solid fa-leaf"></i></span>Habitat<i class="fa-regular fa-chevron-down chev"></i></summary><div class="panel">Open woods, riverside groves, elms, shade trees. Breeds in deciduous or mixed woodland, generally in open woods or edges rather than interior of dense forest. Winters mostly in the tropics.</div></details>
-          <details data-field="bird_eggs"><summary><span class="ic c-yellow"><i class="fa-solid fa-egg"></i></span>Eggs<i class="fa-regular fa-chevron-down chev"></i></summary><div class="panel">4–5, sometimes 3–6. Bluish white to pale gray, with brown and black markings concentrated at larger end. Incubation is by female, about 12–14 days.</div></details>
-          <details data-field="bird_nesting"><summary><span class="ic c-purple"><i class="fa-solid fa-leaf"></i></span>Nesting<i class="fa-regular fa-chevron-down chev"></i></summary><div class="panel">Nest site is in tall deciduous tree, near end of slender drooping branch, usually 20–30′ above the ground. Nest is a hanging pouch, tightly woven of plant fibers, bark strips, grass and string.</div></details>
-        </div>
-      </section>
-
       <section class="ql-section" aria-labelledby="qlTitle" id="conservation">
         <h2 class="h5" id="qlTitle">Quick Links</h2>
         <div class="quicklinks">
@@ -944,8 +1365,27 @@ button.side-link,button.ql{width:100%;text-align:left}
         </div>
       </section>
 
+      <section class="email-prop" id="emailProp" aria-labelledby="epTitle">
+        <div class="ep-row">
+          <div class="ep-photo"><img id="epImg" src="https://media.audubon.org/nas_birdapi_hero/web_h_a1_4302_1_baltimore-oriole_shari_mccollough_kk-adult-male.jpg?width=300&amp;auto=webp&amp;quality=80&amp;fit=bounds&amp;disable=upscale" alt=""></div>
+          <h2 class="ep-title" id="epTitle">Sign Up to Learn More About Birds like the <span id="epName">Baltimore Oriole</span></h2>
+          <form class="ep-form" id="epForm">
+            <div class="ep-fields">
+              <label class="ep-field ep-email"><span>Email</span><input type="email" name="email" required placeholder="birdlover@email.com" autocomplete="email"></label>
+              <div class="ep-pair">
+                <label class="ep-field ep-zip"><span>Zip</span><input type="text" name="zip" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="12345" autocomplete="postal-code" title="5-digit ZIP code"></label>
+                <label class="ep-field ep-phone"><span>Phone (Optional)</span><input type="tel" name="phone" placeholder="123-456-7890" autocomplete="tel"></label>
+              </div>
+            </div>
+            <button class="ep-btn" type="submit">Sign Up</button>
+            <p class="ep-status" id="epStatus" role="status" hidden></p>
+          </form>
+        </div>
+        <p class="ep-legal"><span>This site is protected by reCAPTCHA and the Google <a href="https://policies.google.com/privacy">Privacy Policy</a> and <a href="https://policies.google.com/terms">Terms of Service</a> apply. By submitting my mobile number I agree to receive text messages from Audubon at 42248 about how I can help birds, including donation requests. Message frequency varies. Message and data rates may apply. Text HELP for more information. Text STOP to stop receiving messages. Read our <a href="https://www.audubon.org/privacy-policy">Privacy Policy</a> and <a href="https://www.audubon.org/terms-use">Terms of Use</a>.</span></p>
+      </section>
+
       <section class="sim-section" aria-labelledby="simTitle" id="simSection">
-        <div class="sec-head"><h2 class="h5" id="simTitle">Similar Species</h2><a class="btn btn-outline" href="#">Compare All</a></div>
+        <div class="sec-head"><h2 class="h5" id="simTitle">Similar Species</h2><a class="btn btn-outline" href="#" data-compare-all>Compare All</a></div>
         <div class="sim-wrap">
           <div class="hscroll" id="simScroll">
             <a class="bird-card" href="#"><img src="assets/similar-1.png" alt="" loading="lazy"><div class="top"><span class="btn btn-cream">Compare</span></div><div class="info"><b>Great Horned Owl</b><em>Bubo virginianus</em></div></a>
@@ -955,14 +1395,14 @@ button.side-link,button.ql{width:100%;text-align:left}
           </div>
           <button class="scroll-next" type="button" id="simNext" aria-label="Scroll to more species"><svg class="i"><use href="#i-scroll"/></svg></button>
         </div>
-        <a class="btn btn-outline sim-more" href="#" style="display:none">Compare All</a>
+        <a class="btn btn-outline sim-more" href="#" style="display:none" data-compare-all>Compare All</a>
       </section>
 
       <section class="proj-section" aria-labelledby="projTitle">
         <div class="intro"><h2 class="h5" id="projTitle">Featured Projects</h2><p class="body2" id="projIntro">One of the most brilliantly colored songbirds in the east, flaming orange and black, sharing the heraldic colors of the coat of arms of 17th-century Lord Baltimore.</p></div>
         <div class="projects">
-          <a class="project" href="#"><div class="img"><img src="assets/project-1.png" alt="" loading="lazy"></div><div class="txt"><span class="tag">Project Tag</span><h3>Invasive Species Management</h3><span class="loc">Location, State</span><p>Bird guide mobbing hot duck. Sparrow sighted raptor. Central Park Kaufman, birding near spring migration. Bird guide pigeon milk vocalized near trash bird. Audubon listed raptor. Mud needle trash bird birding she bird guide. Grail bird reported mud needle. Hot duck flying overhead hatch-year bird. Lifer sighted mud needle.</p></div><svg class="i arrow"><use href="#i-arrow"/></svg></a>
-          <a class="project" href="#"><div class="img"><img src="assets/project-2.png" alt="" loading="lazy"></div><div class="txt"><span class="tag">Project Type</span><h3>Timberdoodle</h3><span class="loc">Location, State</span><p>Bird guide mobbing hot duck. Sparrow sighted raptor. Central Park Kaufman, birding near spring migration. Bird guide pigeon milk vocalized near trash bird. Audubon listed raptor. Mud needle trash bird birding she bird guide. Grail bird reported mud needle. Hot duck flying overhead hatch-year bird. Lifer sighted mud needle.</p></div><svg class="i arrow"><use href="#i-arrow"/></svg></a>
+          <a class="project" href="#"><div class="img"><img src="https://media.audubon.org/2025-04/Aud_APA-2021_American-Bittern_A1_15940-1_TS_Photo-Gary-Grossman.jpg?width=640&amp;height=480&amp;auto=webp&amp;quality=80&amp;fit=crop&amp;enable=upscale&amp;precrop=3373,3373,x430,y0,safe" alt="" loading="lazy"></div><div class="txt"><span class="tag">Project Tag</span><h3>Invasive Species Management</h3><span class="loc">Location, State</span><p>Bird guide mobbing hot duck. Sparrow sighted raptor. Central Park Kaufman, birding near spring migration. Bird guide pigeon milk vocalized near trash bird. Audubon listed raptor. Mud needle trash bird birding she bird guide. Grail bird reported mud needle. Hot duck flying overhead hatch-year bird. Lifer sighted mud needle.</p></div><svg class="i arrow"><use href="#i-arrow"/></svg></a>
+          <a class="project" href="#"><div class="img"><img src="https://media.audubon.org/2025-04/Aud_APA-2016_Marsh-Wren_Photo-Craig-Goettsch.jpg?width=640&amp;height=480&amp;auto=webp&amp;quality=80&amp;fit=crop&amp;enable=upscale" alt="" loading="lazy"></div><div class="txt"><span class="tag">Project Type</span><h3>Timberdoodle</h3><span class="loc">Location, State</span><p>Bird guide mobbing hot duck. Sparrow sighted raptor. Central Park Kaufman, birding near spring migration. Bird guide pigeon milk vocalized near trash bird. Audubon listed raptor. Mud needle trash bird birding she bird guide. Grail bird reported mud needle. Hot duck flying overhead hatch-year bird. Lifer sighted mud needle.</p></div><svg class="i arrow"><use href="#i-arrow"/></svg></a>
         </div>
       </section>
 
@@ -976,6 +1416,58 @@ button.side-link,button.ql{width:100%;text-align:left}
             <span class="tag">Bird Questions and Facts</span>
           </div>
         </a>
+      </section>
+
+      <section class="where-section" id="whereToSee" aria-labelledby="whereTitle">
+        <div class="where-intro">
+          <h2 class="h5" id="whereTitle"><span class="ws-d">See the </span><span class="ws-m">Where to Find the </span><span class="ws-name">Baltimore Oriole</span></h2>
+          <p class="body2">These Audubon centers list the <span class="ws-name">Baltimore Oriole</span> among the birds you may see there. Each is a nature center or sanctuary where you can walk the trails, join a bird walk or program, and see birds up close.</p>
+        </div>
+        <div class="sim-wrap where-wrap">
+          <ul class="hscroll centers" id="centerScroll" aria-label="Audubon centers">
+            <li class="center"><span class="center-tag">Closest</span>
+              <div class="center-photo"><img src="https://media.audubon.org/2025-04/Aud_APA-2023_Great-Blue-Heron_P1_26999-6_Photo-Andrew-Garn.jpg?width=300&amp;height=300&amp;auto=webp&amp;quality=80&amp;fit=crop&amp;enable=upscale" alt="" loading="lazy"></div>
+              <div class="center-txt">
+                <h3>Constitution Marsh Center &amp; Sanctuary</h3>
+                <p class="center-loc">Garrison, NY • 150 mi</p>
+                <ul class="center-amen" aria-label="Amenities"><li><i class="fa-solid fa-restroom" aria-hidden="true"></i><span class="sr-only">Restrooms</span></li><li><i class="fa-solid fa-car" aria-hidden="true"></i><span class="sr-only">Parking</span></li><li><i class="fa-solid fa-person-hiking" aria-hidden="true"></i><span class="sr-only">Hiking trails</span></li></ul>
+              </div>
+            </li>
+            <li class="center">
+              <div class="center-photo"><img src="https://media.audubon.org/2025-04/Aud_Montezuma-Burke-Grant_077_Montezuma-Audubon_Photo-Luke-Franke.JPG?width=300&amp;height=300&amp;auto=webp&amp;quality=80&amp;fit=crop&amp;enable=upscale&amp;precrop=1466,1466,x565,y0,safe" alt="" loading="lazy"></div>
+              <div class="center-txt">
+                <h3>Montezuma<br>Center</h3>
+                <p class="center-loc">Savannah, NY • 150 mi</p>
+                <ul class="center-amen" aria-label="Amenities"><li><i class="fa-solid fa-restroom" aria-hidden="true"></i><span class="sr-only">Restrooms</span></li><li><i class="fa-solid fa-car" aria-hidden="true"></i><span class="sr-only">Parking</span></li><li><i class="fa-solid fa-person-hiking" aria-hidden="true"></i><span class="sr-only">Hiking trails</span></li></ul>
+              </div>
+            </li>
+            <li class="center">
+              <div class="center-photo"><img src="https://media.audubon.org/2025-04/Aud_APA-2022_Baltimore-Oriole_A1_20726-0_Photo-Linda-Scher.jpg?width=300&amp;height=300&amp;auto=webp&amp;quality=80&amp;fit=crop&amp;enable=upscale" alt="" loading="lazy"></div>
+              <div class="center-txt">
+                <h3>Theodore Roosevelt Center &amp; Sanctuary</h3>
+                <p class="center-loc">Oyster Bay, NY • 150 mi</p>
+                <ul class="center-amen" aria-label="Amenities"><li><i class="fa-solid fa-restroom" aria-hidden="true"></i><span class="sr-only">Restrooms</span></li><li><i class="fa-solid fa-car" aria-hidden="true"></i><span class="sr-only">Parking</span></li><li><i class="fa-solid fa-person-hiking" aria-hidden="true"></i><span class="sr-only">Hiking trails</span></li></ul>
+              </div>
+            </li>
+            <li class="center">
+              <div class="center-photo"><img src="https://media.audubon.org/2025-04/Aud_APA-2024_American-Redstart_A1_28942-1_Photo-Jean-Hall.jpg?width=300&amp;height=300&amp;auto=webp&amp;quality=80&amp;fit=crop&amp;enable=upscale" alt="" loading="lazy"></div>
+              <div class="center-txt">
+                <h3>Buttercup Farm Sanctuary</h3>
+                <p class="center-loc">Stanfordville, NY • 150 mi</p>
+                <ul class="center-amen" aria-label="Amenities"><li><i class="fa-solid fa-restroom" aria-hidden="true"></i><span class="sr-only">Restrooms</span></li><li><i class="fa-solid fa-car" aria-hidden="true"></i><span class="sr-only">Parking</span></li><li><i class="fa-solid fa-person-hiking" aria-hidden="true"></i><span class="sr-only">Hiking trails</span></li></ul>
+              </div>
+            </li>
+            <li class="center">
+              <div class="center-photo"><img src="https://media.audubon.org/2025-04/Aud_APA-2022_Ovenbird_A1_19251-0_Photo-Scott-Gilbert.jpg?width=300&amp;height=300&amp;auto=webp&amp;quality=80&amp;fit=crop&amp;enable=upscale" alt="" loading="lazy"></div>
+              <div class="center-txt">
+                <h3>Rheinstrom Hill Center &amp; Sanctuary</h3>
+                <p class="center-loc">Columbia County, NY • 150 mi</p>
+                <ul class="center-amen" aria-label="Amenities"><li><i class="fa-solid fa-restroom" aria-hidden="true"></i><span class="sr-only">Restrooms</span></li><li><i class="fa-solid fa-car" aria-hidden="true"></i><span class="sr-only">Parking</span></li><li><i class="fa-solid fa-person-hiking" aria-hidden="true"></i><span class="sr-only">Hiking trails</span></li></ul>
+              </div>
+            </li>
+          </ul>
+          <button class="scroll-next" type="button" id="centerNext" aria-label="Scroll to more centers"><svg class="i"><use href="#i-scroll"/></svg></button>
+        </div>
       </section>
 
       <aside class="promo" aria-labelledby="promoTitle">
@@ -1031,6 +1523,56 @@ button.side-link,button.ql{width:100%;text-align:left}
       </aside>
     </section>
 
+    <!-- =========================== IDENTIFICATION (Figma "ID") =========================== -->
+    <section data-view="identification" aria-labelledby="idTitle">
+      <div class="id-head">
+        <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://www.audubon.org/bird-guide">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://www.audubon.org/bird-guide?family=blackbird" data-bind="family">Blackbirds and Orioles</a></nav>
+        <div class="id-lockup">
+          <h1 class="id-title" id="idTitle">Identify the Baltimore Oriole</h1>
+          <h2 class="id-sub" id="idGlance">At a Glance</h2>
+        </div>
+      </div>
+      <!-- Size, Color, Wing Shape and Tail Shape callouts, built from the species' id_* tags -->
+      <div class="id-traits" id="idTraits" role="group" aria-labelledby="idGlance"></div>
+      <!-- one block per plumage: heading, description, annotated photo, credit -->
+      <div class="id-plumages" id="idPlumages"></div>
+
+      <section class="id-sim" id="idSimSection" aria-labelledby="idSimTitle">
+        <div class="sec-head"><h2 class="h5" id="idSimTitle">Similar Species</h2><a class="btn btn-outline" href="#" data-compare-all>Compare All</a></div>
+        <div class="sim-wrap">
+          <div class="hscroll" id="idSimScroll"></div>
+          <button class="scroll-next" type="button" id="idSimNext" aria-label="Scroll to more species"><svg class="i"><use href="#i-scroll"/></svg></button>
+        </div>
+        <a class="btn btn-outline sim-more" href="#" style="display:none" data-compare-all>Compare All</a>
+      </section>
+
+      <!-- Migration Pattern: the Figma placeholder (Portland, ME), the same weekly data as the landing page's Location chart -->
+      <section class="id-mig" aria-labelledby="idMigTitle">
+        <div class="sec-head"><h2 class="h5" id="idMigTitle">Migration Pattern</h2><button class="btn btn-outline" type="button">Change Location</button></div>
+        <p class="id-place"><span class="m-only">Near </span>Portland, ME</p>
+        <div class="id-chart" role="img" aria-label="Weekly abundance near Portland, Maine: highest from March through May, low from August through January">
+          <div class="id-bars" id="idBars"></div>
+          <div class="id-months" aria-hidden="true"><span><span class="ml">Jan</span><span class="ms">J</span></span><span><span class="ml">Feb</span><span class="ms">F</span></span><span><span class="ml">Mar</span><span class="ms">M</span></span><span><span class="ml">Apr</span><span class="ms">A</span></span><span><span class="ml">May</span><span class="ms">M</span></span><span><span class="ml">Jun</span><span class="ms">J</span></span><span><span class="ml">Jul</span><span class="ms">J</span></span><span><span class="ml">Aug</span><span class="ms">A</span></span><span><span class="ml">Sep</span><span class="ms">S</span></span><span><span class="ml">Oct</span><span class="ms">O</span></span><span><span class="ml">Nov</span><span class="ms">N</span></span><span><span class="ml">Dec</span><span class="ms">D</span></span></div>
+          <span class="id-now" aria-hidden="true"></span>
+        </div>
+        <button class="btn btn-outline id-loc-m" type="button">Change Location</button>
+      </section>
+
+      <aside class="promo promo-id" aria-label="Audubon Bird Guide App">
+        <img src="assets/promo.png" alt="" loading="lazy">
+        <div class="inner">
+          <svg class="i app-icon" role="img" aria-label="Audubon Bird Guide app icon"><use href="#i-app"/></svg>
+          <h2>Audubon Bird Guide App</h2>
+          <p class="sub">830 birds in your pocket</p>
+          <a class="btn btn-cream" href="https://www.audubon.org/app">Get the App</a>
+          <div class="stores">
+            <a class="store apple" href="https://apps.apple.com/app/id333227386" aria-label="Download on the App Store"><svg class="i logo-i" style="width:25px"><use href="#i-apple"/></svg><small>Download on the</small><b>App Store</b></a>
+            <a class="store gplay" href="https://play.google.com/store/apps/details?id=com.audubon.mobile.android" aria-label="Get it on Google Play"><svg class="i logo-i" style="width:26.25px"><use href="#i-play"/></svg><small>Get it on</small><svg class="i word"><use href="#i-gplay"/></svg></a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
     </div></main>
 
     <nav class="bottombar" aria-label="Species shortcuts">
@@ -1039,11 +1581,18 @@ button.side-link,button.ql{width:100%;text-align:left}
       </div>
       <div class="bb-pill">
         <a href="#gallery" data-nav="gallery" aria-label="Photos"><i class="fa-regular fa-camera"></i></a>
-        <a href="#identification" aria-label="Identification"><i class="fa-regular fa-bird"></i></a>
+        <a href="#identification" data-nav="identification" aria-label="Identification"><i class="fa-regular fa-bird"></i></a>
         <button type="button" data-sound data-sound-item aria-label="Play sounds" aria-pressed="false"><i class="fa-regular fa-volume" data-sound-icon></i></button>
         <button type="button" data-open-search aria-label="Search species"><i class="fa-regular fa-magnifying-glass"></i></button>
       </div>
     </nav>
+  </div>
+</div>
+
+<div class="modal-back" id="cmpBack">
+  <div class="modal" id="cmpModal" role="dialog" aria-modal="true" aria-labelledby="cmpTitle">
+    <div class="m-head"><h2 id="cmpTitle">Compare Species</h2><button type="button" class="m-close" id="cmpClose" aria-label="Close compare"></button></div>
+    <div id="cmpContent"></div>
   </div>
 </div>
 
@@ -1284,13 +1833,14 @@ button.side-link,button.ql{width:100%;text-align:left}
     });
     POPULAR = ALL.slice().sort((a, b) => b.pop - a.pop).slice(0, 6);
   }
-  function findSpecies(raw) {
+  function findSpecies(raw, keep) {
     const q = norm(raw);
     if (!q) return [];
     const toks = q.split(' '), qc = q.replace(/ /g, '');
     const starts = (hay, t) => hay.startsWith(t) || hay.includes(' ' + t);
     const hits = [];
     for (const e of ALL) {
+      if (keep && !keep(e)) continue;
       let score = 0, via = '';
       if (e.code && qc.length === 4 && e.code === qc) { score = 1000; via = e.n.startsWith(q) ? '' : `Alpha code ${e.code.toUpperCase()}`; }
       else if (e.n === q) score = 950;
@@ -1396,20 +1946,6 @@ button.side-link,button.ql{width:100%;text-align:left}
     if (m.map) setImg($('#mapImg'), m.map, `Range map of the ${name}`);
     $('.location').classList.toggle('no-map', !m.map);
 
-    /* behavior & ecology */
-    const beh = $('#behSection');
-    let last = null;
-    $$('details[data-field]', beh).forEach(d => {
-      const t = clean(sp[d.dataset.field]);
-      $('.panel', d).textContent = t;
-      d.hidden = !t;
-      d.open = false;
-      d.classList.remove('end');
-      if (t) last = d;
-    });
-    if (last) last.classList.add('end');
-    beh.hidden = !last;
-
     /* quick links */
     $('#qlCons').textContent = conservationNote(sp);
     $('#qlPhotos').textContent = plural(P.length, 'Photo', 'Photos') + (m.videos.length ? ` & ${plural(m.videos.length, 'Video', 'Videos')}` : '');
@@ -1422,9 +1958,15 @@ button.side-link,button.ql{width:100%;text-align:left}
     /* similar species: each card opens that species */
     const sims = (Array.isArray(sp.bird_similar) ? sp.bird_similar : []).map(id => byId.get(String(id)))
       .filter((s, k, a) => s && s !== sp && a.indexOf(s) === k);
-    fill(sim, sims.map(simCard));
+    fill(sim, sims.map(s => simCard(s)));
     sim.scrollLeft = 0;
     $('#simSection').hidden = !sims.length;
+
+    /* identification */
+    renderId({name, slug: sp._slug, photos: P, desc: clean(sp.bird_description), t: idTraits(sp)});
+    fill(idSim, sims.map(s => simCard(s, 'identification')));
+    idSim.scrollLeft = 0;
+    $('#idSimSection').hidden = !sims.length;
 
     /* featured projects + article (no project or article data in the manifest; these stay placeholders) */
     const cons = clean(sp.bird_conserv_status), pi = $('#projIntro');
@@ -1435,15 +1977,28 @@ button.side-link,button.ql{width:100%;text-align:left}
     $('h3', art).textContent = `10 Facts About the ${name}`;
 
     buildGallery(P, m.videos);
+
+    /* Where to see: this bird's name in the heading and intro (the centers themselves are Figma placeholders) */
+    $$('#whereToSee .ws-name').forEach(el => { el.textContent = name; });
+    $('#centerScroll').scrollLeft = 0;
+
+    /* Email Prop: this bird's photo and name */
+    const epImg = $('#epImg');
+    $('#epName').textContent = name;
+    if (P[0]) { setImg(epImg, sized(P[0].url, 300), ''); epImg.parentElement.hidden = false; } else epImg.parentElement.hidden = true;
+    const epStatus = $('#epStatus');
+    epStatus.hidden = true;
     requestAnimationFrame(updateSimNext);
   }
 
-  function simCard(s) {
+  function simCard(s, view) {
     const p = mediaOf(s).photos[0], nm = clean(s.title), sc = clean(s.bird_sci_name);
-    return h('a', {class: 'bird-card', href: `?bird=${encodeURIComponent(s._slug)}`, 'data-bird': s._slug},
-      p && h('img', {src: sized(p.url, 680), alt: '', loading: 'lazy'}),
-      h('div', {class: 'top'}, h('span', {class: 'btn btn-cream', text: 'Compare'})),
-      h('div', {class: 'info'}, h('b', {text: nm}), sc && h('em', {text: sc})));
+    return h('div', {class: 'sim-item'},
+      h('a', {class: 'bird-card', href: `?bird=${encodeURIComponent(s._slug)}${view ? '#' + view : ''}`, 'data-bird': s._slug},
+        p && h('img', {src: sized(p.url, 680), alt: '', loading: 'lazy'}),
+        h('div', {class: 'top'}),
+        h('div', {class: 'info'}, h('b', {text: nm}), sc && h('em', {text: sc}))),
+      h('button', {class: 'btn btn-cream sim-compare', type: 'button', 'data-compare': String(s.id), 'aria-label': `Compare with ${nm}`, text: 'Compare'}));
   }
 
   /* ---------------- gallery ---------------- */
@@ -1486,6 +2041,172 @@ button.side-link,button.ql{width:100%;text-align:left}
     $$('.tile', mosaic).forEach(t => t.classList.toggle('hidden', f !== 'all' && !(t.dataset.types || '').split(' ').includes(f)));
   });
 
+  /* ---------------- identification ----------------
+     Built from the manifest: At a Glance from the id_sizes / id_colors / id_wingShapes / id_tailShapes tags; one block per
+     plumage (the first photo for each distinct single-bird caption, up to four); and bird_description split into sentences,
+     each shown under the plumage it describes (measurements and general notes go under the first). */
+  const idTraitsEl = $('#idTraits'), idPlumages = $('#idPlumages'), idSim = $('#idSimScroll'), idSimNext = $('#idSimNext');
+  const SIZE_ORDER = ['sparrow', 'robin', 'crow', 'mallard', 'heron'];
+  /* swatches: black, orange, yellow and white are the Figma colors; the others are picked to sit with them */
+  const SWATCH = {black: '#202020', orange: '#fb8e1e', yellow: '#f3be12', white: '#ffffff', red: '#c8352b', green: '#5f8f3e', olive: '#7f7d3c',
+    blue: '#3f6fc0', purple: '#6f4a8f', tan: '#d4b48a', gray: '#8e8c88', grey: '#8e8c88', pink: '#ea9fb0', 'reddish-brown': '#8e3f24',
+    brown: '#76523a', 'yellowish-brown': '#b88b3a'};
+  /* Field-mark annotations. The manifest has no field-mark positions yet, so every ID photo shows the Figma placeholder:
+     three markers where the Figma frames put them, with the Figma tooltip copy. To annotate real photos, add them here:
+       'species-slug': {'part of the photo file name': [{x: percent from the left, y: percent from the top, text: 'Field mark'}, …]}
+     A species listed here shows only the notes given for it (photos without notes show no markers). */
+  const ID_NOTES = {};
+  const PLACEHOLDER_MARKS = [[[43.8, 35.4], [11.7, 73], [71.6, 39.1]], [[62.8, 39.4], [49, 47.4], [26.1, 16.8]], [[88.1, 62.9], [42.1, 48.3], [31, 29.1]]];
+  const SMALL_WORDS = new Set(['a', 'an', 'and', 'or', 'of', 'the', 'in', 'with', 'to']);
+  const titleCase = s => s.replace(/[A-Za-z][A-Za-z'’]*/g, (w, at) => at && SMALL_WORDS.has(w.toLowerCase()) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1));
+  const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const TIP_ARROW = '<svg viewBox="0 0 13 10" aria-hidden="true" focusable="false"><path fill="#FFF9F0" d="M4.84712 8.95197L0.420107 3.2229C-0.595737 1.90827 0.3413 0 2.00268 0L10.8567 0C12.5181 0 13.4551 1.90828 12.4393 3.2229L8.01226 8.95197C7.2116 9.98811 5.64777 9.98811 4.84712 8.95197Z"/></svg>';
+
+  /* who a sentence or heading is about, in the order it names them ("Juveniles resemble females" → young, female) */
+  const SUBJECTS = [['female', /\bfemales?\b/i], ['male', /\bmales?\b/i],
+    ['young', /\b(?:immatures?|juveniles?|juvs?|young|first[- ](?:year|winter|summer)|fledglings?|nestlings?|chicks?|subadults?)\b/i],
+    ['breeding', /\bbreeding\b/i], ['winter', /\bwinter\b/i]];
+  function subjectsOf(s) {
+    const nb = s.search(/\bnon-?breeding\b/i), t = s.replace(/\bnon-?breeding\b/gi, m => '#'.repeat(m.length));
+    const found = SUBJECTS.map(([k, re]) => [t.search(re), k]).filter(([at]) => at >= 0);
+    if (nb >= 0) found.push([nb, 'nonbreeding']);
+    return found.sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  }
+  /* sentences, without splitting decimals like "6.7-7.5 in" */
+  function sentencesOf(text) {
+    const out = [], re = /[.!?]["”’)]?\s+(?=[A-Z“"(])/g;
+    let start = 0, m;
+    while ((m = re.exec(text))) { out.push(text.slice(start, m.index + m[0].trimEnd().length)); start = re.lastIndex; }
+    out.push(text.slice(start));
+    return out.map(s => s.trim()).filter(Boolean);
+  }
+  /* "Adult male." → "Adult Male"; "Immatures." → "Immature"; photos of more than one bird ("… and …") are left out */
+  function plumageLabel(caption, name) {
+    let s = clean(caption).replace(/[.\s]+$/, '');
+    if (name) s = s.replace(new RegExp(`\\s*\\b${escRe(name)}(?:e?s)?\\b`, 'i'), '');
+    s = s.replace(/\s+/g, ' ').trim();
+    if (!s || /\b(?:and|with)\b|&/i.test(s)) return '';
+    return titleCase(s.replace(/\b(adult|immature|juvenile|male|female|fledgling|nestling|subadult)s\b/gi, '$1'));
+  }
+  function idSections(P, name, desc) {
+    const secs = [], seen = new Set();
+    for (const p of P) {
+      if (secs.length >= 4) break;
+      const label = plumageLabel(p.caption, name), key = label.toLowerCase();
+      if (!label || seen.has(key)) continue;
+      seen.add(key);
+      secs.push({label, photo: p, subjects: subjectsOf(label), text: []});
+    }
+    if (!secs.length && P[0]) secs.push({label: 'Field Marks', photo: P[0], subjects: [], text: []});
+    if (secs.length) sentencesOf(desc || '').forEach(s => {
+      const subj = subjectsOf(s);
+      const general = /\b(?:length|wingspan|weight)\s*:/i.test(s) || (subj.includes('male') && subj.includes('female'));
+      const home = (!general && subj.map(k => secs.find(x => x.subjects.includes(k))).find(Boolean)) || secs[0];
+      home.text.push(s);
+    });
+    return secs;
+  }
+
+  function traitCallouts(t) {
+    const label = (g, k) => (GROUP[g] && GROUP[g][k]) || titleCase(k.replace(/-/g, ' '));
+    const box = (title, art, value) => h('div', {class: 'callout trait'}, h('div', {class: 't', text: title}), art, h('div', {class: 'v', text: value}));
+    const out = [];
+    if (t.size.length) {
+      const names = [...SIZE_ORDER.filter(k => t.size.includes(k)), ...t.size.filter(k => !SIZE_ORDER.includes(k))].map(k => label('size', k));
+      /* one size: "About the size of a Robin" (Figma); a range: "Sparrow to Robin size", short enough for one line */
+      out.push(box('Size', h('div', {class: 'size-art'}, SIZE_ORDER.map(k => svgUse(`i-size-${k}`, t.size.includes(k) ? 'on' : ''))),
+        names.length > 1 ? `${names[0]} to ${names[names.length - 1]} size` : `About the size of a ${names[0]}`));
+    }
+    if (t.color.length) out.push(box('Color', h('div', {class: 'swatches'}, t.color.map(k => h('span', {style: `--c:${SWATCH[k] || '#9a948c'}`}))),
+      t.color.map(k => label('color', k)).join(', ')));
+    if (t.wing.length) out.push(box('Wing Shape', null, t.wing.map(k => label('wing', k)).join(', ')));
+    if (t.tail.length) out.push(box('Tail Shape', t.tail.includes('long') ? svgUse('i-tail', 'tail-art') : null, t.tail.map(k => label('tail', k)).join(', ')));
+    return out;
+  }
+
+  function marksFor(slug, p, k, name) {
+    const notes = ID_NOTES[slug];
+    if (notes) { const key = Object.keys(notes).find(f => p.url.includes(f)); return key ? notes[key] : []; }
+    /* placeholders use the Figma frame's positions, so they sit on the frame rather than the photo and never get cropped off */
+    return PLACEHOLDER_MARKS[k % PLACEHOLDER_MARKS.length].map(([x, y]) => ({x, y, frame: true, text: `Wow! ${/^[aeiou]/i.test(name) ? 'An' : 'A'} ${name}!`}));
+  }
+  function markEl(m, id, j, n) {
+    const tip = h('div', {class: 'tip', id}, h('span', {text: m.text}));
+    tip.insertAdjacentHTML('beforeend', TIP_ARROW);
+    return h('div', {class: `mark-wrap${m.x > 62 ? ' r' : ''}${m.y < 24 ? ' b' : ''}`, style: `left:${m.x}%;top:${m.y}%`},
+      h('button', {class: 'mark', type: 'button', 'aria-expanded': 'false', 'aria-controls': id, 'aria-label': `Field mark ${j + 1} of ${n}`}), tip);
+  }
+  function plumageBlock(sec, k, name, slug) {
+    const p = sec.photo, id = `idp-${k}`, marks = marksFor(slug, p, k, name), src = w => sized(p.url, w);
+    const pins = (list, onFrame) => list.map((m, j) => !m.frame === !onFrame ? markEl(m, `${id}-m${j}`, j, list.length) : null);
+    return h('section', {class: 'plumage', 'aria-labelledby': `${id}-h`},
+      h('h2', {class: 'h5', id: `${id}-h`, text: sec.label}),
+      sec.text.length ? h('p', {class: 'body2', text: sec.text.join(' ')}) : null,
+      h('figure', {class: 'id-fig'},
+        h('div', {class: 'id-photo'},
+          h('div', {class: 'id-stage', style: `--r:${(p.ratio || 1.5).toFixed(3)}`},
+            h('button', {class: 'id-zoom', type: 'button', 'aria-label': `Enlarge photo: ${altFor(p, name)}`, 'data-src': src(1800), 'data-cap': capFor(p)},
+              h('img', {src: src(1980), srcset: `${src(720)} 720w, ${src(1280)} 1280w, ${src(1980)} 1980w`,
+                sizes: '(max-width:1023px) calc(100vw - 40px), 990px', alt: '', loading: k ? 'lazy' : null})),
+            pins(marks, false)),
+          h('div', {class: 'id-pins'}, pins(marks, true))),
+        h('figcaption', {text: heroCapFor(p)})));
+  }
+  /* d: {name, slug, photos, desc, t: {size, color, wing, tail}} */
+  function renderId(d) {
+    $('#idTitle').textContent = `Identify the ${d.name}`;
+    const boxes = traitCallouts(d.t);
+    fill(idTraitsEl, boxes);
+    idTraitsEl.hidden = $('#idGlance').hidden = !boxes.length;
+    idTraitsEl.scrollLeft = 0;
+    const secs = idSections(d.photos, d.name, d.desc);
+    fill(idPlumages, secs.map((s, k) => plumageBlock(s, k, d.name, d.slug)));
+    idPlumages.hidden = !secs.length;
+  }
+  /* the species' tags, lowercased; colors with the dominant ones (2) first */
+  function idTraits(sp) {
+    const keys = o => tagKeys(o).map(k => String(k).toLowerCase());
+    const c = sp.id_colors && typeof sp.id_colors === 'object' && !Array.isArray(sp.id_colors) ? sp.id_colors : {};
+    return {size: keys(sp.id_sizes), wing: keys(sp.id_wingShapes), tail: keys(sp.id_tailShapes),
+      color: Object.entries(c).filter(([, v]) => v).sort((a, b) => (+b[1] || 1) - (+a[1] || 1)).map(([k]) => String(k).toLowerCase())};
+  }
+
+  /* markers: one tooltip open at a time; click or Enter toggles, Escape or a click elsewhere closes */
+  function closeMarks() {
+    $$('.mark[aria-expanded="true"]', idPlumages).forEach(b => { b.setAttribute('aria-expanded', 'false'); b.parentElement.classList.remove('open'); });
+  }
+  function openMark(b) { closeMarks(); b.setAttribute('aria-expanded', 'true'); b.parentElement.classList.add('open'); }
+  /* as in the Figma frame, the first photo's first tooltip is open when the page opens on desktop */
+  function showFirstMark() {
+    const b = $('.mark', idPlumages);
+    if (b && matchMedia('(min-width:1024px)').matches) openMark(b);
+  }
+  idPlumages.addEventListener('click', e => {
+    const b = e.target.closest('.mark');
+    if (b) { if (b.getAttribute('aria-expanded') === 'true') closeMarks(); else openMark(b); return; }
+    const z = e.target.closest('.id-zoom');
+    if (z) { closeMarks(); openViewer(z.dataset.src, z.dataset.cap); }
+  });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('.mark-wrap')) closeMarks(); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const open = $('.mark[aria-expanded="true"]', idPlumages);
+    if (open) { closeMarks(); open.focus(); }
+  });
+
+  /* similar species on the ID page: a card opens that species' ID page; Compare opens Compare */
+  idSimNext.onclick = () => idSim.scrollBy({left: 359, behavior: 'smooth'});
+  idSim.addEventListener('click', e => {
+    const c = e.target.closest('[data-compare]');
+    if (c) { e.preventDefault(); if (current) openCompare([current.id, c.getAttribute('data-compare')], c); return; }
+    const a = e.target.closest('a[data-bird]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const sp = bySlug.get(a.dataset.bird);
+    if (!sp) return;
+    e.preventDefault();
+    selectSpecies(sp, true, 'identification');
+  });
+
   /* ---------------- photo viewer ---------------- */
   function openViewer(src, cap) { vid.hidden = true; setImg(vImg, src, cap); vCap.textContent = cap; dlg.showModal(); }
   function openVideo(v) { vImg.hidden = true; vid.hidden = false; vid.firstElementChild.src = v.embed; vCap.textContent = capFor(v, 'Video'); dlg.showModal(); }
@@ -1516,8 +2237,34 @@ button.side-link,button.ql{width:100%;text-align:left}
 
   /* ---------------- similar species ---------------- */
   simNext.onclick = () => sim.scrollBy({left: 359, behavior: 'smooth'});
-  function updateSimNext() { simNext.hidden = sim.scrollWidth - sim.clientWidth < 8; }
+  const centerRow = $('#centerScroll'), centerNext = $('#centerNext');
+  centerNext.onclick = () => centerRow.scrollBy({left: 251, behavior: 'smooth'});
+  function updateSimNext() {
+    updateBleed();
+    simNext.hidden = sim.scrollWidth - sim.clientWidth < 8;
+    centerNext.hidden = centerRow.scrollWidth - centerRow.clientWidth < 8;
+    idSimNext.hidden = idSim.scrollWidth - idSim.clientWidth < 8;
+  }
+  /* desktop: card rows run from the sidebar's left edge (hidden under the sidebar) to the screen's right edge; the first card still
+     starts at the content's left edge and snaps back there. Used by Similar Species and the Audubon centers row. */
+  function updateBleed() {
+    const desktop = matchMedia('(min-width:1024px)').matches, vw = document.documentElement.clientWidth;
+    /* on the left, stop at the sidebar's left edge (the page is centered on wide screens), so the sidebar always covers the overflow */
+    const shellLeft = Math.max(0, document.querySelector('.shell').getBoundingClientRect().left);
+    [sim, centerRow, idSim].forEach(row => {
+      if (!desktop || !row.offsetParent) { row.style.removeProperty('--bleed-l'); row.style.removeProperty('--bleed-r'); return; }
+      const r = row.parentElement.getBoundingClientRect();
+      /* round down so a row can never come out wider than the page */
+      row.style.setProperty('--bleed-l', `${Math.max(0, Math.floor(r.left - shellLeft))}px`);
+      row.style.setProperty('--bleed-r', `${Math.max(0, Math.floor(vw - r.right))}px`);
+    });
+  }
   addEventListener('resize', updateSimNext);
+  /* re-measure when the page width changes without a window resize (e.g. the vertical scrollbar appearing once content loads) */
+  if ('ResizeObserver' in window) {
+    let lastW = document.documentElement.clientWidth;
+    new ResizeObserver(() => { const w = document.documentElement.clientWidth; if (w !== lastW) { lastW = w; updateSimNext(); } }).observe(document.documentElement);
+  }
   sim.addEventListener('click', e => {
     const a = e.target.closest('a[data-bird]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -1580,22 +2327,25 @@ button.side-link,button.ql{width:100%;text-align:left}
   /* ---------------- views + species in the URL (?bird=slug#view) ---------------- */
   function route(force) {
     const hsh = force === true ? '' : location.hash.slice(1);
-    const view = hsh === 'gallery' ? 'gallery' : 'species';
+    const view = hsh === 'gallery' || hsh === 'identification' ? hsh : 'species';
     $$('[data-view]').forEach(v => v.classList.toggle('on', v.dataset.view === view));
     body.classList.toggle('view-gallery', view === 'gallery');
+    body.classList.toggle('view-identification', view === 'identification');
     $$('[data-nav]').forEach(a => { if (a.dataset.nav === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    if (!hsh || hsh === 'gallery' || hsh === 'species') window.scrollTo(0, 0);
+    if (!hsh || hsh === 'gallery' || hsh === 'species' || hsh === 'identification') window.scrollTo(0, 0);
     else { const el = document.getElementById(hsh); if (el) el.scrollIntoView(); }
+    if (view === 'identification') showFirstMark();
     requestAnimationFrame(updateSimNext);
   }
-  function selectSpecies(sp, push) {
+  /* view: open the species on that view (e.g. 'identification') instead of its summary */
+  function selectSpecies(sp, push, view) {
     if (!sp) return;
     try { render(sp); } catch (err) { console.error('Could not show this species:', err); }
     if (push) {
-      try { history.pushState({bird: sp._slug}, '', `${location.pathname}?bird=${encodeURIComponent(sp._slug)}`); }
-      catch (err) { if (location.hash) location.hash = ''; }
+      try { history.pushState({bird: sp._slug}, '', `${location.pathname}?bird=${encodeURIComponent(sp._slug)}${view ? '#' + view : ''}`); }
+      catch (err) { if (view) location.hash = view; else if (location.hash) location.hash = ''; }
     }
-    route(true);
+    if (view) route(); else route(true);
   }
   addEventListener('hashchange', () => route());
   addEventListener('popstate', () => {
@@ -1685,11 +2435,349 @@ button.side-link,button.ql{width:100%;text-align:left}
   sideEl.addEventListener('scroll', () => { if (!pop.hidden) placePanel(); }, {passive: true});
   /* "/" jumps to species search (opening the menu first on small screens) */
   document.addEventListener('keydown', e => {
-    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || cmp.open) return;
     if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
     e.preventDefault();
     if (isDrawerLayout()) setDrawer(true);
     input.focus();
+  });
+
+  /* ---------------- Compare (ported from the Audubon Bird Guide page) ----------------
+     Desktop: a side-by-side table (photos, description + ID traits, range maps), up to 10 species.
+     Phones (≤720px): a Swiper "cards" stack with a shared accordion. Same markup, styles and behavior
+     as the Bird Guide; the birds come from this page's manifest data. */
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const tagKeys = o => o && typeof o === 'object' && !Array.isArray(o) ? Object.keys(o).filter(k => o[k]) : [];
+  const MAX_COMPARE = 10;
+  const COLUMN_COLORS = ['#f14f37', '#56a839', '#4670d9', '#e9912c', '#712c7c', '#00856d', '#dd7ea6', '#884a22', '#3779b0', '#737533'];
+  const LEGEND = [['#7273a6', 'All Seasons - Common'], ['#b2b1d0', 'All Seasons - Uncommon'], ['#d1424d', 'Breeding - Common'],
+    ['#e5a8a2', 'Breeding - Uncommon'], ['#5fa1de', 'Winter - Common'], ['#97cfee', 'Winter - Uncommon'],
+    ['#cdcec1', 'Migration - Common'], ['#eae9db', 'Migration - Uncommon']];
+  /* the Bird Guide's labels for the API's id_* trait keys */
+  const GROUP = {
+    size: {sparrow: 'Sparrow', robin: 'Robin', crow: 'Crow', mallard: 'Mallard', heron: 'Crane'},
+    color: {red: 'Red', orange: 'Orange', yellow: 'Yellow', green: 'Green', olive: 'Olive', blue: 'Blue', purple: 'Purple', tan: 'Tan', gray: 'Gray', pink: 'Pink',
+      'reddish-brown': 'Reddish Brown', brown: 'Brown', 'yellowish-brown': 'Yellowish Brown', black: 'Black', white: 'White'},
+    habitat: {arroyos: 'Arroyos and Canyons', coasts: 'Coasts and Shorelines', desert: 'Desert and Arid Habitats', fields: 'Fields, Meadows, and Grasslands',
+      forests: 'Forests', freshwater: 'Freshwater Wetlands', high: 'High Mountains', lakes: 'Lakes, Ponds, and Rivers', landfills: 'Landfills and Dumps',
+      open: 'Open Ocean', saltwater: 'Saltwater Wetlands', shrublands: 'Shrublands, Savannas, and Thickets', tundra: 'Tundra and Boreal', urban: 'Urban and Suburban'},
+    voice: {high: 'High', flute: 'Flute', whistle: 'Whistle', buzz: 'Buzz', trill: 'Trill', 'chirp-chip': 'Chirp/Chip', chatter: 'Chatter', yodel: 'Yodel', scream: 'Scream',
+      'croak-quack': 'Croak/Quack', hoot: 'Hoot', raucous: 'Raucous', drum: 'Drum', rattle: 'Rattle', odd: 'Odd', twitter: 'Twitter', warble: 'Warble', nasal: 'Nasal',
+      harsh: 'Harsh', honk: 'Honk', complex: 'Complex'},
+    wing: {long: 'Long', narrow: 'Narrow', pointed: 'Pointed', broad: 'Broad', rounded: 'Rounded', fingered: 'Fingered', short: 'Short', tapered: 'Tapered', swept: 'Swept'},
+    tail: {long: 'Long', rounded: 'Rounded', square: 'Square-tipped', notched: 'Notched', multi: 'Multi-pointed', wedge: 'Wedge-shaped', forked: 'Forked', short: 'Short', pointed: 'Pointed'}
+  };
+  const ICON_VOL = '<i class="fa-solid fa-volume" aria-hidden="true"></i>';
+  const ICON_STOP = '<i class="fa-solid fa-pause" aria-hidden="true"></i>';
+  const ICON_X = '<svg class="x-svg" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  const ICON_PLUS = '<svg class="plus-svg" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  const ICON_CHEV = dir => '<svg class="chev-svg" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="' + (dir < 0 ? 'M10 3 5 8l5 5' : 'M6 3l5 5-5 5') + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_BIRD = "<svg class=\"bird-svg\" viewBox=\"27 34 64 54\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" d=\"M88.96 41.42H86.36C85.21 37.48 81.71 34 76.31 34C71.07 34 66.6 38.24 65.97 43.36L53.21 51.82L46.83 42.65C46.13 41.41 44.72 40.71 43.48 40.71H29.72C27.42 40.71 26.19 43.18 27.6 44.94L38.94 61.29L31.66 66.12C29.54 67.53 30.07 70 32.36 70.53C36.08 71.42 39.77 71.98 43.35 72.2C47.43 74.88 52.2 76.55 57.03 77.12L59.48 84.47H56.36C55.31 84.47 54.6 85.18 54.6 86.24C54.6 87.29 55.31 88 56.36 88H77.01C78.07 88 78.78 87.29 78.78 86.24C78.78 85.18 78.07 84.47 77.01 84.47H72.71L68.89 76.18C71.5 75.41 73.95 74.24 76.13 72.65C84.19 66.69 86.51 57.6 84.29 50.22C85.71 48.92 86.49 47.17 86.71 45.29H88.96C91.82 45.29 91.82 41.42 88.96 41.42ZM32.37 44.76H43.48L49.87 54.04L42.29 59.07L32.37 44.76ZM36.51 67.83L66.47 47.96C67.58 51.1 70.21 53.46 73.52 54.27C68.8 66.61 53.45 70.99 36.51 67.83ZM63.01 84.47L60.63 77.34C62.25 77.34 63.86 77.22 65.43 76.97L68.88 84.47H63.01ZM81.6 47.24C80.36 48.12 79.66 49.53 80.36 51.47C82.31 57.47 80.36 64.53 73.66 69.47C67.95 73.69 59.93 74.34 52.52 71.99C64.1 70.64 73.46 65.01 77.01 54.47C77.54 52.88 76.83 51.29 75.07 50.94C71.72 50.59 69.95 47.76 69.95 44.59C69.95 41.06 72.78 38.06 76.31 38.06C82.31 38.06 84.25 44.76 81.6 47.24Z\"/><path fill=\"currentColor\" d=\"M76.66 41.41C75.6 41.41 74.72 42.12 74.72 43.36C74.72 44.59 75.6 45.3 76.66 45.3C77.89 45.3 78.78 44.59 78.78 43.36C78.78 42.12 77.89 41.41 76.66 41.41Z\"/></svg>";
+
+  /* one species in the shape the Compare views expect */
+  function cmpBird(sp) {
+    if (sp._c) return sp._c;
+    const m = mediaOf(sp);
+    const voice = tagKeys(sp.id_voices).map(v => v === 'hi' ? 'high' : v);
+    return (sp._c = {
+      id: String(sp.id), title: clean(sp.title), sci: clean(sp.bird_sci_name), thumb: m.thumb, map: m.map,
+      imgs: m.photos.map(p => ({src: p.url, cap: p.caption, cred: p.credits})),
+      auds: m.sounds.map(s => ({src: s.url, label: s.desc.charAt(0).toUpperCase() + s.desc.slice(1)})),
+      desc: clean(sp.bird_description), habitatText: clean(sp.bird_habitat),
+      t: {size: tagKeys(sp.id_sizes), color: tagKeys(sp.id_colors), habitat: tagKeys(sp.id_habitats), voice: voice.filter((v, i) => voice.indexOf(v) === i),
+          wing: tagKeys(sp.id_wingShapes), tail: tagKeys(sp.id_tailShapes)}
+    });
+  }
+  const BIRD = id => { const sp = byId.get(String(id)); return sp ? cmpBird(sp) : null; };
+  const cmp = {ids: [], gal: {}, adding: false, open: false, sec: 'photos', index: 0, swiper: null};
+
+  /* recordings inside Compare */
+  const cmpPlayer = new Audio();
+  cmpPlayer.preload = 'none';
+  let cmpPlaying = null;
+  function stopCmpAudio() {
+    cmpPlayer.pause();
+    if (cmpPlaying) { cmpPlaying.setAttribute('aria-pressed', 'false'); cmpPlaying.innerHTML = ICON_VOL; cmpPlaying = null; }
+  }
+  cmpPlayer.addEventListener('ended', stopCmpAudio);
+  function playCmp(btn, src) {
+    if (cmpPlaying === btn) { stopCmpAudio(); return; }
+    stopCmpAudio();
+    if (!src) return;
+    audio.pause();
+    cmpPlayer.src = src;
+    cmpPlayer.play().catch(stopCmpAudio);
+    cmpPlaying = btn; btn.setAttribute('aria-pressed', 'true'); btn.innerHTML = ICON_STOP;
+  }
+
+  /* "Add a bird" field: the Bird Guide's results panel, using this page's species search */
+  function typeahead(o) {
+    let results = [], active = -1;
+    const keep = e => !(o.exclude && o.exclude(e));
+    const isOpen = () => !o.pop.hidden;
+    const items = () => $$('li[role="option"]', o.list);
+    function setActive(k) {
+      active = k;
+      items().forEach((li, j) => li.setAttribute('aria-selected', String(j === k)));
+      const li = items()[k];
+      if (li) { o.input.setAttribute('aria-activedescendant', li.id); li.scrollIntoView({block: 'nearest'}); } else o.input.removeAttribute('aria-activedescendant');
+    }
+    function render() {
+      const q = o.input.value;
+      results = [];
+      if (dataState !== 'ready') o.note.textContent = dataState === 'loading' ? 'Loading species from the Audubon API…' : 'Species search needs the Audubon API, which didn’t load.';
+      else if (!norm(q)) { results = POPULAR.filter(keep).map(e => ({e, via: ''})); o.note.textContent = 'Popular species'; }
+      else { results = findSpecies(q, keep); o.note.textContent = results.length ? '' : `No species match “${q.trim()}”. Try a common name, a scientific name or a 4-letter code.`; }
+      o.list.innerHTML = results.map((r, k) => {
+        const th = mediaOf(r.e.sp).thumb;
+        return '<li id="' + o.id + '-' + k + '" role="option" aria-selected="false">' + (th ? '<img src="' + esc(th) + '" alt="" loading="lazy">' : '<span class="noimg"></span>') +
+          '<span class="nm"><b>' + esc(r.e.title) + '</b>' + (r.e.sci ? '<em>' + esc(r.e.sci) + '</em>' : '') + (r.via ? '<small>' + esc(r.via) + '</small>' : '') + '</span></li>';
+      }).join('');
+      setActive(results.length && norm(q) ? 0 : -1);
+    }
+    function open() { if (o.pop.hidden) { o.pop.hidden = false; o.input.setAttribute('aria-expanded', 'true'); } render(); }
+    function close() { if (o.pop.hidden) return; o.pop.hidden = true; o.input.setAttribute('aria-expanded', 'false'); o.input.removeAttribute('aria-activedescendant'); }
+    function choose(r) { close(); o.onChoose(r.e.sp); }
+    o.input.addEventListener('focus', open);
+    o.input.addEventListener('click', open);
+    o.input.addEventListener('input', open);
+    o.input.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (!isOpen()) open(); else if (results.length) setActive(Math.min(active + 1, results.length - 1)); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (results.length) setActive(Math.max(active - 1, 0)); }
+      else if (e.key === 'Enter') { const r = isOpen() && (results[active] || (norm(o.input.value) && results[0])); if (r) { e.preventDefault(); choose(r); } else close(); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); o.onEscape(api); }
+      else if (e.key === 'Tab') close();
+    });
+    o.list.addEventListener('mousedown', e => e.preventDefault());
+    o.list.addEventListener('mousemove', e => { const li = e.target.closest('li[role="option"]'); if (li) { const k = items().indexOf(li); if (k !== active) setActive(k); } });
+    o.list.addEventListener('click', e => { const li = e.target.closest('li[role="option"]'); const r = li && results[items().indexOf(li)]; if (r) choose(r); });
+    o.input.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== o.input) close(); }, 0));
+    const api = {open, close, render, isOpen};
+    return api;
+  }
+
+  const modalBack = $('#cmpBack'), modalEl = $('#cmpModal'), cmpBox = $('#cmpContent');
+  let cmpLastFocus = null;
+  const mobileCmp = matchMedia('(max-width:720px)');
+  function openCompare(ids, opener) {
+    if (dataState !== 'ready') return;
+    cmp.ids = ids.map(String).filter((id, i, a) => byId.has(id) && a.indexOf(id) === i).slice(0, MAX_COMPARE);
+    cmp.adding = false; cmp.index = 0; cmp.open = true;
+    cmpLastFocus = opener || document.activeElement;
+    closeSearch(); setDrawer(false); audio.pause();
+    modalBack.classList.add('open'); document.body.style.overflow = 'hidden';
+    renderCompare();
+    const f = $('input', modalEl) || $('#cmpClose'); f.focus();
+  }
+  function closeCompare() {
+    cmp.open = false; stopCmpAudio(); destroySwiper();
+    modalBack.classList.remove('open'); document.body.style.overflow = '';
+    if (cmpLastFocus && cmpLastFocus.isConnected) cmpLastFocus.focus();
+  }
+  $('#cmpClose').innerHTML = ICON_X;
+  $('#cmpClose').addEventListener('click', closeCompare);
+  modalBack.addEventListener('mousedown', e => { if (e.target === modalBack) closeCompare(); });
+  modalEl.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeCompare(); return; }
+    if (e.key !== 'Tab') return;
+    const f = $$('button:not(:disabled),input,a[href]', modalEl).filter(x => x.offsetParent !== null);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+
+  function finderHtml(id, placeholder) {
+    return '<div class="finder"><div class="search-field"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>' +
+      '<input id="' + id + '" type="search" placeholder="' + placeholder + '" aria-label="' + placeholder + '" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="false" aria-controls="' + id + '-list" aria-autocomplete="list"></div>' +
+      '<div class="search-pop" id="' + id + '-pop" hidden><p class="search-note" id="' + id + '-note" aria-live="polite"></p><ul class="search-list" id="' + id + '-list" role="listbox" aria-label="Matching species"></ul></div></div>';
+  }
+  const sizeText = b => b.t.size.map(s => 'About the size of a ' + (GROUP.size[s] || s)).join(', ');
+  const labels = (g, keys) => keys.map(k => GROUP[g][k] || k).join(', ');
+  const attr = (icon, title, val) => '<div class="attr"><h4><i class="fa-solid ' + icon + '" aria-hidden="true"></i>' + title + '</h4><p>' + esc(val || '—') + '</p></div>';
+  const legendHtml = cls => '<ul class="' + cls + '">' + LEGEND.map(l => '<li><span style="background:' + l[0] + '"></span>' + l[1] + '</li>').join('') + '</ul>';
+  const mapFallback = root => $$('.map', root).forEach(img => img.addEventListener('error', () => { img.outerHTML = '<div class="nomap">The range map didn’t load.</div>'; }));
+  function galParts(b) {
+    const gi = Math.min(cmp.gal[b.id] || 0, Math.max(0, b.imgs.length - 1)), im = b.imgs[gi];
+    const cap = im ? (im.cap ? im.cap.replace(/\s*$/, '') + ' ' : '') + (im.cred ? 'Photo: ' + im.cred : '') : '';
+    return {gi, im, cap};
+  }
+  const imgAlt = (b, im) => b.title + (im.cap ? ', ' + im.cap.replace(/\.\s*$/, '').toLowerCase() : '');
+
+  function renderCompare() {
+    destroySwiper();
+    const birds = cmp.ids.map(BIRD).filter(Boolean);
+    if (!birds.length) {
+      modalEl.classList.add('is-empty');
+      cmpBox.innerHTML = '<div class="m-empty"><span class="bird">' + ICON_BIRD + '</span><h3>Add a Species to Start Comparing</h3>' + finderHtml('cmpFind', 'Search Birds') + '</div>';
+    } else if (mobileCmp.matches) {
+      modalEl.classList.remove('is-empty');
+      renderMobileCompare(birds);
+    } else {
+      modalEl.classList.remove('is-empty');
+      let head = '', desc = '', range = '';
+      birds.forEach((b, i) => {
+        const g = galParts(b);
+        head += '<div class="col col-head"><div class="col-bar" style="background:' + COLUMN_COLORS[i % COLUMN_COLORS.length] + '"></div>' +
+          '<div class="who">' + (b.thumb ? '<img src="' + esc(b.thumb) + '" alt="">' : '') + '<span><b>' + esc(b.title) + '</b><i>' + esc(b.sci) + '</i></span>' +
+          '<button type="button" class="x" data-remove="' + b.id + '" title="Remove from comparison" aria-label="Remove ' + esc(b.title) + ' from comparison">' + ICON_X + '</button></div>' +
+          '<div class="gal">' + (g.im ? '<img src="' + esc(g.im.src) + '" alt="' + esc(imgAlt(b, g.im)) + '">' : '') +
+          (b.imgs.length > 1 ? '<button type="button" class="prev" data-gal="' + b.id + '" data-d="-1" aria-label="Previous photo of ' + esc(b.title) + '">' + ICON_CHEV(-1) + '</button><button type="button" class="next" data-gal="' + b.id + '" data-d="1" aria-label="Next photo of ' + esc(b.title) + '">' + ICON_CHEV(1) + '</button>' : '') + '</div>' +
+          '<div class="cap">' + esc(g.cap) + (b.imgs.length > 1 ? ' <span aria-hidden="true">(' + (g.gi + 1) + '/' + b.imgs.length + ')</span>' : '') + '</div></div>';
+        desc += '<div class="col"><p class="desc">' + esc(b.desc || 'No description in the Bird Guide yet.') + '</p>' +
+          attr('fa-ruler-horizontal', 'Size', sizeText(b)) + attr('fa-palette', 'Color', labels('color', b.t.color)) +
+          attr('fa-feather', 'Wing shape', labels('wing', b.t.wing)) + attr('fa-feather-pointed', 'Tail shape', labels('tail', b.t.tail)) + '</div>';
+        range += '<div class="col">' + (b.map ? '<img class="map" src="' + esc(b.map) + '" alt="Range map for the ' + esc(b.title) + '" loading="lazy">' : '<div class="nomap">The Bird Guide doesn’t have a range map for this species.</div>') + '</div>';
+      });
+      const add = birds.length < MAX_COMPARE ? '<div class="add-col">' + (cmp.adding ? finderHtml('cmpAdd', 'Add a bird') : birds.length === 1
+        ? '<button type="button" class="add add-wide" id="addBtn">' + ICON_PLUS + '<span>Add a Species to Compare</span></button>'
+        : '<button type="button" class="add" id="addBtn" aria-label="Add a species to compare">' + ICON_PLUS + '</button>') + '</div>' : '';
+      cmpBox.innerHTML = '<div class="m-body"><div class="cmp">' +
+        '<div class="band tint"><div class="lab"><h3>Comparing ' + birds.length + ' Species</h3><p>You can compare up to ' + MAX_COMPARE + ' species.</p></div>' + head + add + '</div>' +
+        '<div class="band"><div class="lab"><h3>Description</h3><p>All bird guide text and rangemaps adapted from <i>Lives of North American Birds</i> by Kenn Kaufman© 1996, used by permission of Houghton Mifflin Harcourt Publishing Company. All rights reserved.</p></div>' + desc + '</div>' +
+        '<div class="band tint"><div class="lab"><h3>Range &amp; ID</h3>' + legendHtml('cmp-legend') + '</div>' + range + '</div>' +
+        '</div></div>';
+      mapFallback(cmpBox);
+    }
+    const inp = $('#cmpFind') || $('#cmpAdd');
+    if (inp) wireFinder(inp);
+    $('#cmpTitle').textContent = mobileCmp.matches && birds.length ? 'Comparing ' + birds.length + (birds.length === 1 ? ' Bird' : ' Birds') : 'Compare Species';
+  }
+
+  /* phones: each bird is a card in a Swiper "cards" stack; opening a section opens it on every card */
+  const MSECS = [['photos', 'Photos'], ['description', 'Description'], ['range', 'Range & ID'], ['songs', 'Songs & Calls'], ['habitat', 'Habitat']];
+  const MCHEV = '<svg class="mchev" viewBox="0 0 10 5" aria-hidden="true" focusable="false"><path d="M1 .75 5 4.25 9 .75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function destroySwiper() { if (cmp.swiper) { try { cmp.swiper.destroy(true, true); } catch (e) {} cmp.swiper = null; } }
+  function mPanel(sec, b) {
+    if (sec === 'photos') {
+      const g = galParts(b);
+      return '<div class="mgal" data-gal-wrap="' + b.id + '">' + (g.im ? '<img src="' + esc(g.im.src) + '" alt="' + esc(imgAlt(b, g.im)) + '">' : '') +
+        (b.imgs.length > 1 ? '<button type="button" class="prev" data-mgal="' + b.id + '" data-d="-1" aria-label="Previous photo of ' + esc(b.title) + '">' + ICON_CHEV(-1) + '</button><button type="button" class="next" data-mgal="' + b.id + '" data-d="1" aria-label="Next photo of ' + esc(b.title) + '">' + ICON_CHEV(1) + '</button>' : '') +
+        '</div><p class="mcap" data-cap="' + b.id + '">' + esc(g.cap) + '</p>';
+    }
+    if (sec === 'description') return '<div class="msec-inner"><p class="desc">' + esc(b.desc || 'No description in the Bird Guide yet.') + '</p>' +
+      attr('fa-ruler-horizontal', 'Size', sizeText(b)) + attr('fa-palette', 'Color', labels('color', b.t.color)) +
+      attr('fa-feather', 'Wing shape', labels('wing', b.t.wing)) + attr('fa-feather-pointed', 'Tail shape', labels('tail', b.t.tail)) + '</div>';
+    if (sec === 'range') return '<div class="msec-inner">' + (b.map ? '<img class="map" src="' + esc(b.map) + '" alt="Range map for the ' + esc(b.title) + '" loading="lazy">' : '<div class="nomap">The Bird Guide doesn’t have a range map for this species.</div>') +
+      legendHtml('cmp-legend mlegend') + '</div>';
+    if (sec === 'songs') return '<div class="msec-inner">' + (b.auds.length ? '<ul class="mrecs">' + b.auds.map(a =>
+        '<li><button type="button" class="sound msound" data-aud="' + esc(a.src) + '" aria-pressed="false" aria-label="Play ' + esc(a.label.toLowerCase()) + ' of the ' + esc(b.title) + '">' + ICON_VOL + '</button><span>' + esc(a.label) + '</span></li>').join('') + '</ul>'
+      : '<p class="mnote">The Bird Guide doesn’t have recordings for this species yet.</p>') + (b.t.voice.length ? '<p class="mnote">Voice: ' + esc(labels('voice', b.t.voice)) + '</p>' : '') + '</div>';
+    return '<div class="msec-inner"><p class="desc">' + esc(b.habitatText || 'No habitat notes in the Bird Guide yet.') + '</p>' +
+      (b.t.habitat.length ? '<p class="mnote">' + esc(labels('habitat', b.t.habitat)) + '</p>' : '') + '</div>';
+  }
+  function renderMobileCompare(birds) {
+    cmp.index = Math.max(0, Math.min(cmp.index, birds.length - 1));
+    const cards = birds.map((b, i) => '<div class="swiper-slide"><article class="mcard" style="--sp:' + COLUMN_COLORS[i % COLUMN_COLORS.length] + '" aria-label="' + esc(b.title) + ', ' + (i + 1) + ' of ' + birds.length + '">' +
+      '<header class="mcard-head"><div><h3>' + esc(b.title) + '</h3><i>' + esc(b.sci) + '</i></div>' +
+      '<button type="button" class="x" data-remove="' + b.id + '" aria-label="Remove ' + esc(b.title) + ' from comparison">' + ICON_X + '</button></header>' +
+      MSECS.map(s => {
+        const open = cmp.sec === s[0], pid = 'm-' + s[0] + '-' + b.id;
+        return '<section class="msec' + (open ? ' is-open' : '') + '" data-sec="' + s[0] + '"><button type="button" class="msec-btn" aria-expanded="' + open + '" aria-controls="' + pid + '"><span>' + esc(s[1]) + '</span>' + MCHEV + '</button>' +
+          '<div class="msec-panel" id="' + pid + '">' + (open ? mPanel(s[0], b) : '') + '</div></section>';
+      }).join('') + '</article></div>').join('');
+    cmpBox.innerHTML = '<div class="mcmp">' + (cmp.adding ? '<div class="mcmp-find">' + finderHtml('cmpAdd', 'Add a bird') + '</div>' : '') +
+      '<div class="swiper mcmp-swiper"><div class="swiper-wrapper">' + cards + '</div></div>' +
+      (birds.length > 1 ? '<p class="mcmp-hint" aria-hidden="true">Swipe to compare</p>' : '') +
+      (birds.length < MAX_COMPARE && !cmp.adding ? '<button type="button" class="madd" id="addBtn">' + ICON_PLUS + '<span>Add Species</span></button>' : '') + '</div>';
+    const el = $('.mcmp-swiper', cmpBox);
+    if (window.Swiper) {
+      cmp.swiper = new window.Swiper(el, {
+        effect: 'cards', grabCursor: true, initialSlide: cmp.index, speed: 350,
+        cardsEffect: {perSlideOffset: 8, perSlideRotate: 3, rotate: true, slideShadows: false},
+        keyboard: {enabled: true, onlyInViewport: true}, a11y: {enabled: true},
+        noSwipingSelector: 'button, input, a, .mrecs',
+        on: {slideChange: s => { cmp.index = s.activeIndex; stopCmpAudio(); }}
+      });
+    } else {
+      /* Swiper didn't load: a native scroll-snap row */
+      el.classList.add('is-fallback');
+      const w = $('.swiper-wrapper', el);
+      w.addEventListener('scroll', () => { cmp.index = Math.round(w.scrollLeft / (w.clientWidth || 1)); }, {passive: true});
+      requestAnimationFrame(() => { w.scrollLeft = cmp.index * w.clientWidth; });
+    }
+    mapFallback(cmpBox);
+  }
+  function setCmpSection(sec) {
+    cmp.sec = cmp.sec === sec ? null : sec;
+    stopCmpAudio();
+    $$('.mcard', cmpBox).forEach((card, i) => {
+      const b = BIRD(cmp.ids[i]);
+      $$('.msec', card).forEach(s => {
+        const open = s.getAttribute('data-sec') === cmp.sec, panel = $('.msec-panel', s);
+        s.classList.toggle('is-open', open);
+        $('.msec-btn', s).setAttribute('aria-expanded', open ? 'true' : 'false');
+        panel.innerHTML = open && b ? mPanel(cmp.sec, b) : '';
+      });
+    });
+    mapFallback(cmpBox);
+  }
+  mobileCmp.addEventListener('change', () => { if (cmp.open) renderCompare(); });
+
+  cmpBox.addEventListener('click', e => {
+    const t = e.target.closest('button');
+    if (!t) return;
+    if (t.id === 'addBtn') { cmp.adding = true; renderCompare(); const a = $('#cmpAdd'); if (a) a.focus(); return; }
+    if (t.classList.contains('msec-btn')) { setCmpSection(t.closest('.msec').getAttribute('data-sec')); return; }
+    if (t.classList.contains('msound')) { playCmp(t, t.getAttribute('data-aud')); return; }
+    if (t.hasAttribute('data-mgal')) {
+      const mid = t.getAttribute('data-mgal'), mb = BIRD(mid), mn = mb.imgs.length;
+      cmp.gal[mid] = ((cmp.gal[mid] || 0) + (+t.getAttribute('data-d')) + mn) % mn;
+      const g = galParts(mb), wrap = $('[data-gal-wrap="' + mid + '"]', modalEl), img = wrap && $('img', wrap);
+      if (img && g.im) { img.src = g.im.src; img.alt = imgAlt(mb, g.im); }
+      const capEl = $('[data-cap="' + mid + '"]', modalEl); if (capEl) capEl.textContent = g.cap;
+      return;
+    }
+    if (t.hasAttribute('data-remove')) {
+      const id = t.getAttribute('data-remove'), at = cmp.ids.indexOf(id);
+      cmp.ids = cmp.ids.filter(x => x !== id);
+      if (at !== -1 && at <= cmp.index) cmp.index = Math.max(0, cmp.index - 1);
+      renderCompare(); ($('[data-remove]', modalEl) || $('#cmpFind') || $('#cmpClose')).focus(); return;
+    }
+    if (t.hasAttribute('data-gal')) {
+      const gid = t.getAttribute('data-gal'), b = BIRD(gid), n = b.imgs.length;
+      cmp.gal[gid] = ((cmp.gal[gid] || 0) + (+t.getAttribute('data-d')) + n) % n;
+      renderCompare(); const same = $('[data-gal="' + gid + '"][data-d="' + t.getAttribute('data-d') + '"]', modalEl); if (same) same.focus();
+    }
+  });
+  function wireFinder(inp) {
+    typeahead({id: inp.id + '-opt', input: inp, pop: $('#' + inp.id + '-pop'), note: $('#' + inp.id + '-note'), list: $('#' + inp.id + '-list'),
+      exclude: e => cmp.ids.indexOf(String(e.sp.id)) !== -1,
+      onChoose: sp => {
+        const id = String(sp.id);
+        if (cmp.ids.indexOf(id) === -1 && cmp.ids.length < MAX_COMPARE) { cmp.ids.push(id); cmp.index = cmp.ids.length - 1; }
+        cmp.adding = false; renderCompare();
+        ($('#addBtn') || $('#cmpClose')).focus();
+      },
+      onEscape: a => {
+        if (a.isOpen()) a.close();
+        else if (inp.value) inp.value = '';
+        else if (cmp.adding) { cmp.adding = false; renderCompare(); const b = $('#addBtn'); if (b) b.focus(); }
+        else closeCompare();
+      }});
+  }
+
+  /* launch points: each similar-species card's Compare button, and Compare All */
+  const similarIds = () => current ? (Array.isArray(current.bird_similar) ? current.bird_similar : []).map(String).filter(id => byId.has(id) && id !== String(current.id)) : [];
+  sim.addEventListener('click', e => {
+    const b = e.target.closest('[data-compare]');
+    if (!b || !current) return;
+    e.preventDefault();
+    openCompare([current.id, b.getAttribute('data-compare')], b);
+  });
+  $$('[data-compare-all]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    if (current) openCompare([current.id, ...similarIds()], a);
+  }));
+
+  /* Email Prop sign-up: uses the browser's own field checks; nothing is sent anywhere yet */
+  $('#epForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.currentTarget;
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    const st = $('#epStatus'), who = $('#epName').textContent;
+    st.textContent = `Thanks for signing up! We’ll send you news about birds like the ${who}.`;
+    st.hidden = false;
+    f.reset();
   });
 
   /* ---------------- loading the manifest ---------------- */
@@ -1762,9 +2850,16 @@ button.side-link,button.ql{width:100%;text-align:left}
     const H = [10.7,13.8,15.3,12.2,26,50.4,70.3,73.3,82.5,85.6,88.6,82.5,81,73.3,64.2,64.2,64.2,50.4,64.2,50.4,26,50.4,26,26,10.7,12.2,9.2,12.2,18.3,12.2,12.2,9.2,12.2,12.2,7.6,9.2,12.2,7.6,7.6,7.6];
     const col = v => v > 84 ? 'var(--az600)' : v > 66 ? 'var(--az500)' : v > 40 ? 'var(--az400)' : 'var(--az300)';
     fill($('#bars'), H.map(v => h('span', {style: `height:${v}px;background:${col(v)}`})));
+    fill($('#idBars'), H.map(v => h('span', {style: `--h:${v};background:${col(v)}`})));
     const MEDIA = 'https://media.audubon.org/';
-    buildGallery([["nas_birdapi/web_apa_2012_24472_190792_markboyd_baltimore_oriole_kk-adult-female.jpg", "Adult female.", "Mark Boyd/Audubon Photography Awards", 1.5], ["nas_birdapi_hero/web_h_a1_4302_1_baltimore-oriole_shari_mccollough_kk-adult-male.jpg", "Adult male.", "Shari McCollough/Audubon Photography Awards", 1.5], ["nas_birdapi/web_baltimore_oriole_2_kk_glenda_simmons-immatures.jpg", "Immatures.", "Glenda Simmons/Audubon Photography Awards", 1.4], ["nas_birdapi/web_a1_3898_4_baltimore-oriole_lorraine_minns_kk-adult-male.jpg", "Adult male.", "Lorraine Minns/Audubon Photography Awards", 1.333], ["nas_birdapi/web_apa_2015_robertbunch_279427_baltimore_oriole_kk-adult-female-and-nestling.jpg", "Adult female and nestling.", "Robert Bunch/Audubon Photography Awards", 1.5], ["nas_birdapi/web_apa_2015_deborahbifulco_276655_baltimore_oriole_kk-adult-male.jpg", "Adult male.", "Deborah Bifulco/Audubon Photography Awards", 1.778], ["nas_birdapi/web_baltimore-oriole_05-29-2012-026-adult-female-or-immature-male.jpg", "Adult female or immature male.", "Brian Kushner", 1.72], ["nas_birdapi/web_baltimoreoriole_28779_228246_joannewuori_baltimore_oriole_kk_apa_2013-adult-female-and-adult-male.jpg", "Adult female and adult male.", "Joanne Wuor/Audubon Photography Awards", 1.456]].map(([path, caption, credits, ratio]) => ({url: MEDIA + path, caption, credits, ratio})),
+    const saved = [["nas_birdapi/web_apa_2012_24472_190792_markboyd_baltimore_oriole_kk-adult-female.jpg", "Adult female.", "Mark Boyd/Audubon Photography Awards", 1.5], ["nas_birdapi_hero/web_h_a1_4302_1_baltimore-oriole_shari_mccollough_kk-adult-male.jpg", "Adult male.", "Shari McCollough/Audubon Photography Awards", 1.5], ["nas_birdapi/web_baltimore_oriole_2_kk_glenda_simmons-immatures.jpg", "Immatures.", "Glenda Simmons/Audubon Photography Awards", 1.4], ["nas_birdapi/web_a1_3898_4_baltimore-oriole_lorraine_minns_kk-adult-male.jpg", "Adult male.", "Lorraine Minns/Audubon Photography Awards", 1.333], ["nas_birdapi/web_apa_2015_robertbunch_279427_baltimore_oriole_kk-adult-female-and-nestling.jpg", "Adult female and nestling.", "Robert Bunch/Audubon Photography Awards", 1.5], ["nas_birdapi/web_apa_2015_deborahbifulco_276655_baltimore_oriole_kk-adult-male.jpg", "Adult male.", "Deborah Bifulco/Audubon Photography Awards", 1.778], ["nas_birdapi/web_baltimore-oriole_05-29-2012-026-adult-female-or-immature-male.jpg", "Adult female or immature male.", "Brian Kushner", 1.72], ["nas_birdapi/web_baltimoreoriole_28779_228246_joannewuori_baltimore_oriole_kk_apa_2013-adult-female-and-adult-male.jpg", "Adult female and adult male.", "Joanne Wuor/Audubon Photography Awards", 1.456]].map(([path, caption, credits, ratio]) => ({url: MEDIA + path, caption, credits, ratio}));
+    buildGallery(saved,
       [{embed: 'https://player.vimeo.com/video/1203639277?h=b50774a660&byline=0&title=0&autoplay=1', caption: 'Adult female with chick.', credits: 'Xianwei Zeng/Audubon Photography Awards'}]);
+    /* ID page: the hero (adult male) leads, as in the live data; the traits are the Bird Guide's tags for this bird */
+    renderId({name: 'Baltimore Oriole', slug: DEFAULT_BIRD, desc: '',
+      photos: saved.slice().sort((a, b) => b.url.includes('_hero/') - a.url.includes('_hero/')),
+      t: {size: ['sparrow', 'robin'], color: ['black', 'orange', 'yellow', 'white', 'green'], wing: ['rounded'], tail: ['rounded', 'square']}});
+    fill(idSim, $$('#simScroll > *').map(n => n.cloneNode(true)));
   }
 
   applyAccent(BRAND_DEFAULT, '');
