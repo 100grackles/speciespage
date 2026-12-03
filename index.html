@@ -1656,6 +1656,19 @@ a.callout-link:hover::after{border-color:var(--border)}
 @media (max-width:1023px){:root[data-theme="dark"] .bb-pill{box-shadow:0 4px 40px rgba(0,0,0,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
 @media (max-width:1023px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sidebar{border-top-color:var(--border)}}
 @media (prefers-reduced-motion:reduce){.sidebar,.drawer-open .sidebar{transition:none}}
+/* mobile nav background (iOS Safari): the fade is its own fixed layer that runs from the top of the screen to the full
+   screen height (100lvh), so its lower part sits behind Safari's floating address bar. The fade starts 34px above the
+   pill (measured from the visible height, 100dvh, so it follows the address bar as it grows and shrinks) and keeps
+   fading all the way to the bottom of the screen. The nav itself has no background. */
+.bb-backdrop{display:none}
+@media (max-width:1023px){
+  .bb-backdrop{display:block;position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:29;pointer-events:none;
+    background:linear-gradient(to bottom,var(--bg-transparent) 0,var(--bg-transparent) calc(100vh - 104px - env(safe-area-inset-bottom,0px)),var(--bg) 100%);
+    background:linear-gradient(to bottom,var(--bg-transparent) 0,var(--bg-transparent) calc(100dvh - 104px - env(safe-area-inset-bottom,0px)),var(--bg) 100%)}
+  .bottombar{background:none}
+  .bottombar::before{content:none}
+}
+
 </style>
 <noscript><style>.is-loading [data-view].on{display:block!important}.api-status.loading{display:none!important}</style></noscript>
 <!-- Swiper (cards effect for Compare on phones), pinned -->
@@ -2286,6 +2299,7 @@ a.callout-link:hover::after{border-color:var(--border)}
 
     </div></main>
 
+    <div class="bb-backdrop" aria-hidden="true"></div>
     <nav class="bottombar" aria-label="Species shortcuts">
       <div class="bb-pill">
         <a class="bb-photo" href="#species" data-nav="species" aria-label="Overview"><img id="bbPhoto" src="https://media.audubon.org/nas_birdapi_hero/web_h_a1_4302_1_baltimore-oriole_shari_mccollough_kk-adult-male.jpg?width=80&amp;height=80&amp;auto=webp&amp;quality=80&amp;fit=crop" alt=""></a>
