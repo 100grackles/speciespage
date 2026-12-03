@@ -1466,9 +1466,7 @@ a.callout-link:hover::after{border-color:var(--border)}
 
 /* family menu from the breadcrumb (Bird Guide "Jump to Family"): each row is a link to that family on the Bird Guide */
 .fam{text-decoration:none}
-.fam:hover .name b{text-decoration:underline;text-underline-offset:3px}
 [data-bind="family"]{cursor:pointer}
-[data-bind="family"][aria-expanded="true"]{text-decoration:underline;text-underline-offset:3px}
 .fam-pop{position:fixed;z-index:65;width:min(500px,calc(100vw - 24px));display:flex;flex-direction:column;overflow:hidden;background:var(--ui-focus-background);border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 10px var(--scrim-20)}
 .fam-scroll{max-height:min(640px,calc(100vh - 160px));overflow-y:auto;overscroll-behavior:contain}
 .fam-pop .letter{position:sticky;top:0;z-index:1;height:29px;display:flex;align-items:center;background:var(--ui-focus-background)}
@@ -1479,17 +1477,12 @@ a.callout-link:hover::after{border-color:var(--border)}
 .fam:hover,.fam:focus-visible{background:var(--bg-muted);outline:none}
 .fam:focus-visible{box-shadow:inset 3px 0 0 var(--ui-primary)}
 /* the current family / species is highlighted as soon as the menu opens */
-.fam[aria-current="true"]{background:var(--id-muted);box-shadow:inset 3px 0 0 var(--primary-id)}
-.fam[aria-current="true"] .name b{color:#3056b5}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fam[aria-current="true"] .name b{color:var(--primary-id)}}
-:root[data-theme="dark"] .fam[aria-current="true"] .name b{color:var(--primary-id)}
 .fam .sil{flex:none;width:60px;height:60px;display:grid;place-items:center;color:var(--fg)}
 .fam .sil svg{width:50px;height:50px;fill:currentColor}
 .fam .name{flex:1;min-width:0}
 .fam .name b{display:block;font-weight:var(--w-med);font-size:16px;line-height:24px}
 .fam .name i{display:block;font-family:var(--font-serif);font-style:italic;font-size:14px;line-height:18px;color:var(--fg-accent)}
 .fam .num{flex:none;min-width:2ch;font-size:14px;text-align:right;color:var(--fg-muted)}
-.fam .go{flex:none;font-size:12px;color:var(--fg-muted)}
 
 /* pagination (Figma "Pagination"): Previous / Next at the bottom of every page; phones show Next only */
 .pager{padding-top:40px}
@@ -1576,6 +1569,22 @@ a.callout-link:hover::after{border-color:var(--border)}
 #cmpBack .cmp-range .map,#cmpBack .cmp-range .nomap{width:334px;max-width:100%}
 /* attribute callouts on the tinted Description band: the gradient sits on a solid UI/background base (Figma), so they read as cards */
 #cmpBack .callout.trait{background:linear-gradient(180deg,var(--bg-transparent) 0%,var(--bg-muted) 100%),var(--ui-background)}
+/* breadcrumbs: a bigger click/tap target for each link (10px above/below, 6px to the sides) without moving anything */
+.eyebrow a{position:relative}
+.eyebrow a::after{content:"";position:absolute;inset:-10px -6px}
+/* family link: name + dropdown chevron (Figma: 9px solid chevron-down, muted, in a 20px slot, 5px gap) */
+.eyebrow [data-bind="family"]{display:inline-flex;align-items:center;gap:5px}
+.eyebrow [data-bind="family"] i{letter-spacing:0}
+
+/* family dropdown: the Bird Guide's design (audubon-bird-guide-v2): subtle 5% border, plain hover highlight,
+   current family shows the same highlight as hover (no blue, no border, no underline, no arrows) */
+.fam-pop{border-color:var(--border-ui);box-shadow:0 4px 10px var(--scrim-20)}
+.fam{gap:30px;padding:8px 22px 8px 8px;border-top-color:var(--border-ui)}
+.fam:hover,.fam:focus-visible,.fam[aria-current="true"]{background:var(--bg-muted);outline:none}
+.fam:focus-visible{box-shadow:inset 3px 0 0 var(--ui-primary)}
+.fam .name b{color:var(--fg)}
+.fam .name i{font-family:inherit;font-style:italic;font-size:14px;line-height:16px;color:var(--fg)}
+.fam .num{color:var(--fg)}
 </style>
 <noscript><style>.is-loading [data-view].on{display:block!important}.api-status.loading{display:none!important}</style></noscript>
 <!-- Swiper (cards effect for Compare on phones), pinned -->
@@ -1685,7 +1694,7 @@ a.callout-link:hover::after{border-color:var(--border)}
     <section data-view="species" class="on" aria-label="Species summary">
       <div class="page-head">
         <div class="titleblock">
-          <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://100grackles.github.io/birdguide/">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://100grackles.github.io/birdguide/#fam-blackbirds-and-orioles" data-bind="family" aria-haspopup="dialog" aria-expanded="false" aria-controls="famPop">Blackbirds and Orioles</a></nav>
+          <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://100grackles.github.io/birdguide/">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://100grackles.github.io/birdguide/#fam-blackbirds-and-orioles" data-bind="family" aria-haspopup="dialog" aria-expanded="false" aria-controls="famPop"><span class="fam-name">Blackbirds and Orioles</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a></nav>
           <div class="lockup">
             <h1 class="h2-abril">Baltimore Oriole</h1>
             <p class="sci">Icterus galbula</p>
@@ -1894,7 +1903,7 @@ a.callout-link:hover::after{border-color:var(--border)}
     <!-- =========================== GALLERY =========================== -->
     <section data-view="gallery" aria-label="Photo gallery">
       <div style="padding-top:36px">
-        <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://100grackles.github.io/birdguide/">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://100grackles.github.io/birdguide/#fam-blackbirds-and-orioles" data-bind="family" aria-haspopup="dialog" aria-expanded="false" aria-controls="famPop">Blackbirds and Orioles</a></nav>
+        <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://100grackles.github.io/birdguide/">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://100grackles.github.io/birdguide/#fam-blackbirds-and-orioles" data-bind="family" aria-haspopup="dialog" aria-expanded="false" aria-controls="famPop"><span class="fam-name">Blackbirds and Orioles</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a></nav>
         <h1 class="gal-title" id="galTitle">Baltimore Oriole Gallery</h1>
         <div class="gal-controls" id="galControls">
           <div class="gal-bar">
@@ -1943,7 +1952,7 @@ a.callout-link:hover::after{border-color:var(--border)}
     <!-- =========================== IDENTIFICATION (Figma "ID") =========================== -->
     <section data-view="identification" aria-labelledby="idTitle">
       <div class="id-head">
-        <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://100grackles.github.io/birdguide/">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://100grackles.github.io/birdguide/#fam-blackbirds-and-orioles" data-bind="family" aria-haspopup="dialog" aria-expanded="false" aria-controls="famPop">Blackbirds and Orioles</a></nav>
+        <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://100grackles.github.io/birdguide/">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://100grackles.github.io/birdguide/#fam-blackbirds-and-orioles" data-bind="family" aria-haspopup="dialog" aria-expanded="false" aria-controls="famPop"><span class="fam-name">Blackbirds and Orioles</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a></nav>
         <div class="id-lockup">
           <h1 class="id-title" id="idTitle">Identify the Baltimore Oriole</h1>
           <h2 class="id-sub" id="idGlance">At a Glance</h2>
@@ -1993,7 +2002,7 @@ a.callout-link:hover::after{border-color:var(--border)}
     <!-- =========================== CONSERVATION (Figma "Conservation") =========================== -->
     <section data-view="conservation" aria-labelledby="cvTitle">
       <div class="id-head">
-        <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://100grackles.github.io/birdguide/">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://100grackles.github.io/birdguide/#fam-blackbirds-and-orioles" data-bind="family" aria-haspopup="dialog" aria-expanded="false" aria-controls="famPop">Blackbirds and Orioles</a></nav>
+        <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://100grackles.github.io/birdguide/">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://100grackles.github.io/birdguide/#fam-blackbirds-and-orioles" data-bind="family" aria-haspopup="dialog" aria-expanded="false" aria-controls="famPop"><span class="fam-name">Blackbirds and Orioles</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a></nav>
         <div class="id-lockup">
           <h1 class="id-title" id="cvTitle"><span data-bind="name">Baltimore Oriole</span> Conservation</h1>
           <h2 class="id-sub" id="cvGlance">At a Glance</h2>
@@ -2093,7 +2102,7 @@ a.callout-link:hover::after{border-color:var(--border)}
       <div class="snd-top">
         <div class="snd-text">
           <div class="id-head">
-            <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://100grackles.github.io/birdguide/">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://100grackles.github.io/birdguide/#fam-blackbirds-and-orioles" data-bind="family" aria-haspopup="dialog" aria-expanded="false" aria-controls="famPop">Blackbirds and Orioles</a></nav>
+            <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://100grackles.github.io/birdguide/">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://100grackles.github.io/birdguide/#fam-blackbirds-and-orioles" data-bind="family" aria-haspopup="dialog" aria-expanded="false" aria-controls="famPop"><span class="fam-name">Blackbirds and Orioles</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a></nav>
             <div class="id-lockup">
               <h1 class="id-title" id="sndTitle">Hear the <span data-bind="name">Baltimore Oriole</span></h1>
               <h2 class="id-sub" id="sndCount">12 Sounds</h2>
@@ -2130,7 +2139,7 @@ a.callout-link:hover::after{border-color:var(--border)}
     <!-- =========================== EXPLORE (Figma "Explore") =========================== -->
     <section data-view="explore" aria-labelledby="exTitle">
       <div class="id-head">
-        <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://100grackles.github.io/birdguide/">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://100grackles.github.io/birdguide/#fam-blackbirds-and-orioles" data-bind="family" aria-haspopup="dialog" aria-expanded="false" aria-controls="famPop">Blackbirds and Orioles</a></nav>
+        <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://100grackles.github.io/birdguide/">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://100grackles.github.io/birdguide/#fam-blackbirds-and-orioles" data-bind="family" aria-haspopup="dialog" aria-expanded="false" aria-controls="famPop"><span class="fam-name">Blackbirds and Orioles</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a></nav>
         <div class="id-lockup"><h1 class="id-title" id="exTitle">More About the <span data-bind="name">Baltimore Oriole</span></h1></div>
       </div>
       <!-- articles, centers and plants are Figma placeholders; the plate and mural are the Baltimore Oriole's -->
@@ -2502,7 +2511,7 @@ a.callout-link:hover::after{border-color:var(--border)}
     $('b', prof).textContent = name;
     $('em', prof).textContent = sci;
     $$('[data-bind="family"]').forEach(a => {
-      a.textContent = fam;
+      ($('.fam-name', a) || a).textContent = fam;   /* keep the dropdown chevron */
       a.href = fam ? `${BIRD_GUIDE}#fam-${slugify(fam)}` : BIRD_GUIDE;
       a.hidden = !fam;
       if (a.previousElementSibling) a.previousElementSibling.hidden = !fam;
@@ -3715,7 +3724,7 @@ a.callout-link:hover::after{border-color:var(--border)}
       const L = f.name.charAt(0).toUpperCase();
       if (L !== letter) { letter = L; html += '<div class="letter" role="presentation"><span>' + esc(L) + '</span></div>'; }
       html += '<a class="fam" href="' + esc(BIRD_GUIDE + '#fam-' + slugify(f.name)) + '" data-fam="' + esc(f.name) + '"' + (f.name === cur ? ' aria-current="true"' : '') + '><span class="sil">' + famSil(f.name) + '</span>' +
-        '<span class="name"><b>' + esc(f.name) + '</b>' + (f.sci ? '<i>' + esc(f.sci) + '</i>' : '') + '</span><span class="num" aria-label="' + f.list.length + ' species">' + f.list.length + '</span><i class="fa-solid fa-arrow-right go" aria-hidden="true"></i></a>';
+        '<span class="name"><b>' + esc(f.name) + '</b>' + (f.sci ? '<i>' + esc(f.sci) + '</i>' : '') + '</span><span class="num" aria-label="' + f.list.length + ' species">' + f.list.length + '</span></a>';
     }
     famList.innerHTML = html;
     famPop.setAttribute('aria-label', 'Bird families');
