@@ -1687,6 +1687,19 @@ a.callout-link:hover::after{border-color:var(--border)}
 /* breadcrumbs on phones: just "Bird Guide" on every page (no arrow, no family) */
 @media (max-width:1023px){.eyebrow i,.eyebrow [data-bind="family"]{display:none!important}}
 
+/* iOS 26 Safari paints a solid bar behind its address bar in the background color of any fixed element near the bottom
+   edge, even an invisible one. While the menu is closed, the sheet and its scrim leave the page entirely (display:none),
+   so nothing is there to sample. @starting-style + discrete display transitions keep the open/close animations. */
+@media (max-width:1023px){
+  .sidebar{display:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s ease,visibility .28s allow-discrete,display .28s allow-discrete}
+  .drawer-open .sidebar{display:flex;transform:none;opacity:1;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s ease,visibility .28s allow-discrete,display .28s allow-discrete}
+  @starting-style{.drawer-open .sidebar{transform:translateY(20%);opacity:0}}
+  .scrim{display:none;transition:opacity .25s,visibility .25s allow-discrete,display .25s allow-discrete}
+  .drawer-open .scrim{display:block;visibility:visible;opacity:1;transition:opacity .25s,visibility .25s allow-discrete,display .25s allow-discrete}
+  @starting-style{.drawer-open .scrim{opacity:0}}
+}
+@media (max-width:1023px) and (prefers-reduced-motion:reduce){.sidebar,.drawer-open .sidebar,.scrim,.drawer-open .scrim{transition:none}}
+
 </style>
 <noscript><style>.is-loading [data-view].on{display:block!important}.api-status.loading{display:none!important}</style></noscript>
 <!-- Swiper (cards effect for Compare on phones), pinned -->
@@ -2320,7 +2333,7 @@ a.callout-link:hover::after{border-color:var(--border)}
     <nav class="bottombar" aria-label="Species shortcuts">
       <div class="bb-pill">
         <a class="bb-photo" href="#species" data-nav="species" aria-label="Overview"><img id="bbPhoto" src="https://media.audubon.org/nas_birdapi_hero/web_h_a1_4302_1_baltimore-oriole_shari_mccollough_kk-adult-male.jpg?width=80&amp;height=80&amp;auto=webp&amp;quality=80&amp;fit=crop" alt=""></a>
-        <button type="button" data-open-drawer aria-label="Species menu" aria-controls="sidebar" aria-expanded="false"><i class="fa-regular fa-bars"></i></button>
+        <button type="button" data-open-drawer aria-label="Species menu" aria-controls="sidebar" aria-expanded="false"><i class="fa-regular fa-list"></i></button>
         <a href="#gallery" data-nav="gallery" aria-label="Gallery"><i class="fa-regular fa-camera"></i></a>
         <a href="#sound" data-nav="sound" data-sound-item aria-label="Sounds"><i class="fa-regular fa-volume"></i></a>
       </div>
