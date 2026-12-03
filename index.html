@@ -1657,19 +1657,6 @@ a.callout-link:hover::after{border-color:var(--border)}
 @media (max-width:1023px){:root[data-theme="dark"] .bb-pill{box-shadow:0 4px 40px rgba(0,0,0,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
 @media (max-width:1023px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sidebar{border-top-color:var(--border)}}
 @media (prefers-reduced-motion:reduce){.sidebar,.drawer-open .sidebar{transition:none}}
-/* mobile nav background. iOS 26 Safari clips fully opaque fixed layers at the top of its floating address bar, while
-   layers with any transparency are composited separately and paint behind it. So the fade layer has opacity .99. It is
-   anchored to the bottom and runs 160px below the visible edge, under the address bar (not a viewport-sized fixed layer,
-   which Safari 26.0 also mishandled). The fade starts 34px above the pill. On iOS it keeps fading behind the address bar,
-   reaching the page color ~72px below the visible edge; elsewhere nothing shows below the edge, so it completes there. */
-.bb-backdrop{display:none}
-@media (max-width:1023px){
-  .bb-backdrop{display:block;position:fixed;left:0;right:0;top:auto;bottom:-160px;height:calc(104px + env(safe-area-inset-bottom,0px) + 160px);z-index:29;pointer-events:none;opacity:.99;
-    background:linear-gradient(to bottom,var(--bg-transparent) 0,var(--bg) calc(104px + env(safe-area-inset-bottom,0px)),var(--bg) 100%)}
-}
-@supports (-webkit-touch-callout:none){@media (max-width:1023px){
-  .bb-backdrop{background:linear-gradient(to bottom,var(--bg-transparent) 0,var(--bg) calc(104px + env(safe-area-inset-bottom,0px) + 72px),var(--bg) 100%)}
-}}
 @media (max-width:1023px){
   .bottombar{background:none}
   .bottombar::before{content:none}
@@ -1680,6 +1667,25 @@ a.callout-link:hover::after{border-color:var(--border)}
   .scrim{visibility:hidden;transition:opacity .25s,visibility 0s linear .25s}
   .drawer-open .scrim{visibility:visible;transition:opacity .25s}
 }
+
+/* mobile nav (Figma "Landing Mobile" 65421:29358): no background behind the nav, just the pill's shadow.
+   Light: 0 14px 90px black 23%, 8px blur. Dark keeps the dark frame's heavier shadow (black 70%). */
+@media (max-width:1023px){
+  .bottombar{background:none}
+  .bb-pill,.bb-pill.bb-menu{box-shadow:0 14px 90px rgba(0,0,0,.23);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+}
+@media (max-width:1023px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bb-pill{box-shadow:0 4px 40px rgba(0,0,0,.7)}}
+@media (max-width:1023px){:root[data-theme="dark"] .bb-pill{box-shadow:0 4px 40px rgba(0,0,0,.7)}}
+
+/* Gallery tabs on phones: the row bleeds to both screen edges and scrolls; it starts at the content edge */
+@media (max-width:1023px){
+  .gal-bar{margin:0 calc(var(--pad) * -1);padding:0 0 4px var(--pad);scroll-padding-inline:var(--pad);justify-content:flex-start;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .gal-bar .tabs{margin:0;padding:0;justify-content:flex-start}
+  .gal-bar::after{content:"";flex:0 0 calc(var(--pad) - 8px)}   /* end space: with the 8px gap, 20px after the last tab (some browsers drop a scroller's end padding) */
+}
+
+/* breadcrumbs on phones: just "Bird Guide" on every page (no arrow, no family) */
+@media (max-width:1023px){.eyebrow i,.eyebrow [data-bind="family"]{display:none!important}}
 
 </style>
 <noscript><style>.is-loading [data-view].on{display:block!important}.api-status.loading{display:none!important}</style></noscript>
@@ -2311,7 +2317,6 @@ a.callout-link:hover::after{border-color:var(--border)}
 
     </div></main>
 
-    <div class="bb-backdrop" aria-hidden="true"></div>
     <nav class="bottombar" aria-label="Species shortcuts">
       <div class="bb-pill">
         <a class="bb-photo" href="#species" data-nav="species" aria-label="Overview"><img id="bbPhoto" src="https://media.audubon.org/nas_birdapi_hero/web_h_a1_4302_1_baltimore-oriole_shari_mccollough_kk-adult-male.jpg?width=80&amp;height=80&amp;auto=webp&amp;quality=80&amp;fit=crop" alt=""></a>
