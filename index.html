@@ -1382,6 +1382,146 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
 .tile:hover img{transform:none}
 @media (min-width:600px) and (max-width:1023px){.mrow{gap:3px}.tile{border:0}}
 @media (max-width:599px){.mosaic{gap:10px}.mrow{gap:10px;margin-bottom:0}}
+/* ===================== DECEMBER UPDATES ===================== */
+/* search notes (Figma "Search Typeahead"): "label value" with the value in Medium, UI/foreground-accent; 8px between rows */
+.search-list li + li{margin-top:8px}
+.search-list small{color:var(--fg-accent)}
+.search-list small b,#cmpBack .search-list small b{display:inline;font-size:inherit;line-height:inherit;font-weight:var(--w-med);white-space:normal;overflow:visible}
+#cmpBack .search-list li + li{margin-top:8px}
+#cmpBack .search-list small{color:var(--s-fg-accent)}
+
+/* Now balloon: Figma text style uses UI/focus-background on UI/primary-id, so it reads in both modes */
+.now b{color:var(--ui-focus-background)}
+
+/* callouts: the 1px UI/subtle-border-ui stroke sits INSIDE the box, over the fill, clipped to the rounded corners (Figma) */
+.callout{position:relative;border:0;overflow:hidden}
+.callout::after{content:"";position:absolute;inset:0;z-index:2;border:1px solid var(--border-ui);border-radius:inherit;pointer-events:none}
+/* the Location callout links to the location section */
+a.callout-link{color:inherit;text-decoration:none;cursor:pointer}
+a.callout-link:hover::after{border-color:var(--border)}
+.location{scroll-margin-top:24px}
+@media (max-width:1023px){.location{scroll-margin-top:96px}}
+
+/* cream buttons (Compare on bird cards, Get the App on the promo) always sit on photos: keep the light-mode button in both modes */
+.btn-cream,.bird-card .btn-cream,.sim-compare{background:#fff9f0;color:#161b26}
+
+/* Conservation map: a plain color for now */
+.cmap-map{background:var(--bg-muted)}
+@media (max-width:1023px){.cmap-map{background:var(--bg-muted);aspect-ratio:10/9}}
+
+/* Photos nav (Figma): pill tabs + Filter button in one row */
+.gal-controls{position:relative}
+.gal-bar{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.gal-bar::-webkit-scrollbar{display:none}
+.gal-bar .tabs{overflow:visible;padding:0;flex:none}
+.gal-filter-btn{flex:none}
+.gal-filter-btn[aria-expanded="true"]{background:var(--bg-muted)}
+.pf-badge{display:inline-grid;place-items:center;min-width:20px;height:18px;margin-left:5px;padding:0 5px;border-radius:30px;background:var(--primary-id);color:var(--ui-focus-background);font-size:12px;font-weight:var(--w-med);line-height:1}
+.gal-empty{margin-top:24px;padding:40px 24px;border-radius:16px;background:var(--bg-muted);text-align:center}
+.gal-empty p{margin:0 0 4px;font-weight:var(--w-med);font-size:16px;color:var(--fg-accent)}
+.gal-empty .btn{margin-top:12px}
+/* applied-filter chips (as on the Bird Guide) */
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:11px;padding-top:16px}
+.chips:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:9px;height:29px;padding:0 10px;border:1px solid var(--border);border-radius:25px;background:var(--bg-muted);color:var(--fg);font-size:12px;letter-spacing:.01em}
+.chip i{color:var(--fg-muted);font-size:12px}
+.chip:hover{border-color:var(--fg)}
+.clear-link{font-size:12px;text-decoration:underline;text-underline-offset:2px;color:var(--fg-muted)}
+/* Filter dropdown (Figma "Photo Filters"): opens below the Filter button */
+.photo-filters{position:absolute;z-index:30;width:392px;max-height:min(560px,calc(100vh - 140px));display:flex;flex-direction:column;overflow:hidden;
+  background:var(--bg);border:1px solid var(--border-ui);border-radius:16px;box-shadow:var(--shadow-card)}
+.pf-head{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;border-bottom:1px solid var(--bg-muted);flex:none}
+.pf-head h3{margin:0;font-weight:var(--w-med);font-size:14px;line-height:18px;letter-spacing:.42px;color:var(--fg)}
+.pf-acts{display:flex;align-items:center;gap:7px}
+.pf-mini{padding:7px 10px;border-radius:25px;background:var(--bg-muted);color:var(--fg);font-size:12px;line-height:15px;letter-spacing:.36px}
+.pf-x{width:31px;height:29px;display:grid;place-items:center;border-radius:25px;background:var(--bg-muted);color:var(--fg);font-size:15px}
+.pf-mini:hover,.pf-x:hover{background:var(--bg-accent)}
+.pf-body{overflow-y:auto;overscroll-behavior:contain;padding-bottom:10px}
+.pf-sec-head{display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
+.pf-sec-head h4{margin:0;font-weight:var(--w-med);font-size:18px;line-height:24px;letter-spacing:.54px;color:var(--fg)}
+.pf-opts{display:flex;flex-wrap:wrap;gap:6px;padding:5px 20px 25px;border-bottom:1px solid var(--bg-muted)}
+.pf-sec:last-child .pf-opts{border-bottom:0}
+.pf-opt{display:flex;align-items:center;gap:5px;flex:0 0 calc(50% - 3px);height:50px;padding:10px 5px 10px 15px;border:1px solid transparent;border-radius:44px;background:var(--bg-muted);color:var(--fg);
+  font-weight:var(--w-med);font-size:16px;line-height:24px;letter-spacing:.48px;text-align:left}
+.pf-opt:hover{border-color:var(--border)}
+.pf-check{display:none;width:11.5px;height:8px;flex:none}
+.pf-opt[aria-pressed="true"]{padding-left:12px;background:var(--id-accent);color:var(--icons-azure-foreground)}
+.pf-opt[aria-pressed="true"] .pf-check{display:block}
+@media (max-width:599px){
+  .photo-filters{left:0;right:0;top:calc(45px + 12px);width:auto}
+}
+/* ===================== DECEMBER UPDATES (2) ===================== */
+/* filter Clear buttons only when there's something to clear; a section's hidden Clear keeps its space so headings don't shift */
+.pf-sec-head .pf-mini[hidden]{display:inline-block!important;visibility:hidden}
+
+/* bird species photos in circles get the same 1px inside stroke as the gallery photos (UI/subtle-border-accent, over the image) */
+.side-profile img,.search-list img,.ep-photo img,.fam-sp img,#cmpBack .col-head .who img,#cmpBack .search-list img,.ab-who img{border:0;outline:1px solid var(--border);outline-offset:-1px}
+.ep-photo img{background-clip:border-box}
+
+/* Compare "Add a bird": results float above everything instead of being clipped by the comparison table */
+#cmpBack .finder .search-pop.is-floating{position:fixed;right:auto;z-index:100;max-height:360px}
+
+/* photo captions on the Summary carousel (mobile): the light-theme caption in both modes */
+@media (max-width:1023px){.slide span{background:rgba(0,0,0,.39);color:#fff9f0}}
+
+/* family menu from the breadcrumb (Bird Guide "Jump to Family") */
+[data-bind="family"]{cursor:pointer}
+[data-bind="family"][aria-expanded="true"]{text-decoration:underline;text-underline-offset:3px}
+.fam-pop{position:fixed;z-index:65;width:min(500px,calc(100vw - 24px));display:flex;flex-direction:column;overflow:hidden;background:var(--ui-focus-background);border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 10px var(--scrim-20)}
+.fam-scroll{max-height:min(640px,calc(100vh - 160px));overflow-y:auto;overscroll-behavior:contain}
+.fam-pop .letter{position:sticky;top:0;z-index:1;height:29px;display:flex;align-items:center;background:var(--ui-focus-background)}
+.fam-pop .letter span{display:grid;place-items:center;width:37px;height:24px;border-radius:0 6px 6px 0;background:var(--green-bg);color:var(--green-fg);font-size:16px;font-weight:var(--w-med)}
+.fam,.fam-sp{display:flex;align-items:center;width:100%;gap:24px;padding:8px 18px 8px 8px;border-top:1px solid var(--border-ui);text-align:left;color:var(--fg);scroll-margin-top:29px}
+.fam{min-height:77px}
+.letter+.fam{border-top:0}
+.fam:hover,.fam-sp:hover,.fam:focus-visible,.fam-sp:focus-visible{background:var(--bg-muted);outline:none}
+.fam:focus-visible,.fam-sp:focus-visible{box-shadow:inset 3px 0 0 var(--ui-primary)}
+/* the current family / species is highlighted as soon as the menu opens */
+.fam[aria-current="true"],.fam-sp[aria-current="true"]{background:var(--id-muted);box-shadow:inset 3px 0 0 var(--primary-id)}
+.fam[aria-current="true"] .name b,.fam-sp[aria-current="true"] .name b{color:#3056b5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fam[aria-current="true"] .name b,:root:not([data-theme="light"]) .fam-sp[aria-current="true"] .name b{color:var(--primary-id)}}
+:root[data-theme="dark"] .fam[aria-current="true"] .name b,:root[data-theme="dark"] .fam-sp[aria-current="true"] .name b{color:var(--primary-id)}
+.fam .sil,.fam-title .sil{flex:none;width:60px;height:60px;display:grid;place-items:center;color:var(--fg)}
+.fam .sil svg,.fam-title .sil svg{width:50px;height:50px;fill:currentColor}
+.fam .name,.fam-sp .name{flex:1;min-width:0}
+.fam .name b,.fam-sp .name b,.fam-title b{display:block;font-weight:var(--w-med);font-size:16px;line-height:24px}
+.fam .name i,.fam-sp .name i,.fam-title i{display:block;font-family:var(--font-serif);font-style:italic;font-size:14px;line-height:18px;color:var(--fg-accent)}
+.fam .num{flex:none;min-width:2ch;font-size:14px;text-align:right;color:var(--fg-muted)}
+.fam .go{flex:none;font-size:12px;color:var(--fg-muted)}
+.fam-sp{gap:14px;padding:8px 18px 8px 14px}
+.fam-sp img,.fam-sp .noimg{width:44px;height:44px;flex:none;border-radius:50%;object-fit:cover;background:var(--bg-muted)}
+.fam-head{position:sticky;top:0;z-index:1;display:flex;flex-direction:column;gap:6px;padding:10px 14px 12px;background:var(--ui-focus-background);border-bottom:1px solid var(--border-ui)}
+.fam-back{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:29px;padding:0 12px;border-radius:25px;background:var(--bg-muted);font-size:12px;color:var(--fg)}
+.fam-title{display:flex;align-items:center;gap:12px}
+
+/* pagination (Figma "Pagination"): Previous / Next at the bottom of every page; phones show Next only */
+.pager{padding-top:40px}
+.pager-in{display:flex;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.pg{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:20px;padding:50px;color:var(--fg);text-decoration:none}
+.pg.next{background:var(--ui-focus-background)}
+.pg.prev + .pg.next{border-left:1px solid var(--border)}
+.pg:hover .pg-n{text-decoration:underline;text-underline-offset:3px}
+.pg-arrow{flex:none;width:49px;font-size:25px;text-align:center;color:var(--fg-muted)}
+.pg-ic{flex:none;width:57px;height:57px;border-radius:50%;display:grid;place-items:center;font-size:24px}
+.pg-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;padding-right:20px}
+.pg-k{font-weight:var(--w-med);font-size:13px;line-height:normal;letter-spacing:.195em;text-transform:uppercase;color:var(--primary-id)}
+.pg-n{font-weight:var(--w-bold);font-size:23px;line-height:27px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-d{font-weight:var(--w-book);font-size:15px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* keep every description on one line at all desktop widths: tighter spacing below 1440, Previous above Next below 1280 */
+@media (min-width:1280px) and (max-width:1439px){.pg{padding:36px 32px;gap:16px}.pg-arrow{width:32px;font-size:22px}.pg-t{padding-right:0}}
+@media (min-width:1024px) and (max-width:1279px){.pager-in{flex-direction:column}.pg{padding:28px 32px;gap:16px}.pg.prev + .pg.next{border-left:0;border-top:1px solid var(--border)}.pg-arrow{width:32px;font-size:22px}.pg-t{padding-right:0}}
+/* Previous/Next label: Figma's UI/primary-id is 4.4:1 on the cream half in light mode, so use Azure 700 there (dark mode keeps primary-id) */
+.pg-k{color:#3056b5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pg-k{color:var(--primary-id)}}
+:root[data-theme="dark"] .pg-k{color:var(--primary-id)}
+@media (max-width:1023px){
+  .pager{padding-top:20px}
+  .pg.prev{display:none}
+  .pg.prev + .pg.next{border-left:0}
+  .pg{padding:24px 16px}
+  .pg-t{padding-right:20px}
+  .pg-d{white-space:normal}
+}
 </style>
 <noscript><style>.is-loading [data-view].on{display:block!important}.api-status.loading{display:none!important}</style></noscript>
 <!-- Swiper (cards effect for Compare on phones), pinned -->
@@ -1451,7 +1591,7 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
           <li><a class="side-link" href="#explore" data-nav="explore"><i class="fa-regular fa-binoculars"></i>Explore</a></li>
         </ul>
       </div>
-      <a class="side-link side-back" href="https://www.audubon.org/bird-guide"><i class="fa-solid fa-chevron-left"></i>Bird Guide</a>
+      <a class="side-link side-back" href="https://100grackles.github.io/birdguide/"><i class="fa-solid fa-chevron-left"></i>Bird Guide</a>
     </div>
   </aside>
   <div class="scrim" data-close-drawer></div>
@@ -1491,7 +1631,7 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
     <section data-view="species" class="on" aria-label="Species summary">
       <div class="page-head">
         <div class="titleblock">
-          <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://www.audubon.org/bird-guide">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://www.audubon.org/bird-guide?family=blackbird" data-bind="family">Blackbirds and Orioles</a></nav>
+          <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://100grackles.github.io/birdguide/">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://100grackles.github.io/birdguide/#fam-blackbirds-and-orioles" data-bind="family" aria-haspopup="dialog" aria-expanded="false" aria-controls="famPop">Blackbirds and Orioles</a></nav>
           <div class="lockup">
             <h1 class="h2-abril">Baltimore Oriole</h1>
             <p class="sci">Icterus galbula</p>
@@ -1528,20 +1668,20 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
           <p class="body2" id="glanceText">One of the most brilliantly colored songbirds in the east, flaming orange and black, sharing the heraldic colors of the coat of arms of 17th-century Lord Baltimore. Widespread east of the Great Plains, Baltimore Orioles are often very common in open woods and groves in summer. Their bag-shaped hanging nests, artfully woven of plant fibers, are familiar sights in the shade trees in towns. This bird was formerly considered to belong to the same species as the western Bullock’s Oriole, under the combined name of Northern Oriole.</p>
         </div>
         <div class="infoboxes" id="infoboxes">
-          <div class="callout id">
+          <a class="callout id callout-link" href="#location" aria-label="Portland, ME: see when this species is here">
             <div class="t"><i class="fa-solid fa-location-check" style="color:var(--primary-id)"></i>Portland, ME</div>
             <div>
               <div class="spark"><svg class="curve"><use href="#i-spark"/></svg><svg class="pin"><use href="#i-pin"/></svg></div>
               <div class="spark-x"><span>Jan</span><span>Next Yr.</span></div>
             </div>
-          </div>
+          </a>
           <div class="callout"><div class="t"><span class="iucn">LC</span>IUCN Status</div><div class="v">Low Concern</div></div>
           <div class="callout"><div class="t"><svg class="i"><use href="#i-family"/></svg>Family</div><div class="v">Blackbirds and Orioles</div></div>
           <div class="callout"><div class="t"><i class="fa-solid fa-arrow-up-right" style="color:var(--green-fg)"></i>Population Est.</div><div class="v">9 Million</div></div>
         </div>
       </div>
 
-      <section class="location" aria-labelledby="locTitle">
+      <section class="location" id="location" aria-labelledby="locTitle">
         <div class="loc-text">
           <div class="loc-top">
             <span class="fact-icon"><i class="fa-solid fa-location-check" id="locIcon"></i></span>
@@ -1700,15 +1840,26 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
     <!-- =========================== GALLERY =========================== -->
     <section data-view="gallery" aria-label="Photo gallery">
       <div style="padding-top:36px">
-        <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://www.audubon.org/bird-guide">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://www.audubon.org/bird-guide?family=blackbird" data-bind="family">Blackbirds and Orioles</a></nav>
+        <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://100grackles.github.io/birdguide/">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://100grackles.github.io/birdguide/#fam-blackbirds-and-orioles" data-bind="family" aria-haspopup="dialog" aria-expanded="false" aria-controls="famPop">Blackbirds and Orioles</a></nav>
         <h1 class="gal-title" id="galTitle">Baltimore Oriole Gallery</h1>
-        <div class="tabs" role="tablist" aria-label="Filter media" id="galTabs">
-          <button class="tab" role="tab" aria-selected="true" data-filter="all">All <small>9</small></button>
-          <button class="tab" role="tab" aria-selected="false" data-filter="photo"><i class="fa-solid fa-camera"></i>Photos <small>8</small></button>
-          <button class="tab" role="tab" aria-selected="false" data-filter="video"><i class="fa-solid fa-video"></i>Videos <small>1</small></button>
-          <button class="tab" role="tab" aria-selected="false" data-filter="award"><i class="fa-solid fa-trophy"></i>Audubon Awards <small>8</small></button>
+        <div class="gal-controls" id="galControls">
+          <div class="gal-bar">
+            <div class="tabs" role="tablist" aria-label="Media type" id="galTabs">
+              <button class="tab" role="tab" type="button" aria-selected="true" data-filter="all">All <small>9</small></button>
+              <button class="tab" role="tab" type="button" aria-selected="false" data-filter="photo"><i class="fa-solid fa-camera"></i>Photos <small>8</small></button>
+              <button class="tab" role="tab" type="button" aria-selected="false" data-filter="video"><i class="fa-solid fa-video"></i>Videos <small>1</small></button>
+              <button class="tab" role="tab" type="button" aria-selected="false" data-filter="award"><i class="fa-solid fa-trophy"></i>Photography Awards <small>8</small></button>
+            </div>
+            <button class="tab gal-filter-btn" type="button" id="galFilterBtn" aria-expanded="false" aria-controls="galFilters"><i class="fa-solid fa-bars-filter"></i>Filter<span class="pf-badge" id="galFilterCount" hidden></span></button>
+          </div>
+          <div class="photo-filters" id="galFilters" role="dialog" aria-label="Photo filters" hidden>
+            <div class="pf-head"><h3>Filters</h3><div class="pf-acts"><button type="button" class="pf-mini" data-pf-clear="all">Clear All</button><button type="button" class="pf-x" id="galFilterClose" aria-label="Close filters"><i class="fa-regular fa-xmark"></i></button></div></div>
+            <div class="pf-body" id="galFilterBody"></div>
+          </div>
         </div>
+        <div class="chips" id="galChips" aria-label="Applied filters"></div>
       </div>
+      <div class="gal-empty" id="galEmpty" hidden><p id="galEmptyText"></p><button class="btn btn-outline" type="button" id="galEmptyClear" hidden>Clear filters</button></div>
       <div class="mosaic" id="mosaic"></div>
       <a class="btn btn-outline gal-more" id="galMore" href="https://www.audubon.org/field-guide/bird/baltimore-oriole">See More</a>
 
@@ -1738,7 +1889,7 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
     <!-- =========================== IDENTIFICATION (Figma "ID") =========================== -->
     <section data-view="identification" aria-labelledby="idTitle">
       <div class="id-head">
-        <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://www.audubon.org/bird-guide">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://www.audubon.org/bird-guide?family=blackbird" data-bind="family">Blackbirds and Orioles</a></nav>
+        <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://100grackles.github.io/birdguide/">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://100grackles.github.io/birdguide/#fam-blackbirds-and-orioles" data-bind="family" aria-haspopup="dialog" aria-expanded="false" aria-controls="famPop">Blackbirds and Orioles</a></nav>
         <div class="id-lockup">
           <h1 class="id-title" id="idTitle">Identify the Baltimore Oriole</h1>
           <h2 class="id-sub" id="idGlance">At a Glance</h2>
@@ -1788,7 +1939,7 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
     <!-- =========================== CONSERVATION (Figma "Conservation") =========================== -->
     <section data-view="conservation" aria-labelledby="cvTitle">
       <div class="id-head">
-        <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://www.audubon.org/bird-guide">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://www.audubon.org/bird-guide?family=blackbird" data-bind="family">Blackbirds and Orioles</a></nav>
+        <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://100grackles.github.io/birdguide/">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://100grackles.github.io/birdguide/#fam-blackbirds-and-orioles" data-bind="family" aria-haspopup="dialog" aria-expanded="false" aria-controls="famPop">Blackbirds and Orioles</a></nav>
         <div class="id-lockup">
           <h1 class="id-title" id="cvTitle"><span data-bind="name">Baltimore Oriole</span> Conservation</h1>
           <h2 class="id-sub" id="cvGlance">At a Glance</h2>
@@ -1812,10 +1963,10 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
         <h2 class="h5" id="cvMapTitle">Climate Risk Map</h2>
         <p class="body2">Audubon’s scientists have used 140 million bird observations and sophisticated climate models to project how climate change will affect the range of the <span data-bind="name">Baltimore Oriole</span>. Learn even more in <a id="cvSbdLink" href="https://www.audubon.org/climate/survivalbydegrees">Audubon’s Survival By Degrees project</a>.</p>
       </section>
-      <!-- Climate Risk Map: the controls are placeholders and the map is the species range map from the API -->
+      <!-- Climate Risk Map: the controls are placeholders; the map area is a plain color until the climate map is wired in -->
       <div class="cmap">
         <div class="cmap-map">
-          <img id="cvMap" src="https://media.audubon.org/nas_birdapi/Baltimore-Oriole_map.jpg?width=900&amp;auto=webp&amp;quality=90&amp;fit=bounds&amp;disable=upscale" alt="Range map of the Baltimore Oriole" loading="lazy">
+          
           <div class="zoom"><button type="button" aria-label="Zoom in"><i class="fa-solid fa-plus"></i></button><button type="button" aria-label="Zoom out"><i class="fa-solid fa-minus"></i></button></div>
         </div>
         <div class="cmap-side">
@@ -1888,7 +2039,7 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
       <div class="snd-top">
         <div class="snd-text">
           <div class="id-head">
-            <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://www.audubon.org/bird-guide">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://www.audubon.org/bird-guide?family=blackbird" data-bind="family">Blackbirds and Orioles</a></nav>
+            <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://100grackles.github.io/birdguide/">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://100grackles.github.io/birdguide/#fam-blackbirds-and-orioles" data-bind="family" aria-haspopup="dialog" aria-expanded="false" aria-controls="famPop">Blackbirds and Orioles</a></nav>
             <div class="id-lockup">
               <h1 class="id-title" id="sndTitle">Hear the <span data-bind="name">Baltimore Oriole</span></h1>
               <h2 class="id-sub" id="sndCount">12 Sounds</h2>
@@ -1925,7 +2076,7 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
     <!-- =========================== EXPLORE (Figma "Explore") =========================== -->
     <section data-view="explore" aria-labelledby="exTitle">
       <div class="id-head">
-        <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://www.audubon.org/bird-guide">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://www.audubon.org/bird-guide?family=blackbird" data-bind="family">Blackbirds and Orioles</a></nav>
+        <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://100grackles.github.io/birdguide/">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://100grackles.github.io/birdguide/#fam-blackbirds-and-orioles" data-bind="family" aria-haspopup="dialog" aria-expanded="false" aria-controls="famPop">Blackbirds and Orioles</a></nav>
         <div class="id-lockup"><h1 class="id-title" id="exTitle">More About the <span data-bind="name">Baltimore Oriole</span></h1></div>
       </div>
       <!-- articles, centers and plants are Figma placeholders; the plate and mural are the Baltimore Oriole's -->
@@ -2007,6 +2158,9 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
   <ul class="search-list" id="searchList" role="listbox" aria-label="Matching species"></ul>
 </div>
 
+<div class="fam-pop" id="famPop" role="dialog" aria-label="Bird families" hidden><div class="fam-scroll" id="famList"></div></div>
+<script type="application/json" id="famcfg">{"FAM":{"Accentors":["Prunellidae","Accentors"],"African and New World Parrots":["Psittacidae","African and New World Parrots"],"Albatrosses":["Diomedeidae","Albatrosses"],"Anhingas":["Anhingidae","Anhingas"],"Auks, Murres, Puffins":["Alcidae","Auks Murres Puffins"],"Barn Owls":["Tytonidae","Barn Owls"],"Becards, Tityras and allies":["Tityridae","Becards Tityras and allies"],"Blackbirds and Orioles":["Icteridae","Blackbirds and Orioles"],"Boobies and Gannets":["Sulidae","Boobies and Gannets"],"Bulbuls":["Pycnonotidae","Bulbuls"],"Bushtits":["Aegithalidae","Bushtits"],"Cardinals, Grosbeaks and Buntings":["Cardinalidae","Cardinals Grosbeaks and Buntings"],"Chachalacas":["Cracidae","Chachalacas"],"Chickadees and Titmice":["Paridae","Chickadeees and Titmice"],"Cormorants":["Phalacrocoracidae","Cormorants"],"Cranes":["Gruidae","Cranes"],"Creepers":["Certhiidae","Creepers"],"Crows, Magpies, Jays":["Corvidae","Crows Magpies Jays"],"Cuckoos, Roadrunners, Anis":["Cuculidae","Cuckoos Roadrunners Anis"],"Dippers":["Cinclidae","Dippers"],"Ducks and Geese":["Anatidae","Ducks and Geese"],"Falcons":["Falconidae","Falcons"],"Finches":["Fringillidae","Finches"],"Flamingos":["Phoenicopteridae","Flamingos"],"Frigatebirds":["Fregatidae","Frigatebirds"],"Gnatcatchers":["Polioptilidae","Gnatcatchers"],"Grassbirds and allies":["Locustellidae","Grassbirds and allies"],"Grebes":["Podicipedidae","Grebes"],"Gulls and Terns":["Laridae","Gulls and Terns"],"Hawks and Eagles":["Accipitridae","Hawks and Eagles"],"Herons, Egrets, Bitterns":["Ardeidae","Herons Egrets Bitterns"],"Hummingbirds":["Trochilidae","Hummingbirds"],"Ibises and Spoonbills":["Threskiornithidae","Ibises and Spoonbills"],"Jacanas":["Jacanidae","Jacanas"],"Kingfishers":["Alcedinidae","Kingfishers"],"Kinglets":["Regulidae","Kinglets"],"Larks":["Alaudidae","Larks"],"Leaf-Warblers":["Phylloscopidae","Leaf-Warblers"],"Limpkins":["Aramidae","Limpkins"],"Longspurs and Snow Buntings":["Calcariidae","Longspurs and Snow Buntings"],"Loons":["Gaviidae","Loons"],"Lovebirds and Australasian Parrots":["Psittaculidae","Lovebirds and Australian Parrots"],"Mockingbirds and Thrashers":["Mimidae","Mockingbirds and Thrashers"],"New World Quail":["Odontophoridae","New World Quail"],"New World Sparrows":["Passerellidae","New World Sparrows"],"New World Vultures":["Cathartidae","New World Vultures"],"Nightjars":["Caprimulgidae","Nightjars"],"Northern Storm-Petrels":["Hydrobatidae","Northern Storm-Petrels"],"Nuthatches":["Sittidae","Nuthatches"],"Old World Buntings":["Emberizidae","Old World Buntings"],"Old World Flycatchers":["Muscicapidae","Old World Flycatchers"],"Old World Sparrows":["Passeridae","Old World Sparrows"],"Olive Warblers":["Peucedramidae","Olive Warblers"],"Ospreys":["Pandionidae","Ospreys"],"Owls":["Strigidae","Owls"],"Oystercatchers":["Haematopodidae","Oystercatchers"],"Parrotbills":["Paradoxornithidae","Wrentit"],"Pelicans":["Pelecanidae","Pelicans"],"Pheasants and Grouse":["Phasianidae","Pheasants and Grouse"],"Pigeons and Doves":["Columbidae","Pigeons and Doves"],"Plovers":["Charadriidae","Plovers"],"Rails, Gallinules, Coots":["Rallidae","Rails Gallinules Coots"],"Sandpipers":["Scolopacidae","Sandpipers"],"Shearwaters and Petrels":["Procellariidae","Shearwaters and Petrels"],"Shrikes":["Laniidae","Shrikes"],"Silky-flycatchers":["Ptiliogonatidae","Silky-flycatchers"],"Skuas and Jaegers":["Stercorariidae","Skuas and Jaegers"],"Southern Storm-Petrels":["Oceanitidae","Southern Storm-Petrels"],"Spindalises":["Spindalidae","Spindalises"],"Starlings and Mynas":["Sturnidae","Starlings and Mynas"],"Stilts and Avocets":["Recurvirostridae","Stils and Avocets"],"Storks":["Ciconiidae","Storks"],"Swallows":["Hirundinidae","Swallows"],"Swifts":["Apodidae","Swifts"],"Tanagers":["Thraupidae","Tanagers"],"Thrushes":["Turdidae","Thrushes"],"Trogons":["Trogonidae","Trogons"],"Tropicbirds":["Phaethontidae","Tropicbirds"],"Tyrant Flycatchers":["Tyrannidae","Tyrant Flycatchers"],"Verdins":["Remizidae","Verdins"],"Vireos":["Vireonidae","Vireos"],"Wagtails and Pipits":["Motacillidae","Wagtails and Pipits"],"Waxbills":["Estrildidae","Waxbills"],"Waxwings":["Bombycillidae","Waxwings"],"Wood Warblers":["Parulidae","Wood Warblers"],"Woodpeckers":["Picidae","Woodpeckers"],"Wrens":["Troglodytidae","Wrens"],"Yellow-breasted Chats":["Icteriidae","Yellow-breasted Chats"]},"S":{"Accentors":"m90 32c-5 0-8 4-10 8-1 3-2 5-3 8-1 3-3 5-6 6-5 3-10 4-15 5 0 2 2 3 3 3 2 0 4-1 5 1 0 0 1 0 1 0 1 0 2 0 3 0 0 1 0 1 0 1-1 0-3 0-3 1-1 2-2 1-4 0-1 0-3-1-4 0 2 2 4 5 7 4 3 0 5 2 7 3-2 2-3 0-5 0 1 1 1 1 2 2-2 1-3-1-4-1-2-1-4-1-6-2-1 0-2 0-3 0-2 0-3 0-4-2h6c-2-3-3-3-6-5-1-1-2-2-2-3-1-1 0-2 0-3-4-2-7-5-11-6-3-1-6-2-9-3-1 0-2-1-3-1-4 0-8 0-12 0-1 0-3 0-4-1 0-2 1-2 2-2 2 0 3 0 5 0 4 0 8 0 13-1 1 0 1 0 2 0 1-1 3-1 4-1 2 0 5-1 7-2 3-1 7-3 11-5 2-1 4-2 7-2 3 0 5-2 7-3 2-2 4-4 6-4 3-1 5-1 8 0 2 2 4 4 7 4 0 0 0 0 1 1z","African and New World Parrots":"m27 72c-1-2-1-3 0-5 2-7 4-13 7-19 1-3 2-5 3-8 1-2 2-4 4-6 2-2 4-5 7-7 1-1 2-1 4-2 1 0 2-1 3-2 1-2 2-4 4-6 1-1 2-2 3-3 2-2 4-2 7-2 2 1 5 1 6 4 0 0 1 0 1 1 3 2 3 6 0 9-2-1-4-1-5 0-1 1-2 3-3 4-1 7-2 13-5 19 0 0 0 0 0 1 3-4 7-7 8-12h2c0 0 0 1 0 1-1 4-3 8-6 11-1 1-2 2-3 3-1 0-2 1-2 3 0 0 0 1-1 1-2 1-2 3-4 4 0 1-1 2-1 3 1 3-1 4-3 5 0 0-1 0-1-1-2 1-3 3-4 5-2 3-2 6-4 9-1 0-1 1-1 2h-5c2-2 3-4 4-6 1-2 1-3 2-5 1-2 2-4 3-5 1-1 2-3 2-4-2-1-3-1-5 0 0 0-1 1-1 1-3 2-5 3-7 5-1 1-1 2-2 2-1 3-3 5-4 8-1 1-2 2-4 3-1 1-2 1-2 0 0-1-2-1-2-2 0-1 0-3 1-4 1-2 2-3 4-5zm23-12c1 1 2 1 3 2 1-2 1-2 2-3-2-2-3-1-5 1z","Albatrosses":"m73 92c-1-1-2-3-2-4-2-4-4-8-6-12-1-2-2-3-3-4-3-3-7-6-9-10-1-1-2-2-2-3-5 0-8 2-13 2 1-5 5-7 8-10-1-2-2-3-3-5-3-6-5-11-6-17 0-2-1-4-2-6-3-3-6-8-8-12-1-1-1-2-1-3 2 1 4 2 6 3 5 3 9 8 13 13 0 0 0 1 0 1 1 4 2 7 3 10 1 3 2 6 5 8 1 0 2 1 3 2 4-1 9-1 13-1 0 1 0 1 0 1-5 1-7 5-9 8 0 1 0 2 0 3 1 1 1 3 2 4 2 3 5 5 7 8 1 1 2 2 2 2 2 7 3 14 3 21 0 0 0 0-1 1z","Anhingas":"m56 57c2 0 3-2 5-2 0-1 1-1 1-1 2-2 2-2 4 1-1 1-2 1-2 2-2 2-4 3-5 5 0 1-2 2-3 3 0 1 0 3-2 4 0 0-1 1-1 1-3 1-5 3-5 6 0 2-1 5-1 8 0 1 0 2-1 3-1 2-3 3-5 3-2 0-4-2-4-4 0-2 0-3 0-5-2 1-2 4-5 3 0-2 0-3 1-5 1-1 2-2 3-3 4-1 4-4 4-7-2 1-3 3-5 4 0-1 0-2 0-3 1-1 1-2 2-3 2-2 2-4 1-6-1-5-1-10 1-15 0-2 1-4 2-5 1 0 2-1 2-2 2-2 3-4 6-5 2 0 2-1 3-3 0-1 0-1-1-1-3-3-3-5-1-8 2-3 3-5 5-7 2-2 6-3 9-3 3 1 6 1 9 0 0 0 0 0 1 0-1 2-2 2-4 2-4 1-8 4-12 6-1 0-2 2-3 4 4 2 3 5 3 9-1 1-1 1-1 2 0 1 0 2 0 3 2 5 2 9 0 14 0 1-1 3-1 5z","Auks Murres Puffins":"m76 17c3 0 4 2 6 4 1 2 2 5 2 7-2 1-5 1-7 1-2 0-3 0-5-1 1 3 1 5 2 7 1 3 2 6 2 9 0 5-2 10-6 14-4 4-9 8-13 12 0 0-1 0-1 0-3 3-4 6-1 10 1 1 1 1 3 1 4 0 7 2 12 3-1 1-2 1-3 1-3 1-3 1-5 0-2-1-4-1-6-1-2-1-3-1-4-3 0-1-1-1-3-1-4 0-4 0-6-5-1-1-1-2-1-3-1-1-2-2-4-3-4-1-8-2-12-3-2 0-4 0-6 0-2 1-4 1-6 0 1-2 3-2 5-3 1 0 3-1 5-1-2-1-3-1-5-1 0-1 1-2 2-2 2-1 4-2 6-3 1 0 3-1 3-3 2-2 4-5 6-8 2-4 6-7 10-9 2-1 3-2 4-3 1-1 1-1 2-2 3-2 3-4 4-7 0-3 0-5 2-6 0 2 0 4 2 5 4 3 8 4 12 4 1-1 1-2 2-2-2 0-3 0-4-2 1-1 1-2 3-3 1 1 1 2 2 3 0-1 0-2 1-3 0-1 0-2 0-3zm-33 50c-6 0-11-2-16-2 3 1 7 2 10 3 1 0 3 0 4 2 0 0 1 0 2 0 1 0 3 0 4 1 1 0 2 0 3 0 1 0 2 1 3 1 4-4 8-8 13-11 7-6 11-14 7-24 0-1 0-3-1-4-1 3-3 4-6 4-2 1-4 1-7 2 2 1 1 2 1 3-2 3-4 6-5 8-2 4-5 8-9 10-3 2-4 4-3 7zm1 4c1 6 3 8 8 7-1-2-2-4-2-6-2 0-4 0-6-1zm35-46c1-5 1-5-2-7 1 3 1 5 2 7zm-2-8c-1 0-1 0-2-1-1 0-1-2-3-1 0 0-1 0-1 0-2-2-4-2-6 0-2 1-4 1-6 2 0-3 3-5 6-5 5 0 9 1 12 5zm-9 3c-2-1-4-2-6-2 1 0 3 0 5-1 0 0 1-1 1-2 1 1 1 1 1 1 1 2 0 3-1 4z","Barn Owls":"m59 76c0-1 0-1 0-2-2 0-4 0-6 1 1 1 2 2 3 3 0 1 1 2 1 3 0 1 0 1-1 2 0-1 0-2-1-2-1 0-1-1-1-1-1-2-2-2-3-3 0-1-1-1-2-2-2-1-3 0-4 2-2-1-1-3 0-5-2 1-4 2-6 1 0-1 0-1 1-2-1 0-2-1-3 0 0 0-1 0-2 1-1 0-2 1-2 1-2 3-4 5-6 8-3 3-5 3-9 3-1-1-2-1-4-2 0-1 1-2 1-3 2-4 4-7 6-10 1-1 1-2 1-2-2 1-5 3-7 5 0 0 0 0 0 0 0-1 0-1 0-2 2-3 4-6 5-9 1-1 2-3 3-4 1-2 3-4 5-6 0-1 1-1 1-2 0-1 0-1 1-2 2-2 3-4 5-7 1-1 2-3 4-4 1-2 3-3 5-4 2-2 5-3 8-4 1 0 2-1 4-1 1-2 2-4 3-7 3-4 6-6 11-6 1 0 3 0 4 0 2 0 3 0 4 1 2 1 4 2 5 4 2 3 4 7 3 11-1 4-2 6-3 9-1 3-3 6-3 10 0 2-2 4-3 6-2 0-2 3-4 4-1 1-3 2-4 3-1 1-2 1-2 2-1 1-2 2-3 3 0 1 0 2 0 3 0 0 0 0 0 0 0-1 0-1 0-1-2 0-3 0-4 0 0 0 0 1-1 1-1-1-4-1-6-1 0 2 1 2 2 3 0 0 1 0 1 0 4 0 4 0 3 4zm11-51c0-1 0-2-1-2-1 0-2 1-2 2 0 1 1 2 2 2 1 0 1-1 1-2zm8 2c0 0 0 1 1 1 1 0 2-1 2-1 0-1-1-2-2-2-1 0-1 1-1 2zm-4 5c1 0 1-1 1-2 0-1-1-2-1-3-1 1-1 2-1 3 0 1 1 2 1 2z","Becards Tityras and allies":"m84 29c-1 2-3 2-5 2 0 0-1 0-2 1-1 0-2 1-2 3 0 1 0 2 0 3 0 7-3 12-8 16-2 2-4 3-7 4-1 1-2 1-4 2 1 2 3 3 3 5 0 0 1 1 2 1 0 1 2 2 3 2 1 1 1 2 1 3-1 1-2 0-3-1-2-1-3-2-6-2-1 0-3-1-3-3-1-1-1-1-2-2-1-2-2-2-4-1-3 1-5 2-6 5-2 3-4 6-5 9-1 1-2 2-2 3-1 1-2 1-3 1-5 0-9-1-14-2-1-1-2-2-3-2 0-2 1-4 2-5 3-2 5-4 8-6 1-2 3-3 4-4 1-1 2-1 2-2 1-2 2-3 4-4 2-1 3-3 4-5-3-2-6-5-8-8 0 0 0 0 1-1 2 1 3 2 4 4 1 1 2 2 3 2 1 1 2 1 3 0 4-5 9-9 15-13 2-1 4-2 4-4 1-1 1-3 2-4 1-1 1-2 2-3 2-4 5-4 8-1 1 1 1 2 2 3 2 2 4 4 7 4 1 0 2 0 3 0z","Blackbirds and Orioles":"m43 79c-2-2 0-3 1-4 4-3 5-6 3-11-1 2-1 3-2 5-2 4-4 7-5 11-1 3-3 4-7 4-2 0-5 0-7 0-4 0-5-2-3-5 4-6 8-11 12-17 1-1 2-2 0-3 0 0 0 0 0 0 2-7 1-14 6-20 4-5 8-10 13-14 1 0 1-1 1-2-1-3-3-6-7-7l1-1c4 0 9-1 13-1 2 0 5 2 6 4 2 4 4 9 4 15 0 7-4 11-8 16 0 1-1 1-2 2 0 0 1 1 1 1 3-1 5-1 8-2 0 1 1 1 1 1-3 2-4 5-7 6-1 0-2 1-2 2-4 4-7 9-11 14-3 3-6 4-9 6zm20-25c-4-1-11 1-13 4-1 2-1 7 2 11 3-5 7-10 11-15z","Boobies and Gannets":"m61 43c6 1 9 4 13 8-8 0-15-1-22-1-3-1-6 0-7 3-2 7-8 10-14 12-5 3-11 5-17 7-1 0-2 0-4 0 1-2 1-3 2-4 5-4 10-7 15-11 1-1 2-1 2-2 3-4 5-9 8-13-3-2-6-5-10-7 1 0 1-1 1-1 1 0 2 0 3 0 3 1 7 2 10 2 2 1 5 0 7-1 6-5 13-6 20-6 4 0 7-1 10-2 3 0 6-1 9-1 3 0 4 2 2 4-5 5-10 8-16 7-5-1-8 1-12 6z","Bulbuls":"m76 12c1 7 1 13 8 16-1 1-2 1-2 1-3 0-4 2-4 4-1 1-1 2-1 3 1 12-6 18-15 23-1 0-1 1-2 1 2 4 3 4 7 2 1 0 3 0 4 0-1 2-3 5-6 7-3 2-7 4-11 7-2 2-6 2-10 2 1-1 2-2 4-3 5-3 5-3 3-9 0-1-1-1-1-2-2-5-5-5-10-2-5 3-9 6-13 9-3 2-6 4-10 2-1 0-3-2-3-3 0-1 1-3 2-3 5-3 11-6 16-9 4-1 6-4 8-7 5-5 10-11 15-15 7-5 12-12 17-19 1-2 2-3 4-5zm-26 50c1 2 2 4 3 6 1 2 2 4 4 3 2-2 5-6 4-8-2-2-5-4-8-3-1 0-2 1-3 2z","Bushtits":"m12 24c3 1 6 1 9 1 14 4 28 3 42 2 4-1 8-1 11 0 2 1 4 2 6 4 2 3 4 6 6 8-8 5-16 9-24 14 0 0-1 0-1 1-1 4-2 8-2 12-1 2-2 7-4 8-1 0-2-1-3-1 0-2 1-4 1-6 0-2 0-4-1-5-1-3-3-5-4-7-1-1-2-2-3-2-6-4-10-9-10-17 0-3-1-4-4-4-5-1-10-2-15-3-3-1-3-1-4-5zm42 31c-3 2-2 5 2 7-1-3-2-5-2-7z","Cardinals Grosbeaks and Buntings":"m50 20c3-1 4 1 4 3 2 4 4 8 5 13 3-1 6-3 8-6 2-3 2-5 1-9 8 3 11 9 18 12-1 1-2 1-2 2-1 1-1 2-1 3 3 6 0 10-3 14-3 5-6 8-12 10-1 0-2 1-1 3 0 2 1 4 2 6 0 0 0 1 0 2 1 2 0 3 0 4 0 1 0 2-1 3-2 0-3 0-4-2 0-2-1-3-2-5 0 0-1-1-1-1 1-5-1-8-5-9-2-1-3-1-4-2-3-2-5-2-8-2-10 1-18 7-27 11-2 0-4 0-5 0-1-2 2-3 3-4 6-3 11-6 17-9 4-2 7-5 10-8 1-2 4-3 6-5 9-5 9-5 5-15-1-3-2-6-3-9z","Chachalacas":"m53 55c0 4 4 7 3 12-1-1-2-2-3-4 1-5-4-14-12-11-6 1-11 3-16 4-4 1-7 1-11 0 0 0-1-1-2-1 1-1 1-2 2-3 5-1 11-4 17-5 7-1 13-3 19-7 6-4 12-7 19-8 4 0 6-2 6-6 1-2 1-5 5-6 3-1 6 1 8 4 0 1 0 1 0 1-7 2-7 2-7 9 0 7-7 18-15 21-5 2-8 8-5 13 1 1 3 1 5 2-1 1-1 1-2 2-2-1-5-1-8-2 5-1 3-4 2-7 0-1 0-2 0-3 0-5 0-5-5-5z","Chickadeees and Titmice":"m50 29c-2 1-3 1-4 3 0 0 1 2 1 3 2 2 5 5 7 8 1 0 2 0 2 0 1 0 1 0 1-1 1-3 0-5-1-8 0 0-2-1-2-1-2-1-2-1-1-3 1 0 2 1 3 1 1 0 2 1 3 0 1 0 2 1 2 3 3 2 6 4 10 6-2 2-3 2-5 1-1-1-2-2-3-3-1 1-3 2-4-1 0 2 0 4 0 5-1 2 0 4-2 6-1 0-1 2-1 4 0 2 0 5 0 7 0 3 2 4 4 5 4 2 8 4 12 6 3 1 2 2 1 4-2 3-4 2-5 1-5-3-10-5-15-8-1-1-3-1-4-2 0 3 0 5-1 7 0 0 0 1 0 2-1-1-2-1-2-1-4-4-8-7-12-10-5-6-9-13-10-20-1-8 1-15 6-21 2-2 4-2 6-2 4 1 8 2 10 6 1 1 3 2 4 3zm7 15c-1 0-3-1-4-2-3-5-9-7-14-7 7 5 11 12 11 21 0 2 2 4 5 5 0-2 0-4 0-6 0-2 0-4 1-5 0-2 1-4 1-6zm-12-16c-3 0-6 0-8-1-4 0-8 2-8 6 2 0 4 0 6 1 5 0 8-1 10-6zm-4 36c0 0-1 1-1 1 2 2 3 3 4 5 1 0 1 0 1 0-1-2-3-4-4-6z","Cormorants":"m66 22c-1 0-1 1-2 1-2 2-3 3-3 5 0 1 0 2 0 2 4 4 3 9 1 13-1 3-2 5-3 8-1 2-2 4-4 7-2 4-3 8-4 13-1 3 1 5 4 7 2 0 4 1 5 3-4-1-7-2-11-2 1-4-2-6-3-9-1 0-1 0-2 0-1 1-2 1-2 2 0 1 1 3 2 3 1 1 3 1 4 2 0 0 0 0 0 1-3-1-5-1-8-1 0-1 0-2 0-3 0-1 0-2-1-3-1 1-1 1-1 2-2 2-4 5-5 7-3 3-6 4-10 4-1 0-1-1-1-2 1-2 2-3 3-4 1-2 3-3 4-4 2-2 2-4 2-6 0-3 0-7 1-11 0-3 2-6 3-9 1-3 3-5 6-7 4-3 8-5 13-8-3-4-2-9-2-14 1 0 1-1 2-2 2-1 5-2 8-3 1 0 1 0 2 0 3 1 7 1 10 0 0 0 1 0 2 0 0 1 0 1 0 1-3 1-5 1-8 2 0 0 0 0 0 0h8c-3 2-6 3-8 4 0-1 0-2 1-2-1 0-1-1-1-1-2 1-3 1-4 0-1-1-2-2-4 0 1 2 1 3 1 5 1 0 2 0 2 0 1-1 2-1 3-1zm-21 42c2 1 2 1 4-1 2-1 2-3 2-5-2 2-4 4-6 6z","Cranes":"m78 21c-3-1-5-1-7-2-2-1-4 0-5 0-2 1-3 2-2 4 4 5 3 10 1 15 0 1 0 2-1 3-2 3-4 6-5 10-1 1-1 2-2 3-4 4-5 9-4 14 1 4 2 7 2 10 1 3 2 5 5 5 1 0 1 0 2 1-1 0-2 0-2 1 0 0 0 0 0 1-2 1-4-1-5-3-1 0-1 1-1 1 0 0-1 0-1 0 0 0 0-1 0-1 1-1 1-3 0-5 0-2-1-4-2-6-1-3 0-5 0-7 0-3 0-5-2-7-6 0-8 3-10 8-2 4-2 8-2 13 0 2 1 4 3 4-1 2-1 3-3 1 0 0-1 0-1-1-1-1-2-2-2-3 2-3 2-7 2-11 0-2 0-4 2-6 1-1 2-2 2-4-4-3-8-1-11 4-1-1-1-1-2-1 0 1-1 1-1 2-4-2-4-6-4-10 0-6 2-8 8-9 1-1 2-1 2-1 6-3 12-5 18-7 1 0 2-1 4-1 6-1 8-7 7-12-1-1-1-2-1-3-1-1-1-3-1-5 1-3 6-5 8-3 3 2 6 4 8 5 1 1 2 1 3 2 0 0 0 0 0 1z","Creepers":"m54 30c1 2 2 4 3 7 0-1 1-2 1-3 1 1 1 2 0 4-1 2 0 3 2 3 0 0 1 0 1 0v3c-1-1-2-1-2-2-2 1-2 2-2 3 1 5-1 9-4 13-2 3-2 6-1 9 1 6 2 11 0 17 0 1 0 1 0 2-5-5-5-11-8-17 0 1-1 2-1 3-1 0-1 0-1-1-3-6-4-13-5-19-1-3-1-5-1-8 0-3 0-7 2-10 0-1 0-3 0-5 0-5 2-9 6-12 1-1 2-2 3-3 0 0 1-1 2-2-1 6 1 12 4 17 0 0 0 0 1 1zm6 21c4 3 4 6 3 9 0 1 0 2 0 3 0 1 0 2 0 2 0 5-1 9-2 13 0 1-1 2-2 2 0-2-1-4 1-6 0 0 0-1 0-1 1-6 1-11 0-17 0-1 0-1-1-2-1-2-1-2 1-3zm-5 29c-1-8 0-17 2-25 0 0 1 1 1 2-2 6-2 13-2 20 0 1 0 2 0 3 0 0 0 0-1 0zm5-39c1-2 1-3 1-5 3 4 4 10 1 14-1-1 0-3 0-4 0-1 0-2 0-3 1-2 0-2-1-2 0 0-1 0-1 0zm-1-11c0-6 0-11 1-16 0 0 1 0 1 0 0 5 0 10-1 16l-1 0zm3 2c0-6-1-11 1-16 1 3 0 5 0 8 0 2 1 5-1 8zm-8-2l-1-1c0-1 0-2 0-4 0-1 0-1 3-2-1 3 0 5-2 7zm3 1c1-4-1-8 0-12 0 4 2 8 0 12z","Crows Magpies Jays":"m15 53c2-1 4-2 6-2 4-2 8-4 12-7 2-2 6-3 9-5 3-1 6-3 10-5 1 0 3-1 4-2 2 0 3-1 4-3 1-1 2-2 2-4 3-4 8-6 14-4 2 1 3 1 5 1 3 1 3 1 5 3-1 0-1 1-2 1-1 0-2 0-3 0-5 0-8 3-8 8 0 5-2 9-5 12-3 4-6 8-10 11-1 1-2 1-3 2-2 3-3 5-1 9 0 1 1 2 1 3 1 2 2 3 4 2 1 0 2 1 1 2 1 0 2 1 3 1-3 2-4 1-7 0-2-1-3-1-5-1 1 1 1 2 1 2-1 0-1 0-1 0-1 1-3 1-4 1-3-1-5-2-8-4 2-2 3 0 4 0 0-2 0-4-1-6-2-3-2-7 1-10 0 0 0 0 1-1-2-1-4-1-5-1-2 0-4 0-6-1 0 0-2 0-3 0-4 0-9 1-13 2-1 0-2 0-3 0 0 0 0 0 0 0 1-1 2-2 3-3-1 0-1 0-2 0 0-1 0-1 0-1zm36 5c-1 0-2 0-3 1-4 3-5 5-4 10 0 1 1 1 1 1 1 5 1 5 6 4 0 0 1 0 2-1 0-2-1-3-1-5-2-3-3-6-1-9 0 0 0-1 0-1z","Cuckoos Roadrunners Anis":"m32 68c2 0 3 0 5 0 0-1-1-2-1-3 0 0 2 1 3 1 4-2 5-4 4-7 0-1 1-1 2-2-1-2-3-4-5-5-4-3-8-5-12-7-3-2-6-4-8-7-3-3-5-5-8-8-1-1-1-2-2-3l1-1c0 0 1 0 2 1 5 2 10 6 15 9 4 3 8 6 12 9 4 4 8 5 14 2 3-1 6-2 10-2 3-1 5-1 5-4 0-3 3-5 5-6 1-1 2 0 3 1 0 0 1 1 1 3 1 2 2 2 4 3 2 0 3 0 4 1-1 1-3 1-4 1-2 0-5 0-7 1-1 1-2 1-2 3 0 4-3 8-6 10-3 2-5 4-6 7 0 0 0 1 0 1 1 1 2 1 3 2 2 0 5 1 6 2 1 1 2 1 3 1 0 0 1 0 2 0 0 1 0 1 0 1-1 0-1 0-2 0 0 1 0 1 0 2-1 1-3 0-5-3-1 1-2 2-3 3-1-1 2-2-1-3 1-1 2-1 2-1-1-1-2-1-3-2-3-1-4-1-4-4 0 0 0-1 0-2-4 0-7-1-11-1-1 0-3 0-4 2 0 1-1 1-2 2-1 4-5 5-8 5-2 0-2 0-2-2z","Dippers":"m24 39c1 0 1-1 2-1 0-1-1-1-1-2 1 0 2 0 3 0 3-4 4-7 3-12 0-2 0-3 1-5 0-2 0-3 1-4 2-2 4-1 5 1 0 2 1 4 1 6 0 2 0 4 0 6 1 3 2 5 4 6 4 2 7 4 11 6 2 1 4 3 7 5 1 1 2 1 3 2 2 1 5 2 7 4 3 1 4 3 4 6 0 2 0 4 2 6 0 1 0 1 1 3-1-1-2-1-2-1-4-4-8-3-13-2-6 2-12 1-19-1 0 0-1 0-1 0-2 1-1 2-1 3 2 3 4 5 7 7 1 0 2 0 3 0 1 1 2 1 3 2 0 0 0 0-1 0 1 1 1 1 2 1 0 1 0 1 0 1-2 0-3 0-4 0-1 0-1 0-2 0-2-2-4-2-6-2-1 0-2-1-3-2 2 0 3 0 5 0-1-1-1-2-2-3-1-1-2-2-3-3-2-1-3-3-2-6-2-1-4 0-4 2 0 2 1 4 1 6 0 1 1 1 1 2 0 2 1 3 3 3 1 1 1 1 2 2-1 0-1 0-2 1 0 0 1 1 1 1-2 1-3-1-4-2-1 1-1 2-1 3-1 0-1-1-1-2 0-2-1-4-3-4 0-1 0-1 0-2 1 1 1 1 2 1 1-2 0-4 0-6-1-3-2-6 0-8-2-4-4-8-6-12 0-1-1-2-2-3-1-1-2-1-2-3z","Ducks and Geese":"m62 73c-4 1-8 1-12 0 1-3 1-6 0-8-1 0-3 0-5-1-2 0-4 0-7 0 1 2 1 4 1 6 1 1 2 1 3 2 2 0 3 0 4 1-2 1-4 1-6 1-3-1-3-4-5-6 0 0 0-1 1-1 0-2-1-4-3-5-2-1-5-3-8-5-2-2-4-5-7-5 0-1 0-1 0-1 1 0 2-1 2-1 2-1 3-1 5-2 4-2 9-4 14-6 3-1 6-2 9-2 2-1 5 0 7 0 2 0 3 1 5 1 0-2 0-4 0-6-1-3 1-6 2-9 1-1 1-1 2-2 3 0 7 0 9 3 0 0 1 0 1 1 1 2 3 4 6 5 0 1 1 1 2 2-3 1-4 0-6 0-2-1-4-1-6-1-3 0-4 2-3 5 1 1 1 1 2 2 1 1 2 3 3 5 3 5 2 10-3 14-4 3-8 4-13 5-3 0-3 0-3 3 1 3 3 3 5 4 1 0 3 0 4 0 0 1 0 1 0 1z","Falcons":"m61 72c-2-3-5-5-9-4 0 0 0-1 0-1 1 0 3 0 4-1 0 0 0-1-1-2-3 2-6 1-7-3 0-3 0-6 0-8-3-1-6-3-9-4-4 0-8 0-11 0-5 0-11 1-16 1 5-4 12-3 18-6-6-1-11-1-16-2 0 0 0 0 0 0 2-1 5-2 8-3h-4c0 0 0 0 0-1 2 0 5 0 7-1 5-1 11-2 16-3 9-2 17-3 26-1 2 0 3 0 5-1 5 0 10 3 10 7-3 1-5 2-6 5 0 2-3 4-6 5-4 1-6 4-7 7-1 2-2 4-3 7 0 0 0 1 0 2 3 0 3 0 8 3-3 0-6-1-9-1 0 0 0 0 0 1 1 1 2 2 3 3 0 0 0 1-1 1z","Finches":"m63 66c0-2-5-2-2-5-1 0-2 0-2 0-4 1-8-1-12 1-4 1-8 2-12 4-1 0-1 1-2 2-3 2-6 5-9 8 0 1-1 1-3 2 0-2 1-4 1-6-1 0-3 0-4 0 0 0 0 0 0-1 5-3 10-6 15-10 0 0 0 0 0 0-1 0-2 0-3 1 0-1 0-2 0-3 7-5 11-14 18-20 1-2 3-3 4-5 3-2 6-4 8-7 3-4 6-6 10-7 3 0 5 1 7 3 2 1 3 3 5 5 0 0-1 0-2 0-3 1-3 3-2 5 2 7 0 12-4 17-4 5-8 8-14 10 0 0 1 0 2 0 3 0 3 0 3 4 1 1 1 2 2 3 0 1 1 1 1 2 0 0 0 1 0 1-2-1-4-3-5-4z","Flamingos":"m54 86c-2 0-4 0-6 0-1 0-2-2-2-2-1-4 0-8-1-11 0-5-1-10-1-14 0-4 0-8 1-12 0-2 0-5 0-7 0-2-1-3-3-3-3 1-5 2-7 3-4 3-7 6-11 10-2 2-2 3 1 4 4 2 8 4 13 5 4 2 6 5 4 11-1-2-2-3-2-5 0-3-1-4-4-5-4-2-9-4-13-5-4-2-4-3-2-5 4-4 8-7 12-10 1-1 2-2 3-4-4-1-7-2-10-2-4-1-5 0-5 4 0 1 0 1-1 2 0 0 0-1 0-2-1 1-1 2-2 3v-4c-1 0-1 1-1 1-1 0-1 0-1 0 0-1 0-3 1-4 10-10 21-18 36-18 5 0 10 5 10 11 0 2 0 4 0 6 1 2 3 3 4 0 1-1 1-3 1-4 0-3-2-5-2-8-2-5 2-9 7-9 6 0 9 2 9 8 0 0 0 1 0 1 1 6 0 7-6 10 1-2 1-3 2-4 1-2 1-4-1-6-1-1-2-3-3-4-1-1-2-1-3-1-1 0-2 2-2 3 0 2 1 3 2 5 0 3 1 5 1 7 1 4-1 6-4 8-3 1-7 0-9-2-3-4-7-2-10-1-3 1-3 4-3 6 0 13 1 25 1 38 0 2 2 4 5 5 1 0 2 0 3 0 0 1 0 1-1 1z","Frigatebirds":"m58 49c-4-1-7-1-11-2 0 0 0 1 0 1 1 2 2 4 3 6-5-1-8 2-10 5-2 5-6 7-11 9-6 2-12 4-19 4 6-1 10-6 15-9 0 0 1 0 1-1 1-4 4-7 8-10 1-1 2-2 4-4-3-1-6-1-8-2 0 0 0-1 0-1 2 0 4 1 7 1-1-2-1-3-2-5 3 2 6 4 8 5 2-1 4-2 5-3 5-5 11-6 18-5 1 0 2 0 2-1 6-4 12-5 18-7 1-1 2-1 4-2-2 3-3 5-4 7-1 1-2 2-4 4-3 3-6 6-12 5-5-2-9 0-12 5zm1 3c2 2 4 4 7 6-3 0-7-1-11-2 2-1 3-3 4-4z","Gnatcatchers":"m10 18c5 0 8 0 11 4 6 6 13 12 23 14 5 1 9 4 14 6 4 1 7 1 11 2 3 0 5 1 8 1 1 1 1 1 2 2 2 3 4 7 9 8-1 1-1 1-1 1-6-3-11 1-16 3-6 4-12 6-19 6 1 4-1 4-4 5-2 1-4 3-6 5-2 1-3 2-5 3-2 1-5 1-7 2 0 0-1-1-1-1 1 0 1-1 2-1 2-2 5-4 7-5 1-1 1-3 0-4-1-10-6-19-10-29-1-2-4-4-6-7 1 0 2 0 4 0-6-5-10-10-16-15zm29 43l-1 0c0 3 1 6 2 10 4-2 6-4 9-7-4-1-7-2-10-3z","Grassbirds and allies":"m52 67c-4-9-11-13-21-12-4 1-9 2-13 2-2 0-4 0-6-1 6-2 11-4 17-5 3-1 7-2 9-6 1-2 3-3 5-4 6-5 12-10 18-15 6-5 12-5 18-1 1 1 2 1 3 1 2 0 4 0 6 0 0 0 0 1 0 1-1 1-2 1-3 2-4 0-6 2-6 6 0 1 0 2 0 4 0 6-3 11-8 15-3 2-6 5-9 7 3 4 4 4 8 2 6-3 11-4 16-3 0 2 0 3-3 4-6 2-12 5-19 7-4 1-9 2-13 1-6-1-11 2-16 4 0 0-2 0-2-1-1-1-1-2 0-3 3-2 7-4 10-5 3-1 6 0 9 0zm10-2c-2-3-4-3-8-1 2 3 5 3 8 1z","Grebes":"m8 68c16-15 34-16 54-10 2-3 1-8-1-10-1-1-2-2-2-3 0-3 0-7 0-10 0-5 5-8 9-6 5 1 10 2 14 5 2 2 5 1 8 1 1 1 1 1 2 2-2 0-3 1-5 1-6 0-10 3-13 7-4 4-2 13 2 18 1 1 2 4 3 6-6 2-68 1-71-1z","Gulls and Terns":"m18 47c2-1 4-1 6-2-4-2-8-2-12-5 1 0 2 0 3 0-1-1-2-1-3-1 0 0 0-1 0-1 1 0 1 0 2 0 4 0 8 1 12 1 2 0 4 0 6 0 5-1 10-2 14-2 2-1 4-1 6-1 3-1 6-1 10-1 2 0 4-1 4-4 1-2 2-3 4-4 4-2 7-1 10 2 1 1 3 3 5 3 2 0 2 2 3 3-4 1-8-3-11 1 0 0 0 1 0 1 2 4 1 7 0 10-3 6-8 9-14 10-2 1-4 1-6 1-2 3-1 6 1 9 1 3 5 3 8 4h-5c0 0 0 0 0 1 0 0 1 0 2 0 0 1 0 1 0 2-2 0-5 0-7 0-3-1-4-3-4-5 0-3 0-5 0-8 0-1 1-2 1-3-3-1-7-2-10-4-3-1-5-2-8-3-4-1-7-2-11-2-2 1-3 0-4 0-1 0-1-1-2-2z","Hawks and Eagles":"m44 46c0-2 0-3 1-5 0-1 0-1 1-2-1-1-1-1-3-2 1 0 2 0 3-1-3-1-2-3-3-4 1-1 1-1 2-1-1 0-1-1-2-1 0-1 1-1 1-1 1 0 1 0 2 0 1 0 2 0 2 0-1 0-3-1-4-2 0 0 0 0 0 0 2 0 4 0 6 0-2-1-4-2-6-2 2-1 4-1 6-1-2-1-4-2-6-3 4-1 6 1 9 1-3-1-5-3-7-4 2-1 5 0 10 3-1-3-4-4-6-6 3 0 5 2 8 3-1-1-2-3-3-4 4 1 7 4 12 16 1-1 1-1 1-2 0 0 0 0 0 0 1 1 1 1 1 2 0 3-1 7-3 10-2 3-3 6-2 9 0 2 0 2 2 3 1 0 2 0 3 0 3 0 7 3 7 7 0 0-1 0-1 0-3-1-6-2-9 2 4 3 6 6 11 8 0-1 0-1 0-2 0 0 0 0 1-1 0 1 1 1 1 2 0 0 1-1 1-1 0-1 0-1 1-2 2 1 0 2 0 3 1 0 2 0 3 0-1 1-3 2-4 3-1 0-2 1-3 2-1 1-2 1-3 2 0 0 0 0 0 0 1-1 2-3 3-4-2 0-3 0-4-1-1 1-2 2-3 3-1 2-1 3-1 4l-1 0c0-1 0-2 1-4-2 0-4 0-6 0-2 0-3-1-4-2-3-2-5-3-8-2-2 1-3 2-3 3-1 3-3 4-6 5-5 1-10 1-16 1-1 0-2-1-2-2-1-1 0-2 1-3 4-1 8-2 11-4 2-1 4-2 6-3 2-3 4-5 6-7 0 0 0 0 0-1-2 0-3 2-5 1 0-2 0-3 0-4 2-3 0-6 1-9zm18 18c0 1-1 2 0 2 1 3 3 5 7 5-1-1-2-2-2-2-2 0-2-1-3-2 0-1-1-2-2-3zm-18-18c-1 3 1 6-1 9 0 1 0 2 0 4 2 1 3-1 5-1 0 1 0 1 0 1-2 1-3 1-4 2-3 1-5 1-7 0-4-1-7-4-9-7 0-1-1-3-1-3-2 0-2-2-3-2 0 0 0-1 0-1-1 0-1 0-2-1 0 0 1-1 2-2h-5l0-1c2 0 5-1 7-2 0 0 0 0 0 0h-9c0-1 0-1 0-1 3-1 5-1 8-2-1 0-2 0-3 0-1 0-2 0-3-1-1 0-2 0-3-1h8c-3-1-6-1-8-4 2 0 3 1 4 1 1 0 3 0 4 1-1-2-3-3-4-4 0 0 0 0 0 0 2 0 5 1 8 2-1-2-3-3-4-5 3 2 6 4 10 5 1 1 2 1 3 2 1 0 1 2 2 0 1 1 1 1 2 2 1 1 2 3 2 5 1 1 1 2 1 4z","Herons Egrets Bitterns":"m41 64c-4 1-8 3-12 6-2 2-3 5-7 4 0 0-1 1-2 1 0 0 0-1 0-1 1-3 2-6 3-8 4-11 9-20 18-27 1 0 2-1 2-1 3-2 7-3 10-1 2 2 3 1 5-1 0-1 0-2 0-3 1-3 0-4-2-5 0 0-1 0-1 0-4-1-5-3-5-7 0-1 1-2 1-3-2 1-3 2-4 3 2-3 5-6 8-8 4-1 7-2 10 1 0 1 2 1 3 2 3 1 6 3 10 4 0 0 0 1 0 1-1 0-2 0-3-1-5-1-11-1-17-1-1 0-2 0-2 2 0 1 1 2 2 2 2 0 3 1 4 2 2 2 2 4 2 7 1 5-1 10-5 14-3 3-7 7-9 11 0 1-1 1-1 2-4 2-5 6-5 11 0 5 0 10 2 15 0 0 0 0-1 1-3-5-3-10-3-16-3 5-1 10 0 16-1-1-1-1-1-1-2-5-3-9-1-14 1-3 2-5 1-7z","Larks":"m65 26c2 1 4 2 5 2 0-1 1-1 1-2 1 1 1 2 2 2 1 3 3 5 5 7-1 0-2 0-4 0 0 2 0 4 1 6-1 2 0 4-1 6 0 1-1 3-2 4-3 3-6 5-9 7-3 1-5 2-8 3 1 2 3 5 5 7 2 1 4 0 5 1 0 1 0 1-1 2-1 0-3-1-5-1-1 0-2 0-3 0 0 0 0 0-1 0 1 1 2 1 2 1 0 2-2 1-3 1 1 1 1 1 1 2-1 0-2 0-3-1-1-1-1-2-2-2-1 0-2-1-2 0-2 1-3 0-5-1 1 0 2 0 3 0 2 0 2-1 2-3-1-1 0-2-2-3 0 0 0-1 0-1-1-3-3-3-5-4 0 0-1 0-1 0-1-1-3-1-5-1-3 0-6 1-9 2-2 1-4 1-6 1 1-3 4-5 7-6 1-1 2-1 4-1 0 0 0-1 0-1-1 0-2 0-3 0 0-2 1-2 2-2 2 0 3-1 4-1 1 0 2 0 3-1 1 0 3 0 4-1 1-2 3-3 4-4 3-3 7-4 10-6 2 0 3-1 4-2 1 0 2-1 2-2 1-2 2-3 3-5 1-1 1-2 1-3zm-15 42c1 0 3 0 4 0 1 0 2 0 3 0-1-2-2-4-3-6-1 0-1-1-2-1-2 1-3 0-5 1 1 2 2 4 3 6z","Leaf-Warblers":"m38 52c-1 0-3 0-4-1-3 0-3 0-5 0-2 1-4 1-6 1-3 1-5 1-8 1-3 0-4-1-5-5 1-1 2-1 4-1 2 0 4 0 6 0 2 0 5 0 8-1 1 0 1 0 2 0 0 0 0-1 1-1-1 0-1 0-1-1 0 0-1 0-1 0 0 0 0-1 0-1 1-1 3 0 4-1-1-2-3 0-4-2 3-1 5-1 8-1 1 0 3 0 5-1 1 0 3 0 4-1 2 0 5-1 7-1 3 0 6 0 8 0 1 0 2 0 3 0 1 0 1 0 2 0 1 0 2 0 3 0 1 0 2 0 3 0 4 0 6 1 9 5 1 1 2 2 2 3 0 1 1 1 1 2 1 0 2 1 3 1 0 1 0 1 1 2-1 0-2 0-2 0-1 0-2-1-4-1 0 0 0 0 0 0-2 1-3 0-5 0 1-1 3 0 3-1-2-1-4-1-6 1-1 0-2 1-3 2-2 1-4 2-5 3-2 1-4 2-5 1-1 0-1-1-2-1-3 1-5-1-8-1-2-1-5-2-7-2-1 0-2-1-3 0-1 1-2 0-4 0-1 0-2 0-3 0 1 1 3 1 4 2zm26-1c0-1-1-2-2-2-2-2-4-4-4-6-1 0-1 1-1 2 2 2 4 5 7 6zm-21 2c1 1 1 0 2 1 1 1 3 1 4 1 1 0 2 1 1 2 0 1 0 2 1 2 0-1 0-2 1-2 1 0 2 0 3 0 6 0 11-2 16-6 1 0 2-2 4-1-1 2-4 3-6 4-3 2-7 3-11 3 0 2 0 3 1 4 1 1 2 2 3 3 1 1 2 1 2 3 0 0 0 0 0 1 2 1 2 2 3 4-2 0-3-1-4-3-1 0-1 1-2 1 0 0-1 1-1-1 0 0-1 0-2-1 1 0 1 0 2-1 0 0-2 0-1-1 0 0 0 0 1 0 0-1-1-2-2-2-2-1-4-3-6-3-2-1-2-2-3-3 0-1 0-1 0-2-2 0-4-1-6-3z","Limpkins":"m42 51c-1 1-1 1-2 2-1 1-2 2-4 3 0 0-1 1-1 1-1 1-2 1-3 1-1 0-2 0-2 0-1-1 0-1-1-2 0-1 0-1 0-2 0 0 0-1 0-1 0-1-1-2-1-3 1-3 1-5 2-8 1-1 2-2 2-4 0-1 0-2 1-3 1-3 3-6 5-9 2-3 5-4 8-6 2 0 4 0 5-1 0-1 0-2 0-4 0-1 1-3 2-4 0 0 0 0 1 0 2-2 4-1 6 2 0 1 1 3 3 3 3 2 5 5 7 7 0 0 0 0 0 0 0 1-1 1-1 1-1-1-2-2-4-3-1-1-3-2-6-2 1 0 1 1 1 1 3 2 3 5 2 8 0 2-1 4-2 5-1 0-1 1-2 2-1 3-3 5-5 8-3 2-4 6-4 9-1 4 1 8 2 12 1 2 1 3 3 4 0 1 1 1 1 1 2-1 4-1 7-1 2-1 3-2 5-4 2 2 1 5 2 7-2 3-5 3-8 5v2c-1-1-2-1-2-1-2 0-3 1-4 1 0 1 0 1 0 2-1 0-3 0-4-1 0 1 1 1 0 2 0 0 0 1-1 1 0 0-1-1-1-2-2 0-4 2-6 3-1 0-1 0-1 0-2 3-5 3-7 4-1 1-2 1-3 1-2-2-1-5-1-8 3-2 5-4 9-4 1-1 3-2 4-3 0-3 0-7 0-10 0-1 0-2-1-3 0-1 0-2 0-4 0-1 0-2 0-3 0-1 0-1-1-2zm8 18c1-5-3-9-4-14 0 2-1 3-1 4 0 2 0 3 1 5 0 1-1 3 0 4 0 1 1 3 1 4 1-1 2-2 3-3z","Longspurs and Snow Buntings":"m70 72c0 1-1-1-2 0 0 0-1 0-2 0-1 0-2 0-3 0-1 0-2 0-2-1-2 0-3 0-5 0-1 0-2 0-3 0 0 0 0 0 0-1-2 0-3 2-4 1 3-2 5-2 9-2-2-3-4-5-7-7-1-1-1-1-3-1-2 0-4-1-5-1-2-1-4-2-7-1-1 1-3 0-5 0-1 0-1 0-2 1-6 2-11 5-17 7 0 1-1 1-1 1 0-1-1-2-1-3 4-2 9-5 14-7h-3c2-2 4-3 6-4 2-1 3-3 5-3 1-1 2-2 3-3 1-1 2-2 4-3 2-2 4-4 6-5 1 0 1-1 1-1 4-4 8-8 12-12 0-2 1-3 2-5 2-2 4-4 7-4 1 0 2 0 3 0 2 0 4 1 5 3 1 1 3 2 4 3 1 0 1 0 1 1-1 0-3 0-4 1-1 1-1 2-1 3 0 1 0 1 0 2 0 0 0 1 0 1 0 1 0 2 1 3 1 1 0 2 0 3 0 0 0 1 0 1-1 2-1 4-2 6-2 4-5 6-8 9-3 3-6 5-10 7-1 0-1 0-2 0 0 1 0 1 1 1 1 2 2 3 4 5 2 2 4 3 7 3 2 0 3 0 4 2z","Loons":"m75 59c1 0 1 0 1 0 0 2 0 3 1 5h-65c1-2 3-2 5-4h-4c2-1 3-2 4-2 2 0 4-1 5-2 2-2 5-2 7-3 2-1 4-2 7-3 0 0 0 0 0 0 2 0 3-1 5-1 2 1 3 1 5 0 2 0 4 1 6 1 3 0 5 0 7 1 0 1 1 0 2 0 1-1 0-1 0-2 0-3-1-5 0-7 0-2 1-4 3-4 2-2 5-2 8-2 0 0 0 1 1 2 1 1 3 2 5 2 2 0 4 0 6 1 1 0 1 0 2 1-1 0-1 1-2 1-1 0-2 0-3 0-2 0-5 0-7 1-1 1-2 1-3 1-1 1-2 1-2 2 0 1 0 2 1 3 1 2 1 4 3 5 0 0 0 1 0 1-1 0-2-1-3-2 0 1-1 1-2 2-1 0-2 0-3 0 3 3 3 5 0 6-1 0-1 1-2 1h12c0-1 0-2 0-4zm-13-10c0 1 0 1 0 2 1 0 3 0 3 0 1 0 2-1 3-1-1-1-2 0-3-1-1 0-2 0-3 0z","Lovebirds and Australian Parrots":"m32 58c-1 1-3 1-5 2 0-2 2-3 3-4 6-4 10-11 14-17 3-4 6-9 9-12 2-1 2-3 3-4 2-4 4-7 8-8 2-1 4-1 5-1 2 0 3 1 4 2 1 1 2 2 2 4 1 1 1 2 0 3-3 2-4 5-3 9 1 3 0 6-1 8-2 4-5 8-8 11-4 5-4 4-1 11 0 1 1 2 1 3 0 1 0 2-1 2-2 1-3 1-3-1-1 0-1-1-1-2 0 0 0 0 0-1-1-1-3 0-3-2-1-2-3-1-4-1-1-1-3-1-4 0-2 0-4 1-6 1-2 1-3 2-5 3-6 6-13 11-20 17-1 1-2 2-4 3 6-9 14-17 20-26z","Mockingbirds and Thrashers":"m80 48c-2 0-3-1-4-1-1 0-1 0-1 0 1 1 3 2 4 3 0 0 0 0-1 0 0 0-1 0-1 0-4-2-6-2-8 1-2 2-4 4-6 6-2 2-4 4-6 6-1 1-1 2-2 3 1 1 3 3 5 5 1 2 2 4 3 6 0 1-1 1-1 2-3-1-2-3-2-5-2 0-3 1-4 2 0-1 0-1 0-1 1-1 2-2 3-3-1-2-3-3-4-5-2-1-2-2-2-3-2 0-4 0-7 1 3 3 6 7 8 11 0 0 0 0-1 0 0 0-1 0-1-1-1 0-1 1-1 1-1-1-1-3-2-4-1 0-3 1-5-2h5c-2-2-3-3-4-5-3 3-5 5-7 8-2 3-5 5-7 8-2 1-4 2-6 3-1 0-3 0-4-1-1-1 0-3 0-4 2-2 3-3 4-5 4-4 8-8 13-12 1-2 3-3 4-5 0-1 1-2 2-4-5 1-8-1-10-5-2-2-4-4-5-7-1-1-2-2-3-3-2-1-4-3-5-5-2-1-1-4-3-6 0 0 0 0 0 0 0-1 1-2 0-3 0-1 0-2 0-3 1 0 1 0 2 1 0-1 0-1 0-1-1-1-2-2 0-4 0 0 1 1 2 1 0-1-1-2 0-4 2 2 3 3 4 4 0-1-1-2-1-2 0-1 1-1 1-2 0 0 1 0 1 1 1 1 2 2 3 3 0-2-2-2 0-4 0 0 1 1 1 1 1 1 2 4 4 3 0 0 0 0 1 1 1 1 2 2 4 4 2 2 4 4 7 6 1-3 1-5 4-7 0 0 1 0 1 1 0-1 1-2 1-3 1 1 1 2 2 2 0 0 1-1 1-1 3 1 5 4 5 7 1 2 1 3 2 5 0 2 0 4-1 5 0 1 0 1 0 2 0 0-1 2 0 2 0 0 1 0 2 0 1 0 2-1 2-1 4-2 8 0 10 3 0 1 1 1 2 2 0 0 1 1 2 2 0 0 0 0 0 0z","New World Quail":"m64 79c-1 2-3 1-5 1 0 1 0 1 1 2-5 1-8-3-12-2-4 0-8-1-12-2 0 0 0 0 0 0 2-2 2-3 2-6-1-2-1-4-1-7-3 0-6 0-9 1-4 2-8 4-12 6-1 1-2 1-4 0 0-1 1-2 1-2 5-5 9-11 13-17 3-5 8-8 13-10 5-3 11-4 16-5 4-1 7-3 9-6 2-3 5-5 9-6 1 0 3 0 4-1 1-2 2-3 2-5 2-2 6-3 8-1 1 0 1 1 1 3-2 0-3 0-4 0-2-1-3 0-4 1 0 1-1 2 0 3 0 2 1 4 1 5 1 1 1 1 1 2 1 1 1 1 2 3-2 0-3-1-4-1-4 1-6 3-6 6 0 13-11 24-21 27-1 0-1 0-2 0-3 1-3 2-2 5 1 0 1 1 2 2 1 3 3 3 6 3 2 0 5-1 7 1zm-23-12c0 1-1 1-1 2 0 2 0 4 1 6 1 3 4 3 8 1-2-2-3-5-5-8 0 0-2 0-3-1z","New World Sparrows":"m11 24c1 0 2 1 3 1 7 4 15 8 23 11 4 2 8 3 13 3 5 0 9 1 13 2 2 1 4 1 6 0 4-2 7-1 11 0 1 1 2 1 3 3 1 2 2 4 5 6l-1 0c-1 0-2 0-3 0 1 1 2 1 4 3-1 0-2 0-3 0-3-1-6 1-9 3-1 1-3 2-4 3-3 2-6 4-9 4 1 2 2 1 3 1 1 0 2 0 3 0 1 0 0 1 1 1 1 0 2 1 3 1-1 1-4 0-4 2-1 0-2 0-3 0-3-1-5-3-8-2-1 0-2-1-3-2h5c0 0 0 0 0 0-4 0-7 0-11-1 1 3 4 5 6 7 1 1 3 0 4 1 1 0 2-1 2 1 1 0 2 1 3 2-2 0-3 0-4 0v2c-1 0-3-1-3-1-2-3-4-3-7-4-2 0-3-1-5-2 2-1 4 1 6 1 0 0 1-1 1-1-4-3-7-7-10-11-3-2-6-5-7-9 0-1 0-2-1-3-2-3-4-6-7-8 0-1-1-1-2-2-3-2-6-4-9-6-2-1-3-2-5-3 0-1-1-2-1-2 0-1 0-1 1-1z","New World Vultures":"m9 37c1 0 2 0 3 1-1-2-3-3-4-5 0 0 0 0 1-1 1 2 3 3 5 4-1-3-4-4-5-7 3 1 4 3 6 4-1-1-2-3-3-4 0-1 0-1 1-1 1 1 2 3 4 4-1-1-1-3-1-4 0 0 0 0 0 0 1 1 2 2 3 3 0-1 0-1 0-2 1 0 1 0 1 0 2 4 5 6 9 7 2 1 4 3 7 4 4 3 9 5 13 7 2 1 3 1 5 0 1 0 3 0 4 1 3 3 6 2 10 2 2 0 5-1 7-1 4-1 7-2 10-5 1-2 3-2 3-3 1-1 3 0 4 0 0 1 0 1 0 1-1 5-2 6-6 6-4 1-8 2-11 4-7 4-15 7-22 9-1 1-2 1-3 1-2-1-4 1-5 2-1 2-3 4-4 6-2 2-4 3-7 1-2-1-2-3 0-5 1-1 3-3 5-4 0-1 1-1 3-2-8 0-13-4-18-9 0-1-1-1-2-2-3-1-7-3-9-7-1 0-1 0-1 0 0-1-1-1-1-1 1 0 1 0 1-1-1-1-2-2-4-3 0 0 1 0 1 0z","Nightjars":"m92 36c-1 3-2 5-2 7 0 1-1 3 0 4 0 5-2 9-5 13-1 1-3 2-4 2-2 1-4 1-6 1-9 1-18 4-28 3-7-1-15-2-22-2-1 0-2-1-2-1-1-2-3-1-5-1-3 0-5 0-8-1 0 0-1 0-2-1 2-1 3-2 4-2 3-1 6-1 9-2 4 0 7-1 11-3 2-2 4-3 6-3 6-2 12-4 17-7 3-1 6-2 9-3 1-1 3-2 4-3 5-4 11-6 18-4 2 0 4 2 6 3z","Northern Storm-Petrels":"m77 59c-3-1-5 0-7 1-3 2-6 3-10 3-4 1-8 3-12 5-1 1-2 3-3 4-1 3-2 5-3 7-1 2-2 4-6 3 1-1 2-2 3-3 3-1 4-4 5-7 0-3 1-4 3-5 1 0 1-1 1-1-2-3-4-3-6 0-2 1-3 3-4 5-1 2-2 3-3 4-1 1-2 2-4 1 0-1 1-2 2-3 3-1 5-4 6-7 0-1 1-2 2-3-3-1-6-1-8-2-2 0-4-1-6-1-1-1-2-1-3-2-2-2-1-4 1-5 3 0 6-1 9-1 2-1 4-1 5-3 0 0 0 0 0 0-4-2-4-5-4-8 0-5-2-8-7-9-4-2-8-4-11-7-2-2-4-4-5-7 4-1 8-3 13-1 5 2 11 4 17 6 3 2 5 4 5 7 0 4 2 6 4 9 1 1 2 1 3 1 2-2 5-3 7-6 1-1 2-2 3-3 3-5 7-8 12-9 2 0 5-1 7-1 1 0 2 1 3 1 0 4-1 7-3 10-2 2-3 3-4 5-1 3-3 5-6 6-2 0-3 1-5 2-2 0-3 2-3 4 2 0 3 1 4 1 1 0 2 0 3 0 5 1 5 2 5 7 0 1 0 1 0 2z","Nuthatches":"m27 70v6c-1 1-2 1-3 1 0-1 0-1 0-1 0-1 1-1 1-2-1-2-1-3 0-5 0-1 1-2 0-3-1 1-1 2-1 3 0 3-1 3-4 3 2-1 2-2 2-3 0-2 0-3 1-5 0-2 0-4 0-7 0-1-1-3-1-4 0-1-1-2-1-3 1 0 2 1 2 2 1 2 1 3 2 5 0-8 3-16 5-24 1-2 1-3 2-5 0 0 0-1 0-1 0-3-1-6-1-8 0-1 0-2 0-3 0-2 0-3 2-3 4-1 8-1 12-1 0 0 1 0 1 1 2 0 3 1 2 3 0 4-1 7-1 11 0 1 0 3 0 4 2 6 4 10 6 15 2 5 4 10 4 15 0 1 1 2 1 3 5 0 9 2 12 5 2 1 3 3 4 4 1 2 2 2 3 3 3 0 5 1 8 2 0 0 0 0 1 1-1 0-1 0-1 0-4 0-7 0-11 0 0-1-1 0-2 0-4 1-9 2-13 3-5 0-10 0-14 0-4 0-7-1-10-2-1-1-2-2-4-3-2-2-3-4-4-7z","Owls":"m55 66c1 1 2 1 3 2 1 0 2 0 2 1 2 1 1 3 0 3-3 1-3 3-4 5-1 4-3 9-4 13h-13c2-5 3-11 4-16-2-1-3-2-4-3 0 0-1 0-2 1-2 2-3 2-6 1 0-2 1-4 1-6 0 0 0-1 0-1-2-4-3-9-3-13-1-1 0-3-1-4-1-5 2-9 4-12 1-3 3-6 5-8 2-3 3-6 4-10 0 0 0-1 0-1 2-3 1-6-1-10 1 1 2 1 3 1 1 0 3 1 4 2 0 0 0 0 1 0 1 1 2 1 2 1 4-2 7 1 10-1 2-1 4-2 6-3-1 2-1 4-2 5-1 2-1 3 0 4 1 1 1 3 0 5 0 1 0 2 0 3 2 3 1 6 1 9 0 4-1 8-2 12 0 2 0 4 0 7 0 5-3 9-7 12 0 0 0 0-1 1z","Rails Gallinules Coots":"m50 71c-1 0-2 1-4 1 3 2 7 0 10 2-4 0-8 1-13-1 1 3 4 3 5 4-1 1-2 1-3 0-1-1-2-1-3-3-1-1-2-2-3-2-1 0-2 0-4 0 2-2 3 0 5-1-1-3-1-3-4-3-1 0-2-1-4-1 0 1 1 2 2 3-3-1-5-2-6-4-1-1-1-3-2-5-1 0-3 1-4 2 0-1 0-1 0-1 1-1 2-2 3-4-1-2-2-5-3-8 0 0-1-1-1-2 2-2 0-4 0-6 0-1-1-1-1-2 0-1-1-2-2-3 0 0-1 0-1 0-1-2-1-3 0-4 1 0 1 0 2-1-1-4-1-8-2-12 1 0 2 1 2 1 1 1 2 3 4 4 2 3 4 4 7 4 5 0 10 0 15 1 4 2 8 4 11 7 1 1 2 2 3 3 3 2 5 2 8 1 2 0 4-1 6 0 3 0 4 2 5 5 0 4 2 7 4 11 2 3 2 4 2 7-1-1-1-2-2-2-1-2-2-5-4-7-1-1-2-2-3-3-2-1-3-1-5-2-1-1-3-1-5 0-3 1-6 2-9 2-2 0-4 0-6 0-2 1-5 1-8 2-4 0-7 5-5 8 2 3 3 5 5 7 0 1 1 2 2 2 2 0 3-1 5-1 0 0 1 0 1 0 0 0 0 1 0 1zm-12-5c-1-2-2-3-3-4-1-1-1-2-1-3 1-2 2-4 2-5-2-1-4-2-6-3-2-1-4-2-6-3 0 1 0 2 0 2 2 4 3 7 5 11 0 1 2 2 3 2 1 0 2 0 2 0 0 0 0 0 0 0-1 1-2 1-3 1 2 2 3 2 7 2z","Sandpipers":"m61 67c-1 1-2 1-3 1 2 1 4 1 5 1 0 1 0 1 0 1-2 0-3 0-5 0 0 0 1 1 1 1-4 0-6-3-7-6-1 1-1 1-2 2 0-1 0-1 0-2 2-2 1-3 0-5-2-1-3-3-5-4-1-2-1-2 0-4 0-1 1-1 1-1-2-1-3-2-4-1-2 1-4 3-4 6 0 3 1 6 1 9 0 2 0 3 3 3 2 1 3 1 4 1 0 0 0 1 0 1-1 0-2 0-4 0 3 1 4 1 7 2-4 1-6 0-10-2 0 1 1 2 2 2 0 1 1 1 2 2-3 0-5-1-6-4 0-1-1-2-3-1 0-1 0-1 0-1 3-3 3-7 3-10 0-1-1-2-1-3 0-2 0-4 2-5 1 0 2-1 3-1-2-2-4-3-5-5-5-8-12-12-20-15 0-1 0-1-1-1 0 0 0-1 0-1 2-1 5 1 9 0-4-1-7-3-10-4 0 0 0 0 0 0h6c-1-2-2-3-3-4 0-1 0-1 0-1 1 0 2 0 3 1 1 1 3 2 5 3 2 2 4 2 7 2 7 0 15 0 22 0 8 0 14 3 18 11 1 1 2 3 4 3 2 0 3 0 5 1 5 1 7 8 3 12-1 1-2 3-2 5 0 3 0 6 0 9 0 0 0 0 0 0-1-1-1-2-1-3 0-2 0-4-1-6 0-3-5-7-9-6-8 2-15 1-23 1 0 0-1 0-1 1 0 0-1 1-1 2 2 2 4 4 6 6 1 1 2 2 3 4 1 2 2 3 4 3 1 0 2 0 2 0 0 0 0 0 0 0z","Shearwaters and Petrels":"m12 18c4 0 8 1 11 2 5 2 9 3 13 5 2 0 3 1 3 2 3 3 6 5 8 8 4 4 6 4 10 1 2-1 3-2 4-2 1 0 2 0 3 0 3 0 5 1 7 2-1 1-4 0-6 3-1 2-2 3-4 6 3 1 5 3 7 4 4 2 7 4 9 7 1 3 4 6 6 9 2 2 3 4 5 7-7-2-13-4-18-9-1-1-2-2-4-3-4-1-8-3-11-4-3-2-6-2-9 0-4 2-8 3-11 6-1 0-1 1-2 1-2 0-3 0-4-2-1-1 0-2 1-3 3-3 5-5 7-8 2-3 2-5 0-8-3-3-5-6-8-9 0-1-1-1-2-2-6-3-10-7-15-13z","Shrikes":"m34 52c-2 1-3 1-4 2 0-3 2-3 3-4 2-1 3-3 3-5 1-2 2-3 2-5 1-1 1-3 1-4-1-4-3-7-4-11 0-2 0-2 2-4 3 3 2 8 5 12 4-3 8-7 11-10 3-4 6-5 11-5 2 0 4 0 6 2 0 1 1 1 2 1 1 1 1 1 2 2-1 0-1 1-2 1-2 0-3 1-4 3-2 3-3 6-4 10 0 4-3 8-7 12-1 0-2 2-3 3-2 2-1 3 2 4 1 1 2 1 3 1 1 1 2 3 1 4-3 2-3 5-4 8 0 1 0 2 0 3-3 1-4 1-4-2 0-1 0-2 1-4 0-4 0-6-4-8 0 0-1-1-1-2-1-1-2-2-4-1-1 1-2 1-2 2-5 6-8 13-11 20-1 2-2 4-4 5-3-2-4-2-2-5 1-2 2-4 3-6 1-3 3-6 4-9 2-3 1-6 2-10z","Silky-flycatchers":"m59 55c2 1 4 2 6 3-3 1-5 3-8 1 0 0-1 0-2 0-2 0-3 0-5 0-3 0-5 2-6 4-2 3-4 6-6 10 0 1-1 2-2 3-1 3-4 5-8 5-2 0-3 1-6 1 1-2 1-3 2-5 3-3 6-6 8-10 2-2 3-4 5-6 0 0 0-1-1-1-1 1-2 1-3 1 0 0 0 0 0 0 1-1 1-2 2-3 2-2 3-4 4-6 3-9 8-15 15-21 1-2 2-3 3-5 2-5 3-10 7-14 1 1 1 2 2 3 0 1 1 2 2 3 1 3 2 6 6 6-4 1-5 4-5 7 0 1 0 1 0 1 2 8-1 14-6 19-1 1-2 3-4 4z","Skuas and Jaegers":"m23 61c0-1-1-1-1-2 1 0 1-1 2-1 4-1 6-3 7-7 0-3 1-3 4-3 5 1 8-1 11-5-1 0-2 0-3 0 0-5 0-9 1-13 1-3 0-4-2-6-5-4-10-8-15-12-1 0-1-1-2-1 0 0 0-1 1-1 3 1 6 1 10 2 6 2 12 5 18 8 2 2 3 3 3 5 0 3 0 5 0 7 0 6 4 9 10 8 2-1 4 0 6 0 1 0 2 0 2 1 2 2 3 4 5 5 0 0 0 1-1 1-4-2-8 0-11 3-1 2-2 3 0 5 1 1 2 3 3 4 3 2 3 6 1 8-6 7-12 14-21 17 0 0 0 0-1 0 3-7 7-13 10-19-2-3-5-5-8-8-2-3-7-3-10-1-2 3-5 3-8 3-2-1-4 0-6 0-2 1-3 2-5 2z","Southern Storm-Petrels":"m38 70c0-2 1-5 2-8-2 0-4 0-7-1-2 0-4-1-7-2-2 0-3-2-4-4 2-2 5-2 7-2 2-1 5-1 8-2 1 0 1-1 2-2 0 0 0-1 0-1-4-1-4-4-4-7 0-1 0-2 0-3-1-3-2-4-5-6-4-2-9-4-13-7-3-2-4-4-5-7 5-3 11-3 16 0 4 1 8 3 12 4 4 2 7 4 7 9 0 3 3 6 5 9 3-1 7-2 9-5 1-2 2-3 3-5 4-6 10-8 17-9 2 0 4-1 5 1 0 2 0 4-1 6 0 1-1 2-2 3-1 2-3 4-4 6-1 3-3 4-6 5-2 1-3 2-5 2-2 1-3 3-3 5 2 0 5 1 7 1 5 1 5 2 5 7 0 1 0 1 0 2-3-1-5 0-7 1-3 2-6 3-9 3-5 0-9 2-13 5-1 0-2 3-3 4-1 2-2 5-3 7-1 2-3 3-6 3 1-1 2-2 3-3 3-1 4-4 5-7 0-3 1-4 3-5 1-1 1-1 1-2-3-2-4-2-7 0-1 2-2 4-3 5 0 0 0 0 0 0zm0 0c-2 5-4 6-8 6 3-2 5-4 8-6 0 0 0 0 0 0z","Spindalises":"m65 71c-1 0-1 1-2 1-2-1-4-1-6-3-3-3-6-6-10-7-2-1-4-2-5-4-2-2-4-2-7-1-1 1-3 1-5 1 0-1 1-2 1-3-6 1-12 5-18 6 0-2-1-3-1-4 0-1-1-1-2-1 0-1 0-1 0-1 2-1 3-1 4-2 4-1 8-2 12-4 5-1 8-3 12-5 7-5 14-10 23-11 1 0 2-1 4-2 4-4 9-4 13-1 2 2 4 3 7 4 0 0 1 0 1 1 0 0 0 0 0 0-1 1-2 1-4 1-3 0-5 2-6 5-2 7-7 12-14 14-2 1-4 1-6 2-2 1-2 2-1 4 1 0 1 1 2 1 2 2 4 3 5 6 0 1 2 2 3 3z","Starlings and Mynas":"m27 54c-2 0-2-1-3-1 2-2 4-3 6-4 3 0 5-2 7-3 4-4 8-8 14-10 2-1 4-3 5-6 2-7 10-10 16-7 2 1 4 1 6 1 2 1 5-1 8 1-2 1-4 2-6 3-5 2-6 4-5 9 0 6-1 11-6 15-4 4-8 7-13 11 1 3 4 5 6 7 1 0 2 0 2 0 3-1 5 1 7 2 0 0-1 0-2 0 0 1 1 1 1 2-2 0-5-1-7-1-2 0-4 0-6 1 3 1 6 0 8 2-1 1-2 2-4 2-4-1-8-1-12-1 1-1 2-2 4-2-2-3-4-5-6-7-1-1-1-3-3-4-2-2-5-4-8-4-1 0-3 0-4 0-5-2-9 0-14 1-1 1-2 1-4 1 0-2 2-3 3-4 2-1 4-1 6-2 1 0 2-1 4-2zm32 16c-2-2-4-4-6-6-1 0-2 0-3 0 0 1-1 2-1 2 1 5 6 7 10 4z","Stils and Avocets":"m88 23c-7 0-13-4-20-2 1 2 2 4 3 5 0 4 0 6-3 7-3 1-6 3-8 5-1 1-2 1-2 1-3 1-4 3-5 5-2 5-5 11-5 17-1 2-1 4 0 6 0 4 0 9 0 13 1 2 2 3 3 3 3 0 5 0 8 0-2 2-5 3-8 3-3-1-4-2-4-5-1-6-1-13-2-20 0-1 0-2 1-3 1-5 3-10 5-15 1-1 1-2 1-2-3-1-5-1-7 0-5 3-11 5-16 8-2 1-1 3 0 4 3 4 6 9 9 14 0 0 1 0 1 0 4 3 3 8 2 12-1 0-1-1-1-2 0-4-2-8-5-12-3-4-6-8-10-13-1-2-1-3 2-4 4-2 7-4 11-6 1 0 2-1 4-2-7-4-14-7-20-10 0 0 1 0 1-1-2 0-3 0-5-1 0 0 0 0 0 0 2 0 4-1 6-1 8 1 15 0 22-2 6-1 11-1 17 2 0 0 1 0 2 0-1-1-2-3-2-4-1-1-1-3-1-5 1-2 2-4 4-4 2 0 4 0 5 2 1 2 2 3 4 3 4 1 9 2 13 4z","Storks":"m74 72c-1 0-2 0-3-1 1 2 2 3 3 4-1 0-1 0-1 0-1 0-2-1-3-2 0 2 1 3 2 4l-1 1c-1-1-2-2-3-3 0 1 0 2 1 3-1-1-2-1-2-1-1-1-2 0-2-1 0 0-1-1-1-1 0 0 0 0-1 1-2-2-4-4-7-6-2-1-4-2-6-4-2-1-4-2-6-3-1-1-3-2-4 0-1 2-3 2-4 2-4-2-7 1-11 2-2 1-4 2-7 4 1-4 3-4 5-5 2-1 5-2 7-3-1-4 0-8 2-12 3 1 5 2 8 3 0 0 0 0 0 0 0-1-1-2-2-3-3-4-4-8-4-13 0-1-1-2-1-3-2-3-4-6-6-10 1 1 2 1 3 1-1-1-2-2-2-2 0-1 0-1 0-1 1 1 2 1 3 2-1-2-2-3-3-4 0 0 1 0 1 0 1 0 3 1 4 3-1-2-2-4-3-5 0 0 0 0 1 0 1 1 3 2 5 4-1-2-1-3-2-5 0 0 1 0 1 0 0 1 1 1 1 2 4 3 7 7 11 11 1 1 2 3 3 5 1 4 2 8 4 11 0 2 2 3 3 3 2 1 4 2 5 3 3 2 5 3 8 1 1 0 3-1 4 0 4 1 7 2 11 3 1 0 2 1 3 2-8-2-17 0-25-1 0 1 0 1 0 1 3 2 5 5 7 8 1 2 2 3 4 5z","Swallows":"m38 10c4 3 9 7 13 10 7 6 12 12 18 19 2 3 3 6 3 10 1 1-1 3-2 5 1 0 1 0 2 1 4 0 7 2 8 7-3 2-6 3-10 3 0 0-1 1-1 1-1 2-3 3-5 4-6 3-13 5-20 6-8 2-15 2-23 2 0 0-1 0-1 0 5-3 11-5 16-7 5-3 10-6 15-9-1-3-4-3-6-4-7-1-15-2-23-4-1 0-2 0-3-1h15c0 0 1 0 1 0-3-2-5-3-8-4-3-1-6-2-9-3 0 0 0 0 0 0 3 0 6 1 9 1 6 2 12 3 19 4 1 0 3 0 3 0 3-2 5-3 7-5 0-1 0-2-1-3-2-4-3-8-5-11-3-5-6-9-8-14-1-3-3-5-5-7 1-1 1-1 1-1z","Swifts":"m74 41c-3 3-6 5-9 8 0 1 0 1 1 1 3 3 4 7 3 11 0 8-1 15-5 22-1 1-2 2-3 3-2-3-2-6-2-9-1-4 0-8 0-12 0-4-2-7-4-9-1-1-2-1-3-1-5 0-10 0-16 2-1 0-3 0-5 1-3 0-4-2-5-4 0-3 0-4 3-5 2 0 4-1 7-2 4 0 7-2 10-4 2-1 2-3 2-4-2-4-3-7-6-9-4-3-7-6-11-9-1-2-2-4-3-7 1 0 2 0 2 0 8 2 15 6 21 11 1 1 3 1 4 2 3 2 6 5 6 9 0 2 1 2 3 2 3-1 7-1 10 3z","Tanagers":"m64 67c0 1-1 1-2 1-1-1-3-1-5-3-2-3-5-6-9-7-2 0-4-1-5-3-1-2-3-2-6-1-1 0-3 1-5 1 0 0 0 0 0-1 1 0 1-1 1-2-5 1-10 5-16 5-1-1 1-4-3-4 1-3 3-3 4-3 5-2 10-3 15-5 2 0 3-1 4-2 6-4 11-7 17-10 1-1 2-1 3-1 3-1 6-2 9-4 2-3 5-2 8-1 3 2 6 4 10 6-2 0-2 1-3 1-3 0-5 2-6 5-2 7-7 11-14 13-1 1-3 1-5 2-2 0-2 2 0 3 0 1 1 2 2 3 1 0 2 1 2 2 2 1 3 3 4 5z","Thrushes":"m71 78c-4-1-9 0-13-1l0-1c1 0 2 0 4 0 0-5-4-9-5-13-2 0-4 0-5-1-2 0-3 1-3 3 0 3 1 5 2 8 2 0 3 0 5 1-3 2-8 2-10 1 1-1 1-1 3-2-1-1-1-3-2-5 0-2 0-4-1-6-3 1-7 3-10 4 0-1 0-2 1-3-3 1-5 3-8 4-4 3-8 5-13 1 0 0-1-1-2-1 0 0 0 0 0-1 1 0 2-1 3-2 5-2 10-4 15-7 2-1 4-3 6-5 7-7 13-15 22-21 1 0 2-1 2-2 2-7 6-8 12-6 3 1 5 2 8 2 1 0 1 1 2 1-1 0-2 1-2 1-4 1-5 3-5 6 0 1 0 2 0 3 2 8-1 14-7 18-2 2-4 4-6 5-4 3-4 6-3 9 1 2 3 4 4 6 1 1 2 2 4 2 0 0 1 0 2 1 0 0 0 1 0 1z","Trogons":"m59 53c2 0 3 0 4 0 0 0 1 1 1 2 0 0-1 1-1 1-3 0-6 0-9-1-1 0-2 1-2 2-2 5-3 10-5 15 0 4 0 7 0 11-1 3-1 3-4 3-2 0-5-1-7-1 2-9 4-18 6-28-1 0-1 0-1 0-1 2-2 3-3 5 0 0-1-1-1-1 1-7 2-15 3-22 2-7 5-13 12-16 1 0 1-2 2-3 3-5 8-7 12-5 2 1 4 3 6 5-2 2-3 3-5 5 0 1-1 3-1 3 2 6 0 11-2 16-1 3-3 6-5 9z","Tropicbirds":"m14 50c4 0 8 0 12 0 3 0 6-1 9-1 3 0 5-2 7-5 2-2 4-4 7-2 1 0 3 0 3 0 2-6 3-11 5-17 0-1-1-2-1-3-1-3-2-6-2-10 9 1 15 7 13 15-1 1-1 2-1 3 0 7 1 8 7 11 3 1 5 3 7 5 0 0 0 0 0 1-3 0-6 0-10 0 2 2 3 3 4 5 2 2 3 5 2 9 0 4 0 8-1 13 0 2-1 5-2 8-1 0-1 0-1 0-1-2-3-3-3-5-2-6-5-11-4-18 0-2 0-4-3-5-1-1-3-2-4-4-2-2-3-2-5 0-2 2-3 3-5 3-1 0-2 0-3-1-4-2-8-2-13-1-6 1-12 1-18-1 0 0 0 0 0 0z","Tyrant Flycatchers":"m33 42c1 1 2 2 3 3 0 1 1 2 2 2 1 1 2 1 3 0 4-4 8-7 13-11 2-1 3-2 4-4 1-1 1-3 2-5 2-4 5-4 8-1 0 0 1 1 1 2 2 2 3 3 6 3 1 0 2 1 3 1 0 0 0 1 0 1-1 0-3 1-4 1-3 0-4 1-4 4 1 10-5 16-13 19-1 1-2 1-2 1 1 5 4 7 7 10-1 1-2 0-3-1-2 0-3-1-5-2-1 0-2-1-3-2-2-4-6-4-9 0-1 2-2 4-3 6-1 1-2 3-2 4-2 2-3 3-6 3-4 0-7-1-10-2-3-1-4-3-2-5 2-2 5-4 7-6 2-2 5-3 7-6 0-1 1-2 2-2 1-1 2-2 2-3 1-1 1-2 0-3-2-1-3-3-5-5 0 0 0-1 0-1l1-1z","Verdins":"m47 36c-1-1-2-2-3-4 0 0 0-2 0-3 1 1 2 1 2 1 5 5 5 6 12 2 3-1 6-3 8-5 4-2 8-4 12-2 1 0 2 0 2 1 2 1 4 3 6 4-2 2-4 5-6 7 0 0 0 1-1 2-2 10-8 15-17 18-2 1-3 2-5 4 6 3 9 8 14 12 0 1 0 2 0 3-4-2-7-4-11-7-1 1-1 2-2 2 0 0 0-1 0-1 1-1 0-3-1-3-4-1-4-5-6-7-1 0-2 1-2 2 0-1-1-1-1-1 1-1 1-2 1-3-3-5-8-1-13-2 1-1 1-2 1-4-1 0-1 0-2 0-1 0-2 0-3 0-4-3-7-2-11 0-1 0-2 1-3 1-1 0-3 0-4 0 0-2 1-4 1-6 11-1 22-4 32-11z","Vireos":"m46 73c2-2 3-5 5-7 1-1 1-3 0-4-2-3-5-6-6-10 0-1-1-1-1-2-3-2-6-5-8-8-2-2-5-3-7-5-1-1-2-1-3-2 1-1 1-1 2-2-5-4-12-4-16-8 3-3 6-4 9-2 8 5 17 8 26 7 5 0 10 1 15 1 2 0 4-1 5-1 4-2 7-2 10-2 0 0 0 0 0 0 2 1 4 3 6 4 2 1 4 1 7 2-1 0-2 1-2 1-4 0-6 2-8 4-1 2-2 2-3 3-4 5-8 10-14 11 1 4 0 5-3 7-2 1-3 4-4 6 0 2-1 3-2 4-1 0-2 1-3 2-1 1-3 1-4 2 0 0 0-1-1-1zm8-11c2-2 3-4 5-7-4-1-7-1-10-1 0 0 0 1 0 1 1 2 3 5 5 7z","Wagtails and Pipits":"m69 63c-2 1-4 2-6 2-1 0-3-1-5-1 2 3 4 5 8 5 2-1 4 1 6 3-2 0-3 0-4 0 0 0 0 1 1 2-2-1-3-1-4-1-3-2-6-3-10-3-1 1-3-1-4-1 0 0 0-1 0-1 2 0 4 0 6 0 0 0 0-1 0-1-1-1-2-2-4-3-4-2-5-3-4-8-4-2-8-5-12-6-8-3-15-5-23-4-2 0-4-1-6-1 1-3 3-3 4-3 4 0 8 0 12 0 9-1 17-3 25-6 4-3 10-4 15-6 1 0 3-1 4-2 1-1 2-2 4-3 5-4 8-4 13-1 2 2 4 3 7 4-3 1-6 2-8 5-1 2-2 4-2 6-2 9-9 14-17 16-2 1-5 2-9 3 4 5 9 2 13 5z","Waxbills":"m14 59c2-2 2-6 5-7 3-1 5-2 8-3-1 0-1-1-2-2 1 0 2-1 3-2 2 0 4-1 5-2 5-1 9-4 12-7 4-3 8-7 12-9 2-2 4-4 5-6 3-4 7-6 12-5 2 0 3 1 5 2 2 2 4 4 7 6-1 1-2 1-3 2-4 1-5 4-5 7 0 8-4 13-10 18-2 1-3 2-3 4 0 1-1 2-1 3-2 4-4 8-5 12-1 2-2 4-3 6-1 2-2 3-5 1 1-1 1-2 2-3 0-3 1-5 1-7 0-1 0-2 0-2-3-4-5-8-9-10-2-1-4-1-6-1-3 0-6 1-9 0-3 0-6 1-9 3-2 1-4 2-7 2zm42 6c2-3 3-5 3-7 1-1 0-3-2-2-1 0-2 0-3 0-2 1-2 2-2 4 2 1 3 3 4 5z","Waxwings":"m78 30c-2 0-3 0-4 0-3 0-6 2-5 5 1 10-3 17-8 24-2 2-3 4-4 5-2 2-1 3 0 5 2 3 4 6 5 9 1 2 0 5-2 6-2 1-2-1-3-2-2-2-3-4-5-6 0-1-1-2-2-3-2 2-3 2-4 3-2-3 2-7-1-11-3 3-7 6-8 10-1 1-2 3-2 4-2 5-3 5-9 4 0-1 0-3 1-4 1-2 2-4 2-7 0-3 1-6 1-9 1-3 2-6 3-10 0-1-1-3-1-4-1-2-3-3-4-5-2-3-2-6 1-9 2 3 5 6 7 8 2-2 3-4 5-7 1-2 3-4 5-6 2-2 3-3 4-5 2-2 4-4 6-6 1-1 3-3 3-5 0-2 1-2 3-2 6 2 10 4 12 11 0 2 1 4 3 5 0 0 0 1 1 2z","Wood Warblers":"m86 28c-3 1-5 2-7 4-2 1-3 4-4 6 0 0 0 0 0 0 1 0 2 0 3-1 2 3 1 5-1 8-5 5-10 8-15 13-1 2-3 4-4 6-1 1-1 2-1 2-4 1-6 5-9 8-2 2-4 4-6 6-2-1-3-2-5-3 1-1 1-2 2-3 4-4 8-9 12-13 1-1 2-3 1-5-1-1-1-2-2-4 0-2-2-3-4-4-3-2-4-4-5-7-1-2-2-3-4-4-5-2-11-4-17-4-2 0-4 0-6 0-2-1-2-2-1-3 3-3 6-4 10-3 2 1 4 1 6 1 1 0 2 0 2 0 5-4 11-3 17-4 4-1 9-1 13-2 2 0 3-1 5-1 4-2 8-1 11 2 2 2 4 4 7 4 0 0 1 1 2 1zm-34 22c1 2 1 4 2 5 0 1 2 2 3 1 2-2 5-5 7-7 0 0 0 0 0-1-4 1-8 1-12 2z","Woodpeckers":"m45 26c-3 3-2 6 1 7 1 1 2 1 2 1 3 2 5 4 6 7 0 1 0 2 0 3 0 3 2 4 4 6 2-2 2-2 1-5 0-1-1-2 1-4 0 2 0 3 1 4 2-1 1-4 4-5-1 2-1 4-2 5-1 3-1 3 1 4 2 1 3 2 4 3-2 0-4-2-6-2v3c-2 1-2-1-2-2-1 1-3 3-4 4-2 2-1 4 0 5 1 2 2 3 4 5 3 2 4 6 4 10 0 2 0 5-2 7-1-1-1-2-2-3 0 1 0 2 0 3-3-4-6-9-10-13-1 2-1 3-2 5-3-5-7-10-9-15-3-4-5-9-5-14-1-4 0-7 2-9 2-3 2-3 0-6-1-2-2-4-2-5-1-1-1-2-2-3 0-1-1-2-2-4 4 0 7 0 10 1 1 0 2 0 3 1 2 2 5 2 8 2 1 0 2 0 4 1 0 0 0 0 0 0-3 1-6 1-8 2-2 0-6 1-6 2-1 1 0 1 0 2 1-2 2-3 4-3zm-2 7c-6-4-6-5-2-8-1 0-1-1-2 0-1 0-2 1-3 1 1 4 2 6 7 7z","Wrens":"m43 61c2 1 4 3 6 4 2 1 3 3 4 4 0 1 1 1 2 2 2 1 3 2 5 3 1 0 2 1 3 2-2 0-4 1-5 2-4-3-9-4-14-5 0-1-1 0-2-1-2 0-4 0-6-1-1-1-2-1-3-1-1-1-2 0-4-1-1 0-2-2-2-3 1-3 2-3 5-2 2 1 4 2 5 2 1 0 1 0 1 0-1-2-2-4-3-6-1-2-2-4-3-6-1-1-2-3-4-2-1 0-1-1-3-1 2-1 2-2 3-2-1-1-2-1-4-1 1-1 2-2 3-2 1 0 1-1 1-2 0-2 0-4 1-5 2-3 2-7 3-10 1-3 1-6 2-9 0 0 0-1 0-1 1-1 2-1 2-1 1 0 1 1 1 2 0 3 0 6 0 9 0 1 0 3 0 4 0 4 2 5 6 5 3 0 6 0 9 1 3 1 6 1 9 0 4 0 8 0 12 3 0 1 2 1 2 1 2 0 3 0 5 1 0 0 0 0 0 0-1 0-3 1-4 1-1 0-2 0-3 1-3 4-7 7-13 9-2 1-4 2-7 3-2 1-5 1-8 2 0 0-1 0-1 0 0 0 0 1-1 1zm-2-1c0 0 0-1 0-1-2 0-4-1-6-2 2 3 3 5 4 8 1 2 3 3 5 3 2 0 3 1 5 1 0 0 0 0 1 0-1-1-1-2-1-2-2-2-4-3-6-5-1 0-2-1-2-2z","Yellow-breasted Chats":"m10 20c2 1 3 1 3 2 6 4 12 8 17 13 4 2 7 4 11 4 3-1 6-1 9-2 1 0 2 0 2 0 4 0 7-1 9-3 3-1 5-2 8-2 3 0 5 1 7 2 1 1 3 2 5 2 1 1 2 1 3 3-1 0-2 1-2 1-4 0-7 3-8 6-3 6-6 11-11 15-2 1-3 3-3 4 1 3 0 4-1 5 0 0 0 1 0 1 1 2 1 2-1 5-1 1-1 2-1 3-1 3-1 3-5 3 1-2 1-3 2-5 1-3 1-5-2-7-2-3-4-6-7-8-1-1-3-2-5-3-1-1-2-2-3-3 0-2-2-2-4-2-2 0-4 0-6 0 1-3 4-3 6-5-2-3-4-6-5-9-2-4-4-6-7-9-2-1-5-3-7-4-2-2-4-3-4-7zm39 44c1 0 1 1 2 2 1 1 3 3 4 4 1-3 0-4-6-6z","Wrentit":"m83 63l2-1 1 2c1 1-1 2-1 1l-2-2zm-2 1l1 0 1 2c0 1-1 1-2 0l0-2zm-10 4l1-1 1 2c1 0 0 1-1 1l-1-2zm-3 1l2-1 0 2c1 1-1 1-1 1l-1-2zm-31 5c8-3 18-5 26-7 8-2 16-5 26-10 0 0 3 0 5 2 0 1 0 1-1 2-12 5-24 10-37 13-1 0-1-1-2 0l-14 4c-1 0-3-1-4-2 0-1 0-1 1-2zm18-17l1-1 13 10-1 2-13-11zm10 0l1-2 14 6-1 2-14-6zm-57-26l38 13c3-5 7-9 12-12 1-1 1-1 2-2 6-13 19-12 21-5 2 0 4 1 5 2 1 0 1 1 0 1l-4 0c-1 2 0 5 0 8 0 2 1 3 0 5-3 9-11 15-19 17-3 1-6 0-9-1-5 2-12 3-18 4l0-1c1-3 3-6 5-8l-4-4-26-9c-3 0-5-3-5-5l4 1c-1-1-2-2-2-4z","Oystercatchers":"m40 58c-3-1-6-1-8-2-3 0-5 0-7-1-2 0-5 0-7 0-2 1-4 0-6-2 1-2 2-3 4-3 3-2 7-3 11-4 3-1 6-2 9-5 4-3 8-6 13-8 4-1 7-3 11-4 0-1-1-3 0-5 0-4 2-7 4-8 5 0 8 0 10 3 1 2 2 3 4 4 3 1 6 2 9 4 0 0 0 1 1 1-3 2-5 0-8 0-2-1-4-1-7-2-1 2 0 4 1 6 3 5 2 10-1 15-4 7-10 10-16 13-1 0-2 0-3 1-2 1-3 2-3 5 0 3 0 6 0 9 2 4 2 4 6 4 1 0 3 0 4 2 0 0 0 0 0 1-2 0-3 1-5 2 0 0-1 0-1 0-2-1-3-1-5-2-1-1-1-3-1-4-1-2-2-5-2-7-1-3-1-5 0-7 0-1 0-1 0-1 0-1-1-2-1-2-1 0-1 0-2 0 0 0-1 1-1 1-2 4-3 9-4 13 0 2 1 4 3 4 1 0 1 1 2 2-3 2-4 1-6 0-3-2-3-3-2-6 1-4 2-9 3-13 0-1 0-2 1-4z","Pelicans":"m56 20c1 0 2-1 3-1 2 0 4 0 5 0 3 0 5 0 7-1 4 0 8-1 12-2 1 0 1 0 2 0 0 0 1 0 1 1 0 0 0 1 0 1-4 1-6 5-9 7-3 2-6 5-9 7-3 3-3 5-1 8 1 3 2 5 2 8 0 1 1 2 1 3 1 1 1 2 0 3-6 5-11 11-19 13-1 0-2 0-3 0-2 1-2 2-1 4 1 2 2 3 5 3 1 0 2 1 3 2 1 1 1 1 1 2-1 0-3 1-5 2 0 0-1-2-2-3 0-1-1-1-3-1-1 0-3 0-3-1-2 0-3 0-5 0-1 0-2 0-3 0 0-1 0-3 0-4 0-2-1-3-1-5-2-1-4-1-5-1-2-1-4-1-6 0-3 1-6 2-9 2 0 0 0-1 1-1 2-2 3-4 4-7 2-3 4-5 6-8 0 0 1-1 2-2 1-2 3-3 5-3 2 0 4 0 5-1 3-1 6 0 9 0 4 1 9 2 13 3 3 0 4-1 4-3-1-3-2-5-4-7-1 0-2-1-3-2-1-1-1-2-2-4-1-2-1-4-2-6-1-2-1-2 1-3 0 0 0 0 0 0 2 0 3 1 3 3 1 2 1 3 2 5 0 0 0 1 1 1-1-3 0-6 1-9 0-1 0-1 0-2 1 0 1-1 2-1 0 0 0 0 0 0-2 0-4 0-6 0zm-19 46c-1 3 0 5 2 6 2 1 5 1 7 2-1-2-2-4-3-7-2 0-4 0-6-1zm42-48c0 0 0 0 0 0-1 0-2 0-3 0-2 0-3 1-5 1-2 0-4 1-6 2 1 0 2 0 2 0 4-1 8-2 12-3zm-6 2c-3 1-7 1-10 3 2 0 5 0 10-3z","Pheasants and Grouse":"m86 29c-1 2-1 4-1 6 1 3 1 5 1 7 0 3-2 6-4 8-2 2-4 4-6 5-2 1-3 3-4 5-1 1-1 3-1 4 0 1 1 2 3 2 0 0 1 1 1 2-2 0-5 0-7-1 0-2-1-2-3-3 1-2 1-4 0-5 0 0-1 0-1 0-3 1-5 1-8-1 0-1-2-1-3-1-2 0-3 0-3-2-8-1-15-3-22-4-4 0-8 0-12 1-2 1-4 1-6 1 1-1 2-1 3-2-2-2-4-1-5-2 0 0 0 0 1 0 6-2 12-3 18-3 7 0 15 0 22 0 2 0 4-1 6-2 6-3 12-5 18-7 1 0 2 0 2 0 5-2 6-4 3-8 0-1-1-1-1-1 4-3 5-3 9 1z","Pigeons and Doves":"m60 71c2 0 3 0 5-1-1-1-2-3-3-3-1-2-2-3-1-5 0 0 0 0 0 0-2 0-4 0-6 1-1 0-1 1-1 2 0 3 1 5 2 7 0 0 2 1 3 1 1 0 3 0 4 1-1 1-2 0-3 1 0 0 1 0 2 0-1 1-2 1-2 1-1 0-2 0-2-1-3-1-5-1-8-1 0 0-1 0-1 0 1-2 3-1 4-2 1-3-2-5-3-8-1-1-2-1-4-1-3 0-6-1-10-1-2-1-4 0-6 1-3 1-5 2-8 1-2 0-4 0-6 0-1 0-1 0-2 0 1-2 3-2 4-3-1 0-1 0-2 0 0-2 1-2 2-2 3-2 6-3 8-4 4-1 8-3 11-6 6-4 12-8 18-12 6-3 9-8 12-13 1-2 3-5 5-7 2-1 4-1 6-1 0 0 1 1 1 1 2 2 2 5 3 8 0 0 0 0 0 0-1 0-2-1-3-1-1 1-1 2-1 3-1 1 0 3 0 4 0 2 0 3 0 5 0 2 0 3 1 4 1 2 0 3-1 5-2 5-5 9-10 12-3 2-3 5-5 7 0 0 0 1 1 1 1 2 2 4 4 5 1 0 1 0 1 0 3-1 4 0 6 1-1 1-2 2-3 2-4-1-7-2-11-1 0 0 0 0-1-1z","Plovers":"m62 71c1 1 1 1 2 2-2 1-4-1-6-1 1 2 1 4 3 5 0 0 0 0 0 0-2 0-4-1-7-1 1 1 2 1 3 2-4 0-7-2-7-5-1-4-1-7-1-11-1 0 0-1 0-1 0-1 0-1 0-2 1-3 1-3-2-3-3-1-5-1-7-2-5-3-11-5-17-6-1 0-3 0-5 0 1 0 1-1 1-1 0 0-1 0-1-1 0 0 0 0 0-1 4-1 8-1 11-2 5-1 10-3 14-6 4-3 8-5 13-7 1 0 2-1 3-2 1-4 4-6 8-6 0 0 1 0 2 0 2 0 3 1 4 2 1 3 3 4 6 4 1 1 2 1 3 3-2 1-4 0-6 0-3 0-4 1-4 3 0 1 0 2 0 3 1 2 0 5-1 7-2 3-4 6-8 8-2 0-4 1-6 2-1 1-2 1-2 3 0 3 0 7 0 11 0 1 1 2 2 2 2 0 3 0 5 1zm-2-33c0 1-1 3-1 4-2 2-5 5-8 5-2 1-5 1-7 2-2 0-5 0-7 0-2 0-4-1-6-1-2 0-3 0-5 0 5 1 9 2 13 4 3 2 6 3 9 3 0 0 1 0 2 0 0 1 1 0 2 0 1-1 2-1 3-1 4-1 7-3 10-5 3-2 5-5 6-9-1-1-2 0-4 0-1 1-3 1-4 0-1-1-2-1-3-2zm-3 36c-1 0-1-1-2-1-1-1-2-2-1-3 0-5-3-9-1-14-2 0-2 1-2 2-1 4 0 8 0 12 1 3 1 4 6 4zm13-40c1-1 2-2 3-4-1-1-2-1-3 0-2 1-5 1-8-1-1 0-1 0-2 1 1 2 3 2 5 3 2 0 4 1 5 1zm-3-10c2 1 4 2 6 3 0-3-1-4-6-3z","Old World Buntings":"m64 73c-2 1-3 1-4 1-1 1-1 1-1 2 0 0 0 0-1 0-1-1-3-2-4-3 0-1-1-1-1-1-4-1-7-2-11-3 1 0 2-1 2-1 2 0 4 1 7 1-2-2-4-4-6-6-3-4-7-8-10-12-1 0-2-1-2-2 0-3-2-5-3-7-1-2-2-3-3-4 0-1-2-2-3-3 0-2-3-2-4-3-3-2-6-4-9-6-2-1-3-2-4-3-1-1-1-2 0-3 4 2 8 4 13 6 5 3 10 5 16 8 4 2 9 2 13 2 4 0 8 1 12 2 1 0 2 0 3 1 1 0 3 0 4 0 4-2 8-2 12-1 2 1 4 2 5 4 1 2 2 4 3 5 1 0 1 1 2 2-1 0-2-1-4-1 1 1 2 2 3 3-1 0-2 0-3 0-4 0-7 1-10 4-2 1-4 3-5 4-2 1-4 2-6 3-1 0-1 0-2 0 2 2 4 1 5 1 2 0 4 1 5 3-1 0-2 0-4 0 0 1 0 1 0 2-1 0-3 0-4-1-2-1-4-2-6-2-2 1-3 1-4-1 0 0-1 0-2 0 0-1 1-1 1-1-2 0-4-1-7-1 2 2 4 4 5 6 2 1 4 2 6 2 2 0 3 0 4 2 0 0 1 1 2 1 0 0 0 0 0 0z","Old World Flycatchers":"m27 65c1-4 4-6 6-8 0-1 0-2-1-3-2 3-4 6-6 10 0-2 0-2 0-3 3-7 7-15 10-22 2-4 4-7 7-10 2-2 3-5 4-8 0-3 1-6 3-9 0-1 2-2 3-2 3 0 5 0 8 2 2 1 5 2 7 4 2 1 5 0 8 2-2 0-4 1-5 1-2 1-2 2-3 3-1 3-1 5 0 8 1 3 1 5 0 8-1 5-4 9-7 13-2 2-4 3-6 5 1 0 2 0 4 0 1 0 3 0 4 2 1 1 3 2 5 1 2-1 4 0 6 2-2 1-3 1-5 1-3 0-5 0-6 2 0 1-1 1-2 1-1-1-2-2-3-3-2-1-4 0-6 1-1 1-1 1-1 2 0 2-1 3-3 3 0 0-1 1-2 1-1-1-1-2-1-3l-1 0c0 1 0 1 0 2 0 5-1 11-3 17 0 0 0 1 0 1-1 2-2 2-4 2-1-1-3-1-4-2-1 0-2 1-2 1 0-5 1-9 2-13 1-4 2-8 3-12-3 0-5 4-9 3z","Old World Sparrows":"m90 28c-3 0-5 2-6 5-2 2-3 5-4 7-2 7-7 12-13 15-2 1-5 2-7 3-1 1-2 2-4 2 1 2 2 3 3 3 2 1 3 2 4 3 2 2 4 5 7 6 2 2 2 4 1 6-2-1-3-2-5-4-1-2-3-2-5-1 0-1 0-2-1-2-1-1-1 3-3 1 0 0 0-1 1-2 0 0 0-1-1-1-1-1-2-1-2-2-1-1-2-1-2-2-1-1-2-2-2-3-1-1-1-2-2-2 0 0-1 1-2 2-1-2 0-3 1-4-3-2-6-4-10-3-1 1-2 1-3 1 0 0-1 0-2 0 0-1 0-2 0-3 1 0 1-1 1-1-1-1-1-1-2-1-2 0-4 0-6-2-1 0-3 0-5 0-2 0-4 1-6 2-1 1-2 1-4 1-1 1-2 0-3 0 0-1 0-2 1-3 0-1 0-1 0-2 2-2 6-2 9-3 9-1 18-5 26-9 0 0 1-1 1-1 0-2-2-3-3-4-2-2-2-3-1-4 1-1 2-1 4 1 1 2 3 4 5 5 5-1 10-4 14-7 2-1 4-2 5-3 4-2 9-3 13 0 0 0 0 0 1 0 1 2 4 4 6 5 1 0 1 0 1 1z","Olive Warblers":"m84 29c-1 0-3 0-4 1-1 0-2 0-2 0-2 3-4 5-5 8 1 0 2-1 3-1 1 3 1 5-1 7-2 2-3 4-4 5 0 1-1 1-1 1-2 1-3 2-4 3-2 3-5 4-7 6 0 1-1 2-2 3 0 3-2 4-5 6-1 0-2 2-3 3-3 3-5 6-8 9-2-1-3-2-5-3 1-2 2-3 4-5 1-1 3-3 4-4 2-2 3-5 5-6 2-2 2-4 1-6 0-2 0-3-1-4 0-2-1-3-3-4-4-1-6-4-7-8 0-1-1-2-2-2-3-2-7-4-10-5-1 0-3 0-4 0-2 0-4 0-7 0-1 0-1 0-2 0-1 0-2-1-2-2 0 0 1-1 1-1 0 0 0 0 0-1 3-3 7-2 11-2 2 0 3 1 5 1 1 0 2 0 2-1 3-2 7-1 11-2 2-1 5-1 8-2 3 0 5 0 8-1 2 0 4-1 6-1 2-1 5-1 7 0 2 0 3 1 4 2 2 2 4 3 6 4 1 0 2 1 3 1 0 0 0 1 0 1zm-21 19c-5 1-8 1-12 2 0 2 1 4 2 6 1 0 2 0 2 0 3-3 6-4 8-8z","Ospreys":"m63 28c-1-1-1-2-2-3 1-2 2-3 4-4 1 0 2-1 3-1 2-2 4-2 6-2 3 0 4 2 4 4 0 1 0 1 1 2 0 1 0 2-1 3 0-1-1-1-1-1 0 1 0 3 0 4 0 2 1 4 1 6 0 1 0 2 1 3 1 1 1 2 1 3 0 2 0 3-1 4-2 2-4 3-6 4-2 0-4 2-6 4 0 0-1 0-1 0-2 5-3 10-1 15 1 2 2 2 4 2 1-1 2-1 2 0 1 1 2 2 1 3-1 0-1-1-2-1 0 0-1 0-1 0 0 1-1 2-1 3-1-2-3-3-5-4 0 2 0 2 0 3 0 0 0 0 0 0-1 0-1-1-1-2-1 1-1 1-2 1-1 0-2 0-4 0 1 0 1 1 1 1 1 1 1 2 1 3 1 1 0 2 0 2-1 0-2 0-1-1-1-1-2-3-3-4-1-1-1-1-2-1-1-1-1-1-2-2 0 0-1 1-1 2 0-2 0-3 0-3 1-2 2 0 4 0 0 0 0-1 0-1-1-2-2-3-3-4-1-2-2-4-2-6 0-1 0-1-1-2-1 1-3 1-4 1-2 1-3 3-4 4-1 1-3 2-4 2-3 0-6 1-8 1-1 0-2 0-3 0-1-1-1-1 0-2 1-2 1-3 2-5 1 0 1-1 2-2-4 1-8 3-12 3 2-2 2-3 7-5-1-2-2-2-4-2-1 1-2 1-3 1 0 0-1 0-2 0 1-2 2-2 4-3 3-2 6-3 9-5 2-1 4-2 5-4 6-6 14-9 21-12 2 0 4 0 6-1 2 0 3 0 4-1zm-1 43c0-2 0-3-1-5-1-1-2-3-2-4 0-2 0-4-1-6-3 0-4 0-4 4 0 1 0 3 0 4 0 2 1 3 2 5 0 0 1 0 2 0 1 0 1 1 1 2h3z","Hummingbirds":"m58 75c0-1-1-2-2-3 0 2 0 3 0 4-1 0-1 0-1 0-1-1-1-2-1-3-1 2-1 3-2 5 0-1-1-2-1-3-1 1-1 1-2 3 0-1-1-2-1-2 0 0-1 0-1 1 0-1 0-1 0-1-1-4 0-7 1-11 1-2 1-4 2-6 1-3 1-6 2-10 0 0-1 0-2-1-3-1-5-3-7-4-2-1-5-1-7-2-4-1-8-2-12-3-3 0-6-1-9-1-1 0-2-1-3-1 7-1 14 0 21 2-1-1-1-2-2-2-3-2-7-4-10-7-1 0-2 0-2-1-1 0-1-1-1-2-1 0-2 0-4-1 2-1 3-1 5-1 8-1 16 1 24 4 5 2 9 5 15 8 0-2 0-3 0-4 1-7 3-8 10-7 3 0 6 0 9-1 3-1 7-2 10-3 0 0 0 0 1 0-1 1-2 1-3 1-3 2-6 3-10 4 0 1-2 1-2 2-1 3-3 6-3 9 0 5-2 11-3 16 0 1 0 3 0 4 0 1-1 2-2 2-1-1-2 0-4 1-1 0-1 1-2 1 1 4 3 7 2 12-1-1-1-2-2-3 0 1 0 3 0 4 0 0 0 0-1 0z","Ibises and Spoonbills":"m70 23c0 1 0 3 1 4 1 3 0 6-2 9-3 3-5 6-7 9-2 2-4 4-7 5-4 2-5 5-5 8 0 1 0 3 0 4 0 1 0 2 1 2 2 1 1 3 1 4 0 1-1 2-1 4-1-2 1-3-1-5 0 4 0 7 1 10 4 1 5 3 6 6 0 2 1 3 2 5-2 0-4 0-6 0 0-1-1-1-1-1-1-4-4-5-8-5 0 0-1 0-2 0-1-2-1-4-2-5 3 0 6 0 8 1v-8c0 1-1 1-1 2 0-2 0-3 0-4 0-3 0-3-3-5-1 0-2-1-4-1-1-1-2-2-3-2 1-3 1-5 2-7-2 0-4 0-5 0-1 0-2 0-2 1-2 1-3 3-5 4-2 2-2 2-5 0 0-1 1-3 1-4-1 0-3 0-5-1 0-2 1-4 3-6 4-5 9-10 15-14 7-4 14-5 22-5 1 0 3 1 4 2 1 0 2 0 2-1 1 0 1-1 1-2-1-1-2-3-2-4-1-3 0-6 2-8 2-1 4-1 6 0 2 0 2 2 3 3 1 1 1 3 2 4 4 4 7 9 8 15 0 1 0 2-1 3-1-8-6-14-13-17zm-22 29c-2 0-4 0-5 0-1 0-2 1-2 1 0 2-1 3-1 4 0 1 0 3 2 3 2 1 3 2 5 3 0-4 2-7 1-11z","Jacanas":"m56 79c-2-3-3-6-4-8-2-2-3-4-6-5-1 0-2 1-3 1-2 2-5 3-7 4-1 0-1 0-2 0 0 0 0 0 0 0 5 2 10 4 14 6 0 0 0 0 0 1-5-2-11-3-17-5 0 4 3 7 2 11-2-4-3-8-5-12-1 2-2 3-2 4 0 0-1 0-1 0 0-1 0-2 1-3 1-3 2-6 1-10-1-2-2-5-3-8 0-2 0-3 2-4 2-2 4-3 6-4 2-2 2-3 2-6-1-3-2-6-4-9-1-2-1-3-2-4-3-3-2-5-2-8 1-2 2-2 3-2 2 2 4 2 7 3 3 1 7 2 10 3 1 0 1 0 2 0 2 0 5 1 7 2 4 2 8 5 9 10 0 0 0 1 1 2 1 0 2-1 3-1 4-4 9-3 12 2 0 1 0 2 0 3-1 2 0 4 1 6 1 1 2 2 2 3 1 1 1 1 1 2-2 0-3-1-4-2-4-5-7-5-11-1-4 4-9 5-14 2-4-1-7-2-11-2-1-1-2-1-3 0-1 0-1 0-1 2 1 1 1 2 2 3 2 3 5 5 7 7 1 2 3 2 5 1 2-1 4-2 6-3-1 3-4 3-6 5 2 1 5 2 7 3 2 0 3 1 4 1 3 1 4 2 5 4-2-1-5-2-7-3-4-1-7-2-11-3 1 2 2 4 3 6 1 2 3 3 1 6zm-9-14c-1-1-1-2-2-3-2-3-4-5-7-8-1-2-1-2 0-5 1 0 1-1 1-1-1-2-3-2-5-1-2 1-3 2-5 4-1 0-2 2-2 3 0 5 2 10 4 15 0 0 0 0 1 0 2 1 5 0 8-1 0 0 0-1 0-1 0-1 1-1 2-1 2-1 3-1 5-1z","Kingfishers":"m48 74c-1-1-2-1-2-2 0 0 1-1 2-2-3-2-6-1-8-1-2 1-4 1-6 1-1-1-2-1-3-1-3 1-5 1-8 1-1 2-3 0-5 2-1-1-3 1-4 0-2 0-4 0-5 0-1 0-2-1-3-2 3-1 6-1 9-2-1 0-1-1-1-1 3-1 5-2 8-3 1 0 2-1 3-2 3-2 6-5 8-7 4-3 9-6 14-8 0 0 1-1 1-1 1 0 1-1 1-2 0-1 0-3 0-4-1-1-2-3-1-4-1-1-1-3-2-4 1 0 1 0 2 0-1-2 0-3 0-4 0 0 0 0 0 0 0-1 2-2 0-3 0 0 1 0 1 0 0-1 0-1 0-1 0 0-1 0-2 0 0 0 1-1 1-1 1 0 3 0 5 0 1 0 1 0 2 0 2-1 3-1 4-4 0 0 0 0 0 0 1 0 1-1 1-1 1 1 2 1 2 0 3 5 7 8 9 12 3 0 5 0 6-1 2 0 5 1 6 0 2-1 4 0 7-1-1 1-1 2-2 2-3 1-6 3-9 4-1 0-2-1-3 0-2 2-4 3-7 5-1 1 0 2 0 3 0 1 1 3 1 4 1 4-1 7-3 10-2 4-5 7-7 10-1 1-3 3-5 3 0 0-1 1-1 2 0 1 1 1 1 1 2 1 2 2 3 3 1 1 2 1 3 2-1 1-3 2-4 0-1 0-1 0-2 0-1 0-1 0-2 0 0-1-1-2-2-3h-3zm3-3h2c0-1 1-2 2-3 2-1 3-2 5-3 0-1 0-2 1-3 2-1 4-4 5-6-2-1-4-2-5-1-1 2-2 4-4 6-2 1-4 2-6 3-4 2-7 2-11 3-1 0-3 0-4 2 2-1 5 0 7-1 1-1 2-1 4 1 0 0 2 1 4 0 0 0 1 0 1 0 0 1 0 1-1 2zm17-32c1-1 3-2 4-4-1 0-2 0-2 1-3 1-7 3-10 3-3 1-6 1-8 3-2 0-1 2-1 4 2-1 4-1 6-1 2-1 4-1 6-1 2 0 4 1 6 1-1-2-1-4-1-6z","Kinglets":"m86 40h-7c-1 1-1 2-2 3-1 1-3 2-2 4 0 0-1 1-2 2-1 1-1 3-3 4-1 1-3 2-5 3-2 1-5 1-7 1-1 0-1 0-2 1 2 0 4 0 5 1 2 1 4 1 5 2 1 0 1 1 2 1 2-2 5-2 8-3 2 0 3-1 5-1 0 0 1 0 1 0 2 2 3 0 4-1 1 0 1 0 2-1-1 2-2 4-3 4 0 1 1 2 2 2 1 1 1 2 1 3-2 0-3-1-5-2-1-1-2-1-3-1-1-1-1-1-2 0-1 1-3 1-5 2 0 0 0 0-1 0-1 0-3 1-4 1-1 0-2 0-2 1 0 0 0 1 0 1-2 2-2 1-4-1-1 0-3 0-5 0-1 0-1 0-3 1-1 1-1 1-2 1-1-1-2 0-3 0 0-1-1-1-2-2-1 0-2 0-4 0-1 0-2 0-3-1-1 0-3 1-4 0 0 0 0 0-1 0-2 0-4-1-7-1-1 0-2-1-3-1-2-1-4-2-6-1v-4c2 0 4 1 6 1 1 0 3 1 4 1 2 1 3 1 4 1 3 1 5 0 7 1 2 1 5 0 7 0 0 0 1 0 1 0 0-1-1-2-1-2-1-1-2-2-3-4-1-1-1-2-3-2-1-1-2-2-3-3-1-1-1-2-2-2-2 0-3-1-5-2-1 0-3-1-4-1-2 1-4 0-5 1 0 0-1 0-1 0-1 0-2 0-4 0-1 0-2 0-3 1-1 0-1 0-2 0 0-2 2-3 3-3 3 0 6-1 10-1-1-1-2-1-2-1 1-1 3-1 5-2 1 0 3-1 5-1 3-1 5-2 8-3 3-1 5-1 8-2 3-1 6-1 8-2 3 0 5-2 8-3 5-1 11 0 14 4 0 0 0 1 1 1 1 1 0 2 1 3 1 0 2 0 2 0 1 0 2 1 2 1 0 0 0 1 1 1zm-39 17c2 2 4 4 6 6h8c0-1 1-2-1-2-1 0-3-2-5-2-1 0-2-1-3-2-2 0-3 0-5 0z"}}</script>
+
 <dialog class="viewer" id="viewer">
   <figure><img id="viewerImg" alt=""><div class="vframe" id="viewerVid" hidden><iframe title="Baltimore Oriole video" allow="autoplay; fullscreen" allowfullscreen></iframe></div><figcaption><span id="viewerCap"></span><button type="button" id="viewerClose">Close <i class="fa-solid fa-xmark"></i></button></figcaption></figure>
 </dialog>
@@ -2021,6 +2175,7 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
   const MANIFEST_URL = 'https://media.audubon.org/release/en/12.08/full_manifest.json';
   const DEFAULT_BIRD = 'baltimore-oriole';
   const FIELD_GUIDE = 'https://www.audubon.org/field-guide/bird/';
+  const BIRD_GUIDE = 'https://100grackles.github.io/birdguide/';   /* the Bird Guide; family sections are #fam-<family-slug> */
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -2223,15 +2378,15 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
       sp._slug = slugify(title);
       const n = norm(title), aliases = [];
       const add = (t, note) => { const an = norm(t); if (an && an !== n && !aliases.some(a => a.n === an)) aliases.push({n: an, note}); };
-      String(sp.bird_alternate_names || '').split(/[,;]/).map(clean).filter(Boolean).forEach(a => add(a, `Also called ${a}`));
+      String(sp.bird_alternate_names || '').split(/[,;]/).map(clean).filter(Boolean).forEach(a => add(a, ['Also called', a]));
       (Array.isArray(sp.bird_taxonomy_log) ? sp.bird_taxonomy_log : []).forEach(l => {
         (l && Array.isArray(l.source_species) ? l.source_species : []).forEach(s => {
           const nm = clean(s && s.name);
-          if (nm) add(nm, /lump/i.test(l.type || '') ? `Formerly ${nm}` : `Split from ${nm}`);
+          if (nm) add(nm, /lump/i.test(l.type || '') ? ['Formerly', nm] : ['Split from', nm]);
         });
       });
       const es = sp.es && clean(sp.es.title);
-      if (es) add(es, `Spanish name: ${es}`);
+      if (es) add(es, ['Spanish name:', es]);
       ALL.push({sp, title, sci: clean(sp.bird_sci_name), n, c: n.replace(/ /g, ''), s: norm(sp.bird_sci_name),
         code: norm(sp.bird_stamen_code).replace(/ /g, ''), aliases, pop: +sp.bird_popularity || 0});
       byId.set(String(sp.id), sp);
@@ -2248,7 +2403,7 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
     for (const e of ALL) {
       if (keep && !keep(e)) continue;
       let score = 0, via = '';
-      if (e.code && qc.length === 4 && e.code === qc) { score = 1000; via = e.n.startsWith(q) ? '' : `Alpha code ${e.code.toUpperCase()}`; }
+      if (e.code && qc.length === 4 && e.code === qc) { score = 1000; via = e.n.startsWith(q) ? '' : ['Alpha code', e.code.toUpperCase()]; }
       else if (e.n === q) score = 950;
       else if (e.n.startsWith(q)) score = 900;
       else if (toks.every(t => starts(e.n, t))) score = 800;
@@ -2294,7 +2449,7 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
     $('em', prof).textContent = sci;
     $$('[data-bind="family"]').forEach(a => {
       a.textContent = fam;
-      a.href = 'https://www.audubon.org/bird-guide';
+      a.href = fam ? `${BIRD_GUIDE}#fam-${slugify(fam)}` : BIRD_GUIDE;
       a.hidden = !fam;
       if (a.previousElementSibling) a.previousElementSibling.hidden = !fam;
     });
@@ -2307,6 +2462,7 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
     $('iframe', vid).title = `${name} video`;
 
     setSounds(m.sounds);
+    if (typeof buildPagers === 'function') buildPagers();
 
     /* photos: hero, quick picks, and the carousel on small screens */
     const lb = $('.lightbox'), qid = $('.quickid'), car = $('.carousel');
@@ -2410,46 +2566,137 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
       h('button', {class: 'btn btn-cream sim-compare', type: 'button', 'data-compare': String(s.id), 'aria-label': `Compare with ${nm}`, text: 'Compare'}));
   }
 
-  /* ---------------- gallery ---------------- */
+  /* ---------------- gallery: media-type tabs (Figma Photos nav), Filter dropdown and removable chips ----------------
+     Tabs always show All / Photos / Videos / Photography Awards, even at 0, as placeholders.
+     Sex and Age come from each photo's caption ("Adult male.", "Immatures.", "Adult female and nestling.").
+     The rows are rebuilt from whatever matches, so the mosaic stays even. */
   const isAward = s => /Audubon Photography Award/i.test(s || '');
+  const GAL_FILTERS = {
+    sex: {title: 'Sex', opts: [['male', 'Male'], ['female', 'Female'], ['unknown', 'Not Known']]},
+    age: {title: 'Age', opts: [['adult', 'Adult'], ['immature', 'Immature'], ['juvenile', 'Juvenile'], ['unknown', 'Not Known']]}
+  };
+  const gal = {type: 'all', sel: {sex: new Set(), age: new Set()}, items: []};
+  function tagsFor(text) {
+    const t = String(text || '').toLowerCase();
+    const sex = [], age = [];
+    if (/\bmales?\b/.test(t)) sex.push('male');
+    if (/\bfemales?\b/.test(t)) sex.push('female');
+    if (/\badults?\b/.test(t)) age.push('adult');
+    if (/\bimmatures?\b|first[- ]year|subadults?/.test(t)) age.push('immature');
+    if (/\bjuveniles?\b|\bjuv\b|nestlings?|chicks?|fledglings?|\byoung\b/.test(t)) age.push('juvenile');
+    return {sex: sex.length ? sex : ['unknown'], age: age.length ? age : ['unknown']};
+  }
+  const typeOk = x => gal.type === 'all' || (gal.type === 'photo' ? !!x.p : gal.type === 'video' ? !!x.v : x.award);
+  const groupOk = (x, g) => !gal.sel[g].size || x.tags[g].some(v => gal.sel[g].has(v));
   function buildGallery(P, V) {
-    const items = [...P.map(p => ({p, ratio: p.ratio, award: isAward(p.credits)})), ...V.map(v => ({v, ratio: 1.43, award: isAward(v.credits)}))];
+    gal.items = [...P.map(p => ({p, ratio: p.ratio, award: isAward(p.credits), tags: tagsFor(p.caption)})),
+                 ...V.map(v => ({v, ratio: 1.43, award: isAward(v.credits), tags: tagsFor(v.caption)}))];
+    gal.type = 'all'; gal.sel.sex.clear(); gal.sel.age.clear();
+    const n = {all: gal.items.length, photo: P.length, video: V.length, award: gal.items.filter(x => x.award).length};
+    const tabs = [['all', 'All', ''], ['photo', 'Photos', 'fa-camera'], ['video', 'Videos', 'fa-video'], ['award', 'Photography Awards', 'fa-trophy']];
+    fill(tabsEl, tabs.map(([k, label, ic], i) => h('button', {class: 'tab', role: 'tab', type: 'button', 'aria-selected': String(i === 0), 'data-filter': k},
+      ic && h('i', {class: `fa-solid ${ic}`}), label, ' ', h('small', {text: String(n[k])}))));
+    renderGallery();
+  }
+  function renderGallery() {
+    const items = gal.items.filter(x => typeOk(x) && groupOk(x, 'sex') && groupOk(x, 'age'));
     const rows = [];
     for (let k = 0, r = 0; k < items.length; r++) { const n = r % 2 ? 3 : 4; rows.push(items.slice(k, k + n)); k += n; }
     if (rows.length > 1 && rows[rows.length - 1].length === 1) rows[rows.length - 2].push(rows.pop()[0]);
     fill(mosaic, rows.map(r => h('div', {class: r.length === 1 ? 'mrow solo' : 'mrow'}, r.map(tileFor))));
-    const n = {all: items.length, photo: P.length, video: V.length, award: items.filter(x => x.award).length};
-    const tabs = [['all', 'All', ''], ['photo', 'Photos', 'fa-camera'], ['video', 'Videos', 'fa-video'], ['award', 'Audubon Awards', 'fa-trophy']]
-      .filter(([k]) => k === 'all' || (k === 'photo' ? n.video > 0 && n.photo > 0 : n[k] > 0));
-    fill(tabsEl, tabs.map(([k, label, ic], i) => h('button', {class: 'tab', role: 'tab', type: 'button', 'aria-selected': String(i === 0), 'data-filter': k},
-      ic && h('i', {class: `fa-solid ${ic}`}), label, ' ', h('small', {text: String(n[k])}))));
+    const active = gal.sel.sex.size + gal.sel.age.size;
+    const empty = $('#galEmpty');
+    empty.hidden = items.length > 0;
+    if (!items.length) {
+      const name = current ? clean(current.title) : 'this species';
+      const what = {all: 'photos or videos', photo: 'photos', video: 'videos', award: 'Photography Awards photos'}[gal.type];
+      $('#galEmptyText').textContent = active ? `No ${what} match these filters.` : `No ${what} for the ${name} yet.`;
+      $('#galEmptyClear').hidden = !active;
+    }
+    $('#galMore').hidden = !items.length;
+    /* chips + Filter badge + option states */
+    const chips = [];
+    for (const g of ['sex', 'age']) for (const v of gal.sel[g]) {
+      const label = GAL_FILTERS[g].opts.find(o => o[0] === v)[1];
+      const text = v === 'unknown' ? `${GAL_FILTERS[g].title}: ${label}` : label;
+      chips.push(h('button', {class: 'chip', type: 'button', 'data-chip': `${g}:${v}`, 'aria-label': `Remove filter ${text}`}, text, h('i', {class: 'fa-solid fa-xmark', 'aria-hidden': 'true'})));
+    }
+    if (active > 1) chips.push(h('button', {class: 'clear-link', type: 'button', 'data-chip': 'all'}, 'Clear all'));
+    fill($('#galChips'), chips);
+    const badge = $('#galFilterCount');
+    badge.textContent = String(active); badge.hidden = !active;
+    $('#galFilterBtn').setAttribute('aria-label', active ? `Filter, ${active} applied` : 'Filter');
+    $$('.pf-opt', $('#galFilterBody')).forEach(b => b.setAttribute('aria-pressed', String(gal.sel[b.dataset.group].has(b.dataset.value))));
+    /* Clear (per section) and Clear All only show when there is something to clear (as on the Bird Guide) */
+    $$('[data-pf-clear]', $('#galFilters')).forEach(b => { b.hidden = b.dataset.pfClear === 'all' ? !active : !gal.sel[b.dataset.pfClear].size; });
   }
   function tileFor(x) {
     const t = h('button', {class: 'tile', type: 'button', style: `--r:${x.ratio.toFixed(3)}`});
     if (x.v) {
       const label = (x.v.caption || 'Video').replace(/[.\s]+$/, '');
-      t.dataset.types = x.award ? 'video award' : 'video';
       t.classList.add('video-tile');
       t.setAttribute('aria-label', `Play video: ${label}`);
       t.append(h('span', {class: 'vlabel', text: label}), h('span', {class: 'play'}, h('i', {class: 'fa-solid fa-play'})));
       t.addEventListener('click', () => openVideo(x.v));
     } else {
       const c = capFor(x.p);
-      t.dataset.types = x.award ? 'photo award' : 'photo';
       t.setAttribute('aria-label', `Open photo: ${c || 'photo'}`);
       t.append(h('img', {src: sized(x.p.url, Math.round(x.ratio * 480)), alt: '', loading: 'lazy'}));
       t.addEventListener('click', () => openViewer(sized(x.p.url, 1800), c));
     }
     return t;
   }
-
   tabsEl.addEventListener('click', e => {
     const tab = e.target.closest('.tab');
     if (!tab) return;
     $$('.tab', tabsEl).forEach(t => t.setAttribute('aria-selected', String(t === tab)));
-    const f = tab.dataset.filter;
-    $$('.tile', mosaic).forEach(t => t.classList.toggle('hidden', f !== 'all' && !(t.dataset.types || '').split(' ').includes(f)));
+    gal.type = tab.dataset.filter;
+    renderGallery();
   });
+
+  /* Filter dropdown: opens under the Filter button; choices apply right away */
+  const pfBtn = $('#galFilterBtn'), pfPanel = $('#galFilters'), pfControls = $('#galControls');
+  const PF_CHECK = '<svg class="pf-check" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 4.2 4.2 7 11 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  $('#galFilterBody').innerHTML = Object.entries(GAL_FILTERS).map(([g, def]) =>
+    '<section class="pf-sec"><div class="pf-sec-head"><h4 id="pf-' + g + '">' + def.title + '</h4><button type="button" class="pf-mini" data-pf-clear="' + g + '">Clear</button></div>' +
+    '<div class="pf-opts" role="group" aria-labelledby="pf-' + g + '">' +
+    def.opts.map(([v, label]) => '<button type="button" class="pf-opt" data-group="' + g + '" data-value="' + v + '" aria-pressed="false">' + PF_CHECK + '<span>' + label + '</span></button>').join('') +
+    '</div></section>').join('');
+  function placeFilters() {
+    if (matchMedia('(max-width:599px)').matches) { pfPanel.style.left = ''; pfPanel.style.top = ''; return; }
+    const b = pfBtn.getBoundingClientRect(), c = pfControls.getBoundingClientRect();
+    pfPanel.style.top = `${Math.round(b.bottom - c.top + 8)}px`;
+    pfPanel.style.left = `${Math.max(0, Math.round(Math.min(b.left - c.left, c.width - pfPanel.offsetWidth)))}px`;
+  }
+  function openFilters() {
+    pfPanel.hidden = false; pfBtn.setAttribute('aria-expanded', 'true'); placeFilters();
+    const first = $('.pf-opt', pfPanel); if (first) first.focus();
+  }
+  function closeFilters(restore) {
+    if (pfPanel.hidden) return;
+    pfPanel.hidden = true; pfBtn.setAttribute('aria-expanded', 'false');
+    if (restore) pfBtn.focus();
+  }
+  pfBtn.addEventListener('click', () => (pfPanel.hidden ? openFilters() : closeFilters(true)));
+  $('#galFilterClose').addEventListener('click', () => closeFilters(true));
+  pfPanel.addEventListener('click', e => {
+    const opt = e.target.closest('.pf-opt'), clr = e.target.closest('[data-pf-clear]');
+    if (opt) { const set = gal.sel[opt.dataset.group], v = opt.dataset.value; if (set.has(v)) set.delete(v); else set.add(v); renderGallery(); return; }
+    if (clr) { const g = clr.dataset.pfClear; (g === 'all' ? ['sex', 'age'] : [g]).forEach(k => gal.sel[k].clear()); renderGallery();
+      const sec = g === 'all' ? pfPanel : clr.closest('.pf-sec'); const f = $('.pf-opt', sec || pfPanel); if (f) f.focus(); }
+  });
+  pfPanel.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeFilters(true); } });
+  document.addEventListener('pointerdown', e => { if (!pfPanel.hidden && !pfPanel.contains(e.target) && !pfBtn.contains(e.target)) closeFilters(false); });
+  addEventListener('resize', () => { if (!pfPanel.hidden) placeFilters(); });
+  $('#galChips').addEventListener('click', e => {
+    const c = e.target.closest('[data-chip]'); if (!c) return;
+    const k = c.dataset.chip;
+    if (k === 'all') { gal.sel.sex.clear(); gal.sel.age.clear(); }
+    else { const [g, v] = k.split(':'); gal.sel[g].delete(v); }
+    renderGallery();
+    const next = $('#galChips .chip') || pfBtn; next.focus();
+  });
+  $('#galEmptyClear').addEventListener('click', () => { gal.sel.sex.clear(); gal.sel.age.clear(); renderGallery(); pfBtn.focus(); });
 
   /* ---------------- identification ----------------
      Built from the manifest: At a Glance from the id_sizes / id_colors / id_wingShapes / id_tailShapes tags; one block per
@@ -2758,7 +3005,6 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
     });
     if (iu) { $('#iucnLabel').textContent = iu[0]; sc.setAttribute('aria-label', `IUCN Red List status: ${iu[0]}`); }
     if (d.cons) $('#cvStatusText').textContent = d.cons;
-    if (d.map !== undefined) setImg($('#cvMap'), d.map, `Range map of the ${d.name}`);
     $('#cvSbdLink').href = d.climateUrl || 'https://www.audubon.org/climate/survivalbydegrees';
     if (d.thumb !== undefined) setImg($('#abImg'), d.thumb, '');
     if (d.sci !== undefined) $('#abSci').textContent = d.sci;
@@ -2954,7 +3200,7 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
     }
     fill(list, results.map((r, k) => h('li', {id: `sr-${k}`, role: 'option', 'aria-selected': 'false'},
       h('img', {src: mediaOf(r.e.sp).thumb || null, alt: '', loading: 'lazy'}),
-      h('span', {class: 'nm'}, h('b', {text: r.e.title}), r.e.sci && h('em', {text: r.e.sci}), r.via && h('small', {text: r.via})))));
+      h('span', {class: 'nm'}, h('b', {text: r.e.title}), r.e.sci && h('em', {text: r.e.sci}), r.via && h('small', null, r.via[0] + ' ', h('b', {text: r.via[1]}))))));
     setActive(results.length && norm(q) ? 0 : -1);
   }
   function placePanel() {
@@ -3104,11 +3350,11 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
       o.list.innerHTML = results.map((r, k) => {
         const th = mediaOf(r.e.sp).thumb;
         return '<li id="' + o.id + '-' + k + '" role="option" aria-selected="false">' + (th ? '<img src="' + esc(th) + '" alt="" loading="lazy">' : '<span class="noimg"></span>') +
-          '<span class="nm"><b>' + esc(r.e.title) + '</b>' + (r.e.sci ? '<em>' + esc(r.e.sci) + '</em>' : '') + (r.via ? '<small>' + esc(r.via) + '</small>' : '') + '</span></li>';
+          '<span class="nm"><b>' + esc(r.e.title) + '</b>' + (r.e.sci ? '<em>' + esc(r.e.sci) + '</em>' : '') + (r.via ? '<small>' + esc(r.via[0]) + ' <b>' + esc(r.via[1]) + '</b></small>' : '') + '</span></li>';
       }).join('');
       setActive(results.length && norm(q) ? 0 : -1);
     }
-    function open() { if (o.pop.hidden) { o.pop.hidden = false; o.input.setAttribute('aria-expanded', 'true'); } render(); }
+    function open() { if (o.pop.hidden) { o.pop.hidden = false; o.input.setAttribute('aria-expanded', 'true'); } render(); if (o.place) o.place(); }
     function close() { if (o.pop.hidden) return; o.pop.hidden = true; o.input.setAttribute('aria-expanded', 'false'); o.input.removeAttribute('aria-activedescendant'); }
     function choose(r) { close(); o.onChoose(r.e.sp); }
     o.input.addEventListener('focus', open);
@@ -3313,7 +3559,22 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
     }
   });
   function wireFinder(inp) {
-    typeahead({id: inp.id + '-opt', input: inp, pop: $('#' + inp.id + '-pop'), note: $('#' + inp.id + '-note'), list: $('#' + inp.id + '-list'),
+    /* the results panel is positioned on screen (not inside the scrolling comparison table) so nothing clips it */
+    const fpop = $('#' + inp.id + '-pop'), ffield = inp.closest('.search-field') || inp;
+    fpop.classList.add('is-floating');
+    const place = () => {
+      if (fpop.hidden) return;
+      const r = ffield.getBoundingClientRect(), m = 12, w = Math.max(r.width, Math.min(380, innerWidth - 2 * m));
+      fpop.style.left = `${Math.max(m, Math.min(r.left, innerWidth - w - m))}px`;
+      fpop.style.top = `${Math.round(r.bottom + 8)}px`;
+      fpop.style.width = `${Math.round(w)}px`;
+      fpop.style.maxHeight = `${Math.max(160, Math.round(innerHeight - r.bottom - 8 - m))}px`;
+    };
+    const body = $('.m-body', cmpBox);
+    if (body) body.addEventListener('scroll', place, {passive: true});
+    modalBack.addEventListener('scroll', place, {passive: true});
+    addEventListener('resize', place);
+    typeahead({id: inp.id + '-opt', input: inp, pop: fpop, place, note: $('#' + inp.id + '-note'), list: $('#' + inp.id + '-list'),
       exclude: e => cmp.ids.indexOf(String(e.sp.id)) !== -1,
       onChoose: sp => {
         const id = String(sp.id);
@@ -3352,6 +3613,120 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
     st.hidden = false;
     f.reset();
   });
+
+
+  /* ---------------- family menu (Bird Guide "Jump to Family"), opened from the family name in any breadcrumb ----------------
+     Step 1 lists every family (A–Z, silhouette, scientific name, species count) with the current family highlighted.
+     Step 2 lists that family's species, most popular first; choosing one switches this page to it. */
+  const FAMCFG = (() => { try { return JSON.parse($('#famcfg').textContent); } catch (e) { return {FAM: {}, S: {}}; } })();
+  const famPop = $('#famPop'), famList = $('#famList');
+  let famBtn = null, famView = null;
+  const famOf = sp => clean(Array.isArray(sp.bird_family) ? sp.bird_family[0] : sp.bird_family);
+  function famSil(name) {
+    const c = FAMCFG.FAM[name], d = c && FAMCFG.S[c[1]];
+    return d ? '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="' + d + '"/></svg>' : '';
+  }
+  function families() {
+    const by = new Map();
+    for (const e of ALL) { const f = famOf(e.sp); if (!f) continue; if (!by.has(f)) by.set(f, []); by.get(f).push(e); }
+    return [...by.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([name, list]) => ({name, sci: (FAMCFG.FAM[name] || [])[0] || '', list: list.sort((a, b) => b.pop - a.pop || a.title.localeCompare(b.title))}));
+  }
+  function renderFamilies() {
+    famView = 'families';
+    const cur = current ? famOf(current) : '';
+    let html = '', letter = '';
+    for (const f of families()) {
+      const L = f.name.charAt(0).toUpperCase();
+      if (L !== letter) { letter = L; html += '<div class="letter" role="presentation"><span>' + esc(L) + '</span></div>'; }
+      html += '<button type="button" class="fam" data-fam="' + esc(f.name) + '" aria-current="' + (f.name === cur ? 'true' : 'false') + '"><span class="sil">' + famSil(f.name) + '</span>' +
+        '<span class="name"><b>' + esc(f.name) + '</b>' + (f.sci ? '<i>' + esc(f.sci) + '</i>' : '') + '</span><span class="num" aria-label="' + f.list.length + ' species">' + f.list.length + '</span><i class="fa-solid fa-chevron-right go" aria-hidden="true"></i></button>';
+    }
+    famList.innerHTML = html;
+    famPop.setAttribute('aria-label', 'Bird families');
+  }
+  function renderFamily(name) {
+    famView = name;
+    const f = families().find(x => x.name === name); if (!f) return;
+    famList.innerHTML = '<div class="fam-head"><button type="button" class="fam-back"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i>All families</button>' +
+      '<div class="fam-title"><span class="sil">' + famSil(name) + '</span><span><b>' + esc(name) + '</b>' + (f.sci ? '<i>' + esc(f.sci) + '</i>' : '') + '</span></div></div>' +
+      f.list.map(e => { const th = mediaOf(e.sp).thumb;
+        return '<button type="button" class="fam-sp" data-bird="' + esc(e.sp._slug) + '" aria-current="' + (e.sp === current ? 'true' : 'false') + '">' + (th ? '<img src="' + esc(th) + '" alt="" loading="lazy">' : '<span class="noimg"></span>') +
+          '<span class="name"><b>' + esc(e.title) + '</b>' + (e.sci ? '<i>' + esc(e.sci) + '</i>' : '') + '</span></button>'; }).join('');
+    famPop.setAttribute('aria-label', name + ' species');
+    famList.scrollTop = 0;
+    const f0 = $('.fam-sp[aria-current="true"]', famList) || $('.fam-back', famList); f0.focus({preventScroll: true}); f0.scrollIntoView({block: 'nearest'});
+  }
+  function placeFam() {
+    if (famPop.hidden || !famBtn) return;
+    const r = famBtn.getBoundingClientRect(), gap = 8, m = 12, pw = famPop.offsetWidth, vh = innerHeight;
+    famPop.style.left = `${Math.max(m, Math.min(r.left, document.documentElement.clientWidth - pw - m))}px`;
+    famPop.style.top = `${Math.round(r.bottom + gap)}px`;
+    famList.style.maxHeight = `${Math.max(200, Math.min(640, vh - r.bottom - gap - m))}px`;
+  }
+  function openFam(btn) {
+    if (dataState !== 'ready') return;
+    famBtn = btn; closeSearch(); setDrawer(false);
+    renderFamilies();
+    famPop.hidden = false; btn.setAttribute('aria-expanded', 'true'); placeFam();
+    const cur = $('.fam[aria-current="true"]', famList) || $('.fam', famList);
+    if (cur) { famList.scrollTop = Math.max(0, cur.offsetTop - 29); cur.focus({preventScroll: true}); }
+  }
+  function closeFam(restore) {
+    if (famPop.hidden) return;
+    famPop.hidden = true;
+    if (famBtn) { famBtn.setAttribute('aria-expanded', 'false'); if (restore) famBtn.focus(); }
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-bind="family"]');
+    if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); if (!famPop.hidden && famBtn === a) closeFam(true); else openFam(a); return; }
+    if (!famPop.hidden && !e.composedPath().includes(famPop)) closeFam(false);   /* path, not contains(): the clicked row may already be re-rendered */
+  });
+  famList.addEventListener('click', e => {
+    const fam = e.target.closest('.fam'), back = e.target.closest('.fam-back'), sp = e.target.closest('.fam-sp');
+    if (fam) { renderFamily(fam.dataset.fam); return; }
+    if (back) { const was = famView; renderFamilies(); const t = $('.fam[data-fam="' + CSS.escape(was) + '"]', famList); if (t) { famList.scrollTop = Math.max(0, t.offsetTop - 29); t.focus({preventScroll: true}); } return; }
+    if (sp) { const bird = bySlug.get(sp.dataset.bird); closeFam(false); if (bird && bird !== current) selectSpecies(bird, true); }
+  });
+  famPop.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeFam(true); return; }
+    if (e.key === 'Tab') { closeFam(false); return; }
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+    const opts = $$('button', famList), i = opts.indexOf(document.activeElement);
+    const k = e.key === 'ArrowDown' ? Math.min(opts.length - 1, i + 1) : e.key === 'ArrowUp' ? Math.max(0, i - 1) : e.key === 'Home' ? 0 : opts.length - 1;
+    e.preventDefault(); opts[k].focus(); opts[k].scrollIntoView({block: 'nearest'});
+  });
+  addEventListener('resize', () => closeFam(false));
+  addEventListener('scroll', placeFam, {passive: true});
+
+  /* ---------------- pagination at the bottom of every page (Figma "Pagination") ---------------- */
+  const PAGES = [
+    {id: 'guide', name: 'Bird Guide', desc: 'Explore 800+ bird species.', icon: 'fa-bird', tone: 'c-azure', href: BIRD_GUIDE},
+    {id: 'species', name: 'Summary', desc: 'Key facts, range, and photos.', icon: 'fa-book', tone: 'c-red'},
+    {id: 'conservation', name: 'Conservation', desc: 'Status, threats, and how you can help.', icon: 'fa-globe', tone: 'c-green'},
+    {id: 'gallery', name: 'Gallery', desc: 'Photos and videos from Audubon.', icon: 'fa-camera', tone: 'c-azure'},
+    {id: 'identification', name: 'Identification', desc: 'Field marks, size, and look-alikes.', icon: 'fa-bird', tone: 'c-yellow'},
+    {id: 'sound', name: 'Sound', desc: 'Songs and calls to listen for.', icon: 'fa-volume', tone: 'c-purple'},
+    {id: 'explore', name: 'Explore', desc: 'Art, history, and plants for birds.', icon: 'fa-binoculars', tone: 'c-neutral'}
+  ];
+  function pagerLink(pg, dir) {
+    const arrow = '<i class="fa-regular fa-arrow-' + (dir === 'prev' ? 'left' : 'right') + ' pg-arrow" aria-hidden="true"></i>';
+    return '<a class="pg ' + dir + '" href="' + (pg.href || '#' + pg.id) + '">' + (dir === 'prev' ? arrow : '') +
+      '<span class="pg-ic ' + pg.tone + '"><i class="fa-solid ' + pg.icon + '" aria-hidden="true"></i></span>' +
+      '<span class="pg-t"><span class="pg-k">' + (dir === 'prev' ? 'Previous' : 'Next') + '</span><span class="pg-n">' + pg.name + '</span><span class="pg-d">' + pg.desc + '</span></span>' +
+      (dir === 'next' ? arrow : '') + '</a>';
+  }
+  function buildPagers() {
+    const hasSound = !current || mediaOf(current).sounds.length > 0;
+    const order = PAGES.filter(p => p.id !== 'sound' || hasSound);
+    $$('section[data-view]').forEach(view => {
+      const id = view.dataset.view, i = order.findIndex(p => p.id === id); if (i < 0) return;
+      const prev = order[i - 1], next = order[i + 1] || order[0];
+      let nav = $(':scope > .pager', view);
+      if (!nav) { nav = h('nav', {class: 'pager', 'aria-label': 'Page navigation'}); view.append(nav); }
+      nav.innerHTML = '<div class="pager-in">' + (prev ? pagerLink(prev, 'prev') : '') + pagerLink(next, 'next') + '</div>';
+    });
+  }
+  buildPagers();
 
   /* ---------------- loading the manifest ---------------- */
   const loadText = $('#apiLoadingText'), errBox = $('#apiError'), fileInput = $('#manifestFile');
