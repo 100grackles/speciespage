@@ -1618,6 +1618,44 @@ a.callout-link:hover::after{border-color:var(--border)}
   .bottombar::before{content:"";position:absolute;left:0;right:0;top:100%;height:200px;pointer-events:none;
     background:linear-gradient(to bottom,var(--bg-transparent) 0,var(--bg) 48px,var(--bg) 100%)}
 }
+/* ===================== NAV UPDATE ===================== */
+/* Diet & Nesting placeholder page */
+.diet-soon{display:flex;align-items:center;gap:20px;max-width:712px;margin:24px 0 8px;padding:24px;border:1px solid var(--border);border-radius:16px;background:var(--ui-focus-background)}
+.diet-soon .ic{flex:none;width:57px;height:57px;display:grid;place-items:center;border-radius:50%;font-size:24px}
+.diet-soon b{display:block;font-weight:var(--w-bold);font-size:19px;line-height:24px}
+.diet-soon p{margin:4px 0 0;font-family:var(--font-serif);font-size:17px;line-height:27px;color:var(--fg)}
+
+@media (max-width:1023px){
+  /* menu: a bottom sheet that slides up (Figma "Mobile Nav Drawer") over a 20% scrim */
+  .sidebar{inset:auto 0 0 0;top:auto;width:auto;height:auto;max-height:calc(100dvh - 32px);gap:20px;
+    border-right:0;border-top:1px solid rgba(0,0,0,.27);border-radius:16px 16px 0 0;box-shadow:0 4px 14px rgba(0,0,0,.05);
+    padding:50px 20px calc(40px + env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;
+    transform:translateY(20%);opacity:0;visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s ease,visibility 0s linear .28s}
+  .drawer-open .sidebar{transform:none;opacity:1;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
+  .sidebar.show-profile,.view-gallery .sidebar{gap:20px}
+  .drawer-close{left:auto;right:20px;top:18px}   /* 19px from the sheet's outer edge, as in Figma (the 1px top border is outside this) */
+  .scrim{background:rgba(22,27,38,.2)}
+  .drawer-open .scrim{opacity:1}
+
+  /* nav: one pill — species photo, menu, gallery, sounds (Figma "Landing Mobile") */
+  .bottombar{justify-content:center;align-items:flex-end;gap:0;height:auto;padding:34px 15px calc(10px + env(safe-area-inset-bottom,0px));overflow:visible;pointer-events:none;
+    /* the fade behind the nav is the bar's own background (dependable in Safari) */
+    background:linear-gradient(to bottom,var(--bg-transparent) 0%,var(--bg) 70%)}
+  /* solid page color continues below the nav's edge, behind Safari's translucent address bar */
+  .bottombar::before{content:"";position:absolute;left:0;right:0;top:100%;bottom:auto;height:200px;pointer-events:none;background:var(--bg)}
+  .bb-pill,.bb-pill.bb-menu{width:auto;gap:24px;padding:9px 20px 9px 8px;border-radius:80px;pointer-events:auto;
+    background:var(--ui-navbar-background);border:1px solid var(--border-ui);box-shadow:0 4px 40px rgba(0,0,0,.2);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  /* fixed minimum size, so the buttons are tappable even before the icon font has loaded */
+  .bottombar .bb-pill a,.bottombar .bb-pill button{width:auto;min-width:24px;height:40px;padding:0;display:grid;place-items:center;font-size:27px;color:var(--fg-muted)}
+  /* Figma: the 40px photo sits in a 35px frame (it overhangs 5px to the right) to balance the circle's visual weight against the icons */
+  .bottombar .bb-photo{width:40px;margin-right:-5px}
+  .bottombar .bb-photo img{display:block;width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--bg-muted);outline:1px solid var(--border);outline-offset:-1px}
+}
+/* dark mode: a much heavier shadow and stronger blur under the pill (Figma dark frame) */
+@media (max-width:1023px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bb-pill{box-shadow:0 4px 40px rgba(0,0,0,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
+@media (max-width:1023px){:root[data-theme="dark"] .bb-pill{box-shadow:0 4px 40px rgba(0,0,0,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
+@media (max-width:1023px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sidebar{border-top-color:var(--border)}}
+@media (prefers-reduced-motion:reduce){.sidebar,.drawer-open .sidebar{transition:none}}
 </style>
 <noscript><style>.is-loading [data-view].on{display:block!important}.api-status.loading{display:none!important}</style></noscript>
 <!-- Swiper (cards effect for Compare on phones), pinned -->
@@ -1679,12 +1717,13 @@ a.callout-link:hover::after{border-color:var(--border)}
           <input id="searchInput" type="search" role="combobox" aria-label="Search species" aria-autocomplete="list" aria-expanded="false" aria-controls="searchList" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Search">
         </div>
         <ul>
-          <li><a class="side-link" href="#species" data-nav="species"><i class="fa-regular fa-book"></i>Summary</a></li>
-          <li><a class="side-link" href="#conservation" data-nav="conservation"><i class="fa-regular fa-globe"></i>Conservation</a></li>
+          <li><a class="side-link" href="#species" data-nav="species"><i class="fa-regular fa-book"></i>Overview</a></li>
+          <li><a class="side-link" href="#identification" data-nav="identification"><i class="fa-regular fa-binoculars"></i>Identification</a></li>
           <li><a class="side-link" href="#gallery" data-nav="gallery"><i class="fa-regular fa-camera"></i>Gallery</a></li>
-          <li><a class="side-link" href="#identification" data-nav="identification"><i class="fa-regular fa-bird"></i>Identification</a></li>
-          <li data-sound-item><a class="side-link" href="#sound" data-nav="sound"><i class="fa-regular fa-volume"></i>Sound</a></li>
-          <li><a class="side-link" href="#explore" data-nav="explore"><i class="fa-regular fa-binoculars"></i>Explore</a></li>
+          <li data-sound-item><a class="side-link" href="#sound" data-nav="sound"><i class="fa-regular fa-volume"></i>Sounds</a></li>
+          <li><a class="side-link" href="#diet" data-nav="diet"><i class="fa-regular fa-fork-knife"></i>Diet &amp; Nesting</a></li>
+          <li><a class="side-link" href="#conservation" data-nav="conservation"><i class="fa-regular fa-globe"></i>Conservation</a></li>
+          <li><a class="side-link" href="#explore" data-nav="explore"><i class="fa-regular fa-newspaper"></i>Stories</a></li>
         </ul>
       </div>
       <a class="side-link side-back" href="https://100grackles.github.io/birdguide/"><i class="fa-solid fa-chevron-left"></i>Bird Guide</a>
@@ -1808,8 +1847,8 @@ a.callout-link:hover::after{border-color:var(--border)}
           <a class="ql" href="#conservation"><span class="ic c-green"><i class="fa-solid fa-globe"></i></span><b>Conservation</b><p id="qlCons">Common but declining</p></a>
           <a class="ql" href="#gallery"><span class="ic c-azure"><i class="fa-solid fa-camera"></i></span><b>Photos</b><p id="qlPhotos">33 Photos &amp; 5 Videos</p></a>
           <a class="ql" href="#identification"><span class="ic c-yellow"><i class="fa-solid fa-bird"></i></span><b>Identification</b><p id="qlId">5 Annotated Photos</p></a>
-          <a class="ql" href="#sound" data-sound-item><span class="ic c-purple"><i class="fa-solid fa-volume"></i></span><b>Sound</b><p id="qlSound">12 Recordings</p></a>
-          <a class="ql" href="#explore"><span class="ic c-neutral"><i class="fa-solid fa-binoculars"></i></span><b>Explore</b><p id="qlExplore">See the John James Audubon Plate</p></a>
+          <a class="ql" href="#sound" data-sound-item><span class="ic c-purple"><i class="fa-solid fa-volume"></i></span><b>Sounds</b><p id="qlSound">12 Recordings</p></a>
+          <a class="ql" href="#explore"><span class="ic c-neutral"><i class="fa-solid fa-newspaper"></i></span><b>Stories</b><p id="qlExplore">See the John James Audubon Plate</p></a>
         </div>
       </section>
 
@@ -2180,6 +2219,15 @@ a.callout-link:hover::after{border-color:var(--border)}
     </section>
 
     <!-- =========================== EXPLORE (Figma "Explore") =========================== -->
+    <!-- Diet & Nesting: placeholder page until the content exists -->
+    <section data-view="diet" aria-labelledby="dietTitle">
+      <div class="id-head">
+        <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://100grackles.github.io/birdguide/">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://100grackles.github.io/birdguide/#fam-blackbirds-and-orioles" data-bind="family" aria-haspopup="dialog" aria-expanded="false" aria-controls="famPop"><span class="fam-name">Blackbirds and Orioles</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a></nav>
+        <div class="id-lockup"><h1 class="id-title" id="dietTitle"><span data-bind="name">Baltimore Oriole</span> Diet &amp; Nesting</h1></div>
+      </div>
+      <div class="diet-soon"><span class="ic c-red"><i class="fa-solid fa-fork-knife"></i></span><div><b>Coming soon</b><p>What the <span data-bind="name">Baltimore Oriole</span> eats, how it finds food, and how it nests will live here.</p></div></div>
+    </section>
+
     <section data-view="explore" aria-labelledby="exTitle">
       <div class="id-head">
         <nav class="eyebrow" aria-label="Breadcrumb"><a href="https://100grackles.github.io/birdguide/">Bird Guide</a><i class="fa-solid fa-chevron-right"></i><a href="https://100grackles.github.io/birdguide/#fam-blackbirds-and-orioles" data-bind="family" aria-haspopup="dialog" aria-expanded="false" aria-controls="famPop"><span class="fam-name">Blackbirds and Orioles</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a></nav>
@@ -2239,14 +2287,11 @@ a.callout-link:hover::after{border-color:var(--border)}
     </div></main>
 
     <nav class="bottombar" aria-label="Species shortcuts">
-      <div class="bb-pill bb-menu">
-        <button type="button" data-open-drawer aria-label="Species menu" aria-controls="sidebar" aria-expanded="false"><i class="fa-regular fa-list"></i></button>
-      </div>
       <div class="bb-pill">
-        <a href="#gallery" data-nav="gallery" aria-label="Photos"><i class="fa-regular fa-camera"></i></a>
-        <a href="#identification" data-nav="identification" aria-label="Identification"><i class="fa-regular fa-bird"></i></a>
-        <a href="#sound" data-nav="sound" data-sound-item aria-label="Sound"><i class="fa-regular fa-volume"></i></a>
-        <button type="button" data-open-search aria-label="Search species"><i class="fa-regular fa-magnifying-glass"></i></button>
+        <a class="bb-photo" href="#species" data-nav="species" aria-label="Overview"><img id="bbPhoto" src="https://media.audubon.org/nas_birdapi_hero/web_h_a1_4302_1_baltimore-oriole_shari_mccollough_kk-adult-male.jpg?width=80&amp;height=80&amp;auto=webp&amp;quality=80&amp;fit=crop" alt=""></a>
+        <button type="button" data-open-drawer aria-label="Species menu" aria-controls="sidebar" aria-expanded="false"><i class="fa-regular fa-bars"></i></button>
+        <a href="#gallery" data-nav="gallery" aria-label="Gallery"><i class="fa-regular fa-camera"></i></a>
+        <a href="#sound" data-nav="sound" data-sound-item aria-label="Sounds"><i class="fa-regular fa-volume"></i></a>
       </div>
     </nav>
   </div>
@@ -2551,6 +2596,7 @@ a.callout-link:hover::after{border-color:var(--border)}
     /* sidebar profile, breadcrumbs, headings */
     const prof = $('.side-profile');
     setImg($('img', prof), m.thumb, '');
+    setImg($('#bbPhoto'), m.thumb, '');
     $('b', prof).textContent = name;
     $('em', prof).textContent = sci;
     $$('[data-bind="family"]').forEach(a => {
@@ -3282,10 +3328,11 @@ a.callout-link:hover::after{border-color:var(--border)}
   $$('.sidebar a, .sidebar button[data-sound]').forEach(a => a.addEventListener('click', () => setDrawer(false)));
 
   /* bottom bar search: open the species menu at its search field */
-  $('[data-open-search]').addEventListener('click', () => { setDrawer(true); $('#searchInput').focus(); });
+  const openSearchBtn = $('[data-open-search]');   /* search now lives in the menu sheet */
+  if (openSearchBtn) openSearchBtn.addEventListener('click', () => { setDrawer(true); $('#searchInput').focus(); });
 
   /* ---------------- views + species in the URL (?bird=slug#view) ---------------- */
-  const VIEWS = ['gallery', 'identification', 'conservation', 'sound', 'explore'];
+  const VIEWS = ['gallery', 'identification', 'conservation', 'sound', 'explore', 'diet'];
   function route(force) {
     const hsh = force === true ? '' : location.hash.slice(1);
     const view = VIEWS.includes(hsh) ? hsh : 'species';
@@ -3849,12 +3896,13 @@ a.callout-link:hover::after{border-color:var(--border)}
   /* ---------------- pagination at the bottom of every page (Figma "Pagination") ---------------- */
   const PAGES = [
     {id: 'guide', name: 'Bird Guide', desc: 'Explore 800+ bird species.', icon: 'fa-bird', tone: 'c-azure', href: BIRD_GUIDE},
-    {id: 'species', name: 'Summary', desc: 'Key facts, range, and photos.', icon: 'fa-book', tone: 'c-red'},
-    {id: 'conservation', name: 'Conservation', desc: 'Status, threats, and how you can help.', icon: 'fa-globe', tone: 'c-green'},
+    {id: 'species', name: 'Overview', desc: 'Key facts, range, and photos.', icon: 'fa-book', tone: 'c-red'},
+    {id: 'identification', name: 'Identification', desc: 'Field marks, size, and look-alikes.', icon: 'fa-binoculars', tone: 'c-yellow'},
     {id: 'gallery', name: 'Gallery', desc: 'Photos and videos from Audubon.', icon: 'fa-camera', tone: 'c-azure'},
-    {id: 'identification', name: 'Identification', desc: 'Field marks, size, and look-alikes.', icon: 'fa-bird', tone: 'c-yellow'},
-    {id: 'sound', name: 'Sound', desc: 'Songs and calls to listen for.', icon: 'fa-volume', tone: 'c-purple'},
-    {id: 'explore', name: 'Explore', desc: 'Art, history, and plants for birds.', icon: 'fa-binoculars', tone: 'c-neutral'}
+    {id: 'sound', name: 'Sounds', desc: 'Songs and calls to listen for.', icon: 'fa-volume', tone: 'c-purple'},
+    {id: 'diet', name: 'Diet & Nesting', desc: 'What it eats and how it nests.', icon: 'fa-fork-knife', tone: 'c-red'},
+    {id: 'conservation', name: 'Conservation', desc: 'Status, threats, and how you can help.', icon: 'fa-globe', tone: 'c-green'},
+    {id: 'explore', name: 'Stories', desc: 'Art, history, and stories.', icon: 'fa-newspaper', tone: 'c-neutral'}
   ];
   function pagerLink(pg, dir) {
     const arrow = '<i class="fa-regular fa-arrow-' + (dir === 'prev' ? 'left' : 'right') + ' pg-arrow" aria-hidden="true"></i>';
