@@ -856,8 +856,7 @@ button.side-link,button.ql{width:100%;text-align:left}
 }
 /* no sideways page scrolling: the card rows' edge-bleed and any rounding never widen the page.
    clip (not hidden) keeps the sticky sidebar working */
-/* horizontal-overflow guard: on main (not the page root), up to 1440px where main reaches the screen edge; wider screens rely on the rows' measured bleed */
-@media (max-width:1440px){main{overflow-x:clip}}
+html{overflow-x:clip}
 /* scroll arrows sit at the vertical middle of their row's cards (not a fixed offset).
    Each row has a little more padding below the cards than above, so shift up by half the difference. */
 .sim-wrap .scroll-next{top:calc(50% - 5px);transform:translateY(-50%)}
@@ -1699,6 +1698,14 @@ a.callout-link:hover::after{border-color:var(--border)}
   @starting-style{.drawer-open .scrim{opacity:0}}
 }
 @media (max-width:1023px) and (prefers-reduced-motion:reduce){.sidebar,.drawer-open .sidebar,.scrim,.drawer-open .scrim{transition:none}}
+
+/* mobile nav: the fixed element is only the pill (centered, 10px above the bottom edge plus the home-indicator inset).
+   iOS 26 Safari treats a fixed element that spans the width and sits on the bottom edge as a footer and fills the area
+   behind its address bar with a solid color; a pill-sized element floating above the edge never qualifies. */
+@media (max-width:1023px){
+  .bottombar{left:50%;right:auto;width:max-content;max-width:calc(100% - 30px);height:auto;transform:translateX(-50%);
+    bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:0;background:none}
+}
 
 </style>
 <noscript><style>.is-loading [data-view].on{display:block!important}.api-status.loading{display:none!important}</style></noscript>
