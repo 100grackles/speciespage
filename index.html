@@ -1667,11 +1667,11 @@ a.callout-link:hover::after{border-color:var(--border)}
   .drawer-open .scrim{visibility:visible;transition:opacity .25s}
 }
 
-/* mobile nav (Figma "Landing Mobile" 65421:29358): no background behind the nav, just the pill's shadow.
-   Light: 0 14px 90px black 23%, 8px blur. Dark keeps the dark frame's heavier shadow (black 70%). */
+/* mobile nav: no background behind the nav, just the pill's shadow.
+   Light (Figma 65428:28303): 0 4px 10px black 8%, 8px blur. Dark keeps the dark frame's heavier shadow (black 70%). */
 @media (max-width:1023px){
   .bottombar{background:none}
-  .bb-pill,.bb-pill.bb-menu{box-shadow:0 14px 90px rgba(0,0,0,.23);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .bb-pill,.bb-pill.bb-menu{box-shadow:0 4px 10px rgba(0,0,0,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}   /* Figma 65428:28303 */
 }
 @media (max-width:1023px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bb-pill{box-shadow:0 4px 40px rgba(0,0,0,.7)}}
 @media (max-width:1023px){:root[data-theme="dark"] .bb-pill{box-shadow:0 4px 40px rgba(0,0,0,.7)}}
