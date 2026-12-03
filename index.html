@@ -856,7 +856,8 @@ button.side-link,button.ql{width:100%;text-align:left}
 }
 /* no sideways page scrolling: the card rows' edge-bleed and any rounding never widen the page.
    clip (not hidden) keeps the sticky sidebar working */
-html{overflow-x:clip}
+/* horizontal-overflow guard: on main (not the page root), up to 1440px where main reaches the screen edge; wider screens rely on the rows' measured bleed */
+@media (max-width:1440px){main{overflow-x:clip}}
 /* scroll arrows sit at the vertical middle of their row's cards (not a fixed offset).
    Each row has a little more padding below the cards than above, so shift up by half the difference. */
 .sim-wrap .scroll-next{top:calc(50% - 5px);transform:translateY(-50%)}
@@ -1656,17 +1657,28 @@ a.callout-link:hover::after{border-color:var(--border)}
 @media (max-width:1023px){:root[data-theme="dark"] .bb-pill{box-shadow:0 4px 40px rgba(0,0,0,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
 @media (max-width:1023px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sidebar{border-top-color:var(--border)}}
 @media (prefers-reduced-motion:reduce){.sidebar,.drawer-open .sidebar{transition:none}}
-/* mobile nav background (iOS Safari): the fade is its own fixed layer that runs from the top of the screen to the full
-   screen height (100lvh), so its lower part sits behind Safari's floating address bar. The fade starts 34px above the
-   pill (measured from the visible height, 100dvh, so it follows the address bar as it grows and shrinks) and keeps
-   fading all the way to the bottom of the screen. The nav itself has no background. */
+/* mobile nav background. iOS 26 Safari clips fully opaque fixed layers at the top of its floating address bar, while
+   layers with any transparency are composited separately and paint behind it. So the fade layer has opacity .99. It is
+   anchored to the bottom and runs 160px below the visible edge, under the address bar (not a viewport-sized fixed layer,
+   which Safari 26.0 also mishandled). The fade starts 34px above the pill. On iOS it keeps fading behind the address bar,
+   reaching the page color ~72px below the visible edge; elsewhere nothing shows below the edge, so it completes there. */
 .bb-backdrop{display:none}
 @media (max-width:1023px){
-  .bb-backdrop{display:block;position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:29;pointer-events:none;
-    background:linear-gradient(to bottom,var(--bg-transparent) 0,var(--bg-transparent) calc(100vh - 104px - env(safe-area-inset-bottom,0px)),var(--bg) 100%);
-    background:linear-gradient(to bottom,var(--bg-transparent) 0,var(--bg-transparent) calc(100dvh - 104px - env(safe-area-inset-bottom,0px)),var(--bg) 100%)}
+  .bb-backdrop{display:block;position:fixed;left:0;right:0;top:auto;bottom:-160px;height:calc(104px + env(safe-area-inset-bottom,0px) + 160px);z-index:29;pointer-events:none;opacity:.99;
+    background:linear-gradient(to bottom,var(--bg-transparent) 0,var(--bg) calc(104px + env(safe-area-inset-bottom,0px)),var(--bg) 100%)}
+}
+@supports (-webkit-touch-callout:none){@media (max-width:1023px){
+  .bb-backdrop{background:linear-gradient(to bottom,var(--bg-transparent) 0,var(--bg) calc(104px + env(safe-area-inset-bottom,0px) + 72px),var(--bg) 100%)}
+}}
+@media (max-width:1023px){
   .bottombar{background:none}
   .bottombar::before{content:none}
+}
+
+/* the menu scrim is a full-screen fixed layer: keep it out of the page entirely while the menu is closed */
+@media (max-width:1023px){
+  .scrim{visibility:hidden;transition:opacity .25s,visibility 0s linear .25s}
+  .drawer-open .scrim{visibility:visible;transition:opacity .25s}
 }
 
 </style>
