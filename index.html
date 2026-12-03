@@ -1455,7 +1455,7 @@ a.callout-link:hover::after{border-color:var(--border)}
 .pf-sec-head .pf-mini[hidden]{display:inline-block!important;visibility:hidden}
 
 /* bird species photos in circles get the same 1px inside stroke as the gallery photos (UI/subtle-border-accent, over the image) */
-.side-profile img,.search-list img,.ep-photo img,.fam-sp img,#cmpBack .col-head .who img,#cmpBack .search-list img,.ab-who img{border:0;outline:1px solid var(--border);outline-offset:-1px}
+.side-profile img,.search-list img,.ep-photo img,#cmpBack .col-head .who img,#cmpBack .search-list img,.ab-who img{border:0;outline:1px solid var(--border);outline-offset:-1px}
 .ep-photo img{background-clip:border-box}
 
 /* Compare "Add a bird": results float above everything instead of being clipped by the comparison table */
@@ -1464,35 +1464,32 @@ a.callout-link:hover::after{border-color:var(--border)}
 /* photo captions on the Summary carousel (mobile): the light-theme caption in both modes */
 @media (max-width:1023px){.slide span{background:rgba(0,0,0,.39);color:#fff9f0}}
 
-/* family menu from the breadcrumb (Bird Guide "Jump to Family") */
+/* family menu from the breadcrumb (Bird Guide "Jump to Family"): each row is a link to that family on the Bird Guide */
+.fam{text-decoration:none}
+.fam:hover .name b{text-decoration:underline;text-underline-offset:3px}
 [data-bind="family"]{cursor:pointer}
 [data-bind="family"][aria-expanded="true"]{text-decoration:underline;text-underline-offset:3px}
 .fam-pop{position:fixed;z-index:65;width:min(500px,calc(100vw - 24px));display:flex;flex-direction:column;overflow:hidden;background:var(--ui-focus-background);border:1px solid var(--border);border-radius:16px;box-shadow:0 4px 10px var(--scrim-20)}
 .fam-scroll{max-height:min(640px,calc(100vh - 160px));overflow-y:auto;overscroll-behavior:contain}
 .fam-pop .letter{position:sticky;top:0;z-index:1;height:29px;display:flex;align-items:center;background:var(--ui-focus-background)}
 .fam-pop .letter span{display:grid;place-items:center;width:37px;height:24px;border-radius:0 6px 6px 0;background:var(--green-bg);color:var(--green-fg);font-size:16px;font-weight:var(--w-med)}
-.fam,.fam-sp{display:flex;align-items:center;width:100%;gap:24px;padding:8px 18px 8px 8px;border-top:1px solid var(--border-ui);text-align:left;color:var(--fg);scroll-margin-top:29px}
+.fam{display:flex;align-items:center;width:100%;gap:24px;padding:8px 18px 8px 8px;border-top:1px solid var(--border-ui);text-align:left;color:var(--fg);scroll-margin-top:29px}
 .fam{min-height:77px}
 .letter+.fam{border-top:0}
-.fam:hover,.fam-sp:hover,.fam:focus-visible,.fam-sp:focus-visible{background:var(--bg-muted);outline:none}
-.fam:focus-visible,.fam-sp:focus-visible{box-shadow:inset 3px 0 0 var(--ui-primary)}
+.fam:hover,.fam:focus-visible{background:var(--bg-muted);outline:none}
+.fam:focus-visible{box-shadow:inset 3px 0 0 var(--ui-primary)}
 /* the current family / species is highlighted as soon as the menu opens */
-.fam[aria-current="true"],.fam-sp[aria-current="true"]{background:var(--id-muted);box-shadow:inset 3px 0 0 var(--primary-id)}
-.fam[aria-current="true"] .name b,.fam-sp[aria-current="true"] .name b{color:#3056b5}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fam[aria-current="true"] .name b,:root:not([data-theme="light"]) .fam-sp[aria-current="true"] .name b{color:var(--primary-id)}}
-:root[data-theme="dark"] .fam[aria-current="true"] .name b,:root[data-theme="dark"] .fam-sp[aria-current="true"] .name b{color:var(--primary-id)}
-.fam .sil,.fam-title .sil{flex:none;width:60px;height:60px;display:grid;place-items:center;color:var(--fg)}
-.fam .sil svg,.fam-title .sil svg{width:50px;height:50px;fill:currentColor}
-.fam .name,.fam-sp .name{flex:1;min-width:0}
-.fam .name b,.fam-sp .name b,.fam-title b{display:block;font-weight:var(--w-med);font-size:16px;line-height:24px}
-.fam .name i,.fam-sp .name i,.fam-title i{display:block;font-family:var(--font-serif);font-style:italic;font-size:14px;line-height:18px;color:var(--fg-accent)}
+.fam[aria-current="true"]{background:var(--id-muted);box-shadow:inset 3px 0 0 var(--primary-id)}
+.fam[aria-current="true"] .name b{color:#3056b5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fam[aria-current="true"] .name b{color:var(--primary-id)}}
+:root[data-theme="dark"] .fam[aria-current="true"] .name b{color:var(--primary-id)}
+.fam .sil{flex:none;width:60px;height:60px;display:grid;place-items:center;color:var(--fg)}
+.fam .sil svg{width:50px;height:50px;fill:currentColor}
+.fam .name{flex:1;min-width:0}
+.fam .name b{display:block;font-weight:var(--w-med);font-size:16px;line-height:24px}
+.fam .name i{display:block;font-family:var(--font-serif);font-style:italic;font-size:14px;line-height:18px;color:var(--fg-accent)}
 .fam .num{flex:none;min-width:2ch;font-size:14px;text-align:right;color:var(--fg-muted)}
 .fam .go{flex:none;font-size:12px;color:var(--fg-muted)}
-.fam-sp{gap:14px;padding:8px 18px 8px 14px}
-.fam-sp img,.fam-sp .noimg{width:44px;height:44px;flex:none;border-radius:50%;object-fit:cover;background:var(--bg-muted)}
-.fam-head{position:sticky;top:0;z-index:1;display:flex;flex-direction:column;gap:6px;padding:10px 14px 12px;background:var(--ui-focus-background);border-bottom:1px solid var(--border-ui)}
-.fam-back{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:29px;padding:0 12px;border-radius:25px;background:var(--bg-muted);font-size:12px;color:var(--fg)}
-.fam-title{display:flex;align-items:center;gap:12px}
 
 /* pagination (Figma "Pagination"): Previous / Next at the bottom of every page; phones show Next only */
 .pager{padding-top:40px}
@@ -1500,7 +1497,12 @@ a.callout-link:hover::after{border-color:var(--border)}
 .pg{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:20px;padding:50px;color:var(--fg);text-decoration:none}
 .pg.next{background:var(--ui-focus-background)}
 .pg.prev + .pg.next{border-left:1px solid var(--border)}
-.pg:hover .pg-n{text-decoration:underline;text-underline-offset:3px}
+/* hover / keyboard focus: title turns UI/primary-id and the arrow nudges 5px in its direction (no underline) */
+.pg-n,.pg-arrow{transition:color .15s ease,transform .2s ease}
+.pg:hover .pg-n,.pg:focus-visible .pg-n{color:var(--primary-id)}
+.pg.prev:hover .pg-arrow,.pg.prev:focus-visible .pg-arrow{transform:translateX(-5px)}
+.pg.next:hover .pg-arrow,.pg.next:focus-visible .pg-arrow{transform:translateX(5px)}
+@media (prefers-reduced-motion:reduce){.pg-n,.pg-arrow{transition:none}}
 .pg-arrow{flex:none;width:49px;font-size:25px;text-align:center;color:var(--fg-muted)}
 .pg-ic{flex:none;width:57px;height:57px;border-radius:50%;display:grid;place-items:center;font-size:24px}
 .pg-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;padding-right:20px}
@@ -3616,11 +3618,11 @@ a.callout-link:hover::after{border-color:var(--border)}
 
 
   /* ---------------- family menu (Bird Guide "Jump to Family"), opened from the family name in any breadcrumb ----------------
-     Step 1 lists every family (A–Z, silhouette, scientific name, species count) with the current family highlighted.
-     Step 2 lists that family's species, most popular first; choosing one switches this page to it. */
+     Every family (A–Z, silhouette, scientific name, species count), the current family highlighted.
+     Each row links to that family's section on the Bird Guide (#fam-<family-slug>). */
   const FAMCFG = (() => { try { return JSON.parse($('#famcfg').textContent); } catch (e) { return {FAM: {}, S: {}}; } })();
   const famPop = $('#famPop'), famList = $('#famList');
-  let famBtn = null, famView = null;
+  let famBtn = null;
   const famOf = sp => clean(Array.isArray(sp.bird_family) ? sp.bird_family[0] : sp.bird_family);
   function famSil(name) {
     const c = FAMCFG.FAM[name], d = c && FAMCFG.S[c[1]];
@@ -3632,29 +3634,16 @@ a.callout-link:hover::after{border-color:var(--border)}
     return [...by.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([name, list]) => ({name, sci: (FAMCFG.FAM[name] || [])[0] || '', list: list.sort((a, b) => b.pop - a.pop || a.title.localeCompare(b.title))}));
   }
   function renderFamilies() {
-    famView = 'families';
     const cur = current ? famOf(current) : '';
     let html = '', letter = '';
     for (const f of families()) {
       const L = f.name.charAt(0).toUpperCase();
       if (L !== letter) { letter = L; html += '<div class="letter" role="presentation"><span>' + esc(L) + '</span></div>'; }
-      html += '<button type="button" class="fam" data-fam="' + esc(f.name) + '" aria-current="' + (f.name === cur ? 'true' : 'false') + '"><span class="sil">' + famSil(f.name) + '</span>' +
-        '<span class="name"><b>' + esc(f.name) + '</b>' + (f.sci ? '<i>' + esc(f.sci) + '</i>' : '') + '</span><span class="num" aria-label="' + f.list.length + ' species">' + f.list.length + '</span><i class="fa-solid fa-chevron-right go" aria-hidden="true"></i></button>';
+      html += '<a class="fam" href="' + esc(BIRD_GUIDE + '#fam-' + slugify(f.name)) + '" data-fam="' + esc(f.name) + '"' + (f.name === cur ? ' aria-current="true"' : '') + '><span class="sil">' + famSil(f.name) + '</span>' +
+        '<span class="name"><b>' + esc(f.name) + '</b>' + (f.sci ? '<i>' + esc(f.sci) + '</i>' : '') + '</span><span class="num" aria-label="' + f.list.length + ' species">' + f.list.length + '</span><i class="fa-solid fa-arrow-right go" aria-hidden="true"></i></a>';
     }
     famList.innerHTML = html;
     famPop.setAttribute('aria-label', 'Bird families');
-  }
-  function renderFamily(name) {
-    famView = name;
-    const f = families().find(x => x.name === name); if (!f) return;
-    famList.innerHTML = '<div class="fam-head"><button type="button" class="fam-back"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i>All families</button>' +
-      '<div class="fam-title"><span class="sil">' + famSil(name) + '</span><span><b>' + esc(name) + '</b>' + (f.sci ? '<i>' + esc(f.sci) + '</i>' : '') + '</span></div></div>' +
-      f.list.map(e => { const th = mediaOf(e.sp).thumb;
-        return '<button type="button" class="fam-sp" data-bird="' + esc(e.sp._slug) + '" aria-current="' + (e.sp === current ? 'true' : 'false') + '">' + (th ? '<img src="' + esc(th) + '" alt="" loading="lazy">' : '<span class="noimg"></span>') +
-          '<span class="name"><b>' + esc(e.title) + '</b>' + (e.sci ? '<i>' + esc(e.sci) + '</i>' : '') + '</span></button>'; }).join('');
-    famPop.setAttribute('aria-label', name + ' species');
-    famList.scrollTop = 0;
-    const f0 = $('.fam-sp[aria-current="true"]', famList) || $('.fam-back', famList); f0.focus({preventScroll: true}); f0.scrollIntoView({block: 'nearest'});
   }
   function placeFam() {
     if (famPop.hidden || !famBtn) return;
@@ -3681,17 +3670,11 @@ a.callout-link:hover::after{border-color:var(--border)}
     if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); if (!famPop.hidden && famBtn === a) closeFam(true); else openFam(a); return; }
     if (!famPop.hidden && !e.composedPath().includes(famPop)) closeFam(false);   /* path, not contains(): the clicked row may already be re-rendered */
   });
-  famList.addEventListener('click', e => {
-    const fam = e.target.closest('.fam'), back = e.target.closest('.fam-back'), sp = e.target.closest('.fam-sp');
-    if (fam) { renderFamily(fam.dataset.fam); return; }
-    if (back) { const was = famView; renderFamilies(); const t = $('.fam[data-fam="' + CSS.escape(was) + '"]', famList); if (t) { famList.scrollTop = Math.max(0, t.offsetTop - 29); t.focus({preventScroll: true}); } return; }
-    if (sp) { const bird = bySlug.get(sp.dataset.bird); closeFam(false); if (bird && bird !== current) selectSpecies(bird, true); }
-  });
   famPop.addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeFam(true); return; }
     if (e.key === 'Tab') { closeFam(false); return; }
     if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
-    const opts = $$('button', famList), i = opts.indexOf(document.activeElement);
+    const opts = $$('a.fam', famList), i = opts.indexOf(document.activeElement);
     const k = e.key === 'ArrowDown' ? Math.min(opts.length - 1, i + 1) : e.key === 'ArrowUp' ? Math.max(0, i - 1) : e.key === 'Home' ? 0 : opts.length - 1;
     e.preventDefault(); opts[k].focus(); opts[k].scrollIntoView({block: 'nearest'});
   });
