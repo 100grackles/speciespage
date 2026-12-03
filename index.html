@@ -1549,7 +1549,8 @@ a.callout-link:hover::after{border-color:var(--border)}
    or a one-line callout still starts and ends level with its neighbors. Browsers without subgrid keep the flex layout. */
 @supports (grid-template-rows:subgrid){
   #cmpBack .band.cmp-desc{display:grid;grid-template-columns:200px repeat(var(--n,2),450px);grid-template-rows:auto auto auto;column-gap:25px;row-gap:16px;align-items:stretch}
-  #cmpBack .band.cmp-desc > .lab{grid-row:1 / span 3;align-self:start}
+  /* the pinned label spans all three rows, so it covers everything scrolling under it (not just its own text) */
+  #cmpBack .band.cmp-desc > .lab{grid-row:1 / span 3;align-self:stretch}
   #cmpBack .band.cmp-desc > .col{grid-row:1 / span 3;display:grid;grid-template-rows:subgrid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
   #cmpBack .band.cmp-desc > .col > .desc{grid-column:1 / -1;margin:0;align-self:start}
   #cmpBack .band.cmp-desc .cmp-traits{display:contents}
@@ -1585,6 +1586,38 @@ a.callout-link:hover::after{border-color:var(--border)}
 .fam .name b{color:var(--fg)}
 .fam .name i{font-family:inherit;font-style:italic;font-size:14px;line-height:16px;color:var(--fg)}
 .fam .num{color:var(--fg)}
+/* Compare: the pinned label column sits above everything in its band (callout borders, chips, map outlines included) */
+#cmpBack .band .lab{z-index:8}
+/* …and the pinned species-name row stays above every band's label column as content scrolls under it */
+#cmpBack .band.cmp-names{z-index:10}
+
+/* ===================== Sound Tips and Resources (Figma "Spectogram tips") ===================== */
+.snd-tips summary .ic{font-size:20px}
+.acc .panel.snd-tip-body{display:flex;flex-direction:column;gap:24px;padding:0 0 24px;font-family:var(--font-serif);font-size:19px;line-height:34px;letter-spacing:.01em;color:var(--fg)}
+.acc .panel.snd-tip-body p{margin:0}
+.acc .panel.snd-tip-body a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* Figma's 131px (110px on phones) includes the 1px border — for these examples and the recordings alike */
+.snd-card{box-sizing:border-box}
+.snd-example .snd-label{top:15px;left:16px}
+.snd-example .snd-label,.snd-example .snd-time{font-family:var(--font-sans);letter-spacing:normal}   /* not the paragraph serif around them */
+.snd-example .snd-time{top:15px}
+@media (max-width:1023px){
+    .acc .panel.snd-tip-body{gap:20px;font-size:16px;line-height:26px}
+}
+
+/* family breadcrumb: the chevron points up while the family menu is open */
+.eyebrow [data-bind="family"] i{transition:transform .2s ease}
+.eyebrow [data-bind="family"][aria-expanded="true"] i{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.eyebrow [data-bind="family"] i{transition:none}}
+
+/* mobile navigation (iOS Safari): sit like a native nav, 10px above the bottom of the visible page (the top of Safari's
+   address bar, or the home-indicator inset when the bar is hidden). The fade to the page color starts at the bar's bottom
+   edge and continues below it, so it lies behind Safari's translucent address bar instead of forming a band above it. */
+@media (max-width:1023px){
+  .bottombar{height:auto;align-items:flex-end;padding:0 15px calc(10px + env(safe-area-inset-bottom,0px));background:none;overflow:visible}
+  .bottombar::before{content:"";position:absolute;left:0;right:0;top:100%;height:200px;pointer-events:none;
+    background:linear-gradient(to bottom,var(--bg-transparent) 0,var(--bg) 48px,var(--bg) 100%)}
+}
 </style>
 <noscript><style>.is-loading [data-view].on{display:block!important}.api-status.loading{display:none!important}</style></noscript>
 <!-- Swiper (cards effect for Compare on phones), pinned -->
@@ -2115,9 +2148,19 @@ a.callout-link:hover::after{border-color:var(--border)}
         <!-- Call Type comes from the API (id_voices); Call Pattern is the Figma placeholder -->
         <div class="snd-traits" id="sndTraits" role="group" aria-label="Song and call types"></div>
       </div>
+      <!-- How to Read Spectrograms (Figma "Spectogram tips"), right under the intro; the example spectrograms are drawn placeholders -->
       <div class="acc snd-tips">
-        <details><summary><span class="ic c-azure"><i class="fa-solid fa-waveform-lines"></i></span>Tips for Reading Spectrograms<i class="fa-regular fa-chevron-down chev"></i></summary>
-          <div class="panel">A spectrogram draws sound as a picture. Time runs from left to right, pitch rises from bottom to top, and darker marks are louder. Short vertical marks are quick notes or clicks, and long horizontal bands are steady whistles.</div></details>
+          <details><summary><span class="ic c-azure"><i class="fa-solid fa-waveform"></i></span>How to Read Spectrograms<i class="fa-regular fa-chevron-down chev"></i></summary>
+          <div class="panel snd-tip-body">
+            <p>Spectrograms display pitch and volume across time. Darker means louder, higher up is higher pitch, and likewise with lower.</p>
+            <p>Here’s an example of a call that rises in both pitch and volume. Try to imagine what it might sound like before clicking play!</p>
+            <div class="snd-card snd-example" data-spec="rise" role="img" aria-label="Placeholder spectrogram: a call rising in pitch and volume"><canvas class="snd-spec" aria-hidden="true"></canvas><span class="snd-label">Example TBD</span><span class="snd-time">00:03</span></div>
+            <p>Here’s an example of a call that both rises and falls.</p>
+            <div class="snd-card snd-example" data-spec="risefall" role="img" aria-label="Placeholder spectrogram: a call that rises and falls"><canvas class="snd-spec" aria-hidden="true"></canvas><span class="snd-label">Example TBD</span><span class="snd-time">00:02</span></div>
+            <p>Finally, here’s a noisy call. It doesn’t have much of a melody so the notes aren’t well defined. Even without sharp notes- you may be able to anticipate what it will sound like in regards to timing and volume. This is what makes spectrograms so useful!</p>
+            <div class="snd-card snd-example" data-spec="noisy" role="img" aria-label="Placeholder spectrogram: a noisy, harsh call"><canvas class="snd-spec" aria-hidden="true"></canvas><span class="snd-label">Example TBD</span><span class="snd-time">00:04</span></div>
+          </div>
+          </details>
       </div>
       <!-- recordings, grouped into songs, calls and other sounds; spectrograms are drawn placeholders -->
       <div class="snd-groups" id="sndGroups"></div>
@@ -3140,9 +3183,47 @@ a.callout-link:hover::after{border-color:var(--border)}
       x += 10 + rnd() * 28;
     }
   }
+  /* Sound Tips examples: placeholder spectrograms shaped like the text describes. rise = notes climbing in pitch and getting
+     darker (louder); risefall = one whistled arc; noisy = broadband bursts with no clear notes. Light speckle behind each. */
+  function drawTipSpec(cv, kind) {
+    const w = cv.clientWidth, ht = cv.clientHeight;
+    if (!w || cv.dataset.w === String(w)) return;
+    cv.dataset.w = String(w);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(ht * dpr);
+    const g = cv.getContext('2d'); if (!g) return;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    let sd = {rise: 11, risefall: 23, noisy: 37}[kind] || 5;
+    const rnd = () => (sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0) / 4294967296;
+    for (let i = 0, n = w * ht / 10; i < n; i++) { g.fillStyle = `rgba(0,0,0,${.015 + rnd() * .05})`; g.fillRect(rnd() * w, ht * .2 + rnd() * ht * .8, 1, 1); }
+    const stroke = (pts, a, lw) => { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.strokeStyle = `rgba(0,0,0,${a})`; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); };
+    const note = (pts, a) => { stroke(pts, a * .25, 9); stroke(pts, a * .6, 4.5); stroke(pts, a, 2); stroke(pts.map(([x, y]) => [x, y - ht * .18]), a * .22, 2); };   /* glow, body, core, faint harmonic */
+    if (kind === 'rise') {
+      for (let i = 0; i < 7; i++) {
+        const t = i / 6, x = w * (.2 + t * .62), y = ht * (.86 - t * .5), len = w * (.035 + rnd() * .015);
+        note([[x, y + 6], [x + len * .5, y], [x + len, y - 5]], .25 + t * .6);
+      }
+    } else if (kind === 'risefall') {
+      const pts = []; for (let i = 0; i <= 60; i++) { const t = i / 60; pts.push([w * (.2 + t * .62), ht * (.84 - Math.sin(t * Math.PI) * .55)]); }
+      note(pts, .7);
+    } else {
+      for (let b = 0; b < 5; b++) {
+        const x0 = w * (.2 + b * .13), bw = w * (.05 + rnd() * .03), a = .35 + rnd() * .3;
+        for (let i = 0; i < bw * 3; i++) {
+          const x = x0 + rnd() * bw, top = ht * (.3 + rnd() * .15), bot = ht * (.85 + rnd() * .1);
+          const gr = g.createLinearGradient(0, top, 0, bot);
+          gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.35, `rgba(0,0,0,${a * (.3 + rnd() * .4)})`); gr.addColorStop(1, `rgba(0,0,0,${a * (.4 + rnd() * .5)})`);
+          g.fillStyle = gr; g.fillRect(x, top, 1 + rnd() * 1.5, bot - top);
+        }
+      }
+    }
+  }
+  const drawTips = () => $$('.snd-example').forEach(c => drawTipSpec($('canvas', c), c.dataset.spec));
+  $$('.snd-tips details').forEach(d => d.addEventListener('toggle', () => { if (d.open) requestAnimationFrame(drawTips); }));
   /* when the Sound view shows: draw the spectrograms at their size and read each recording's length */
   function showSoundView() {
     $$('.snd-card', sndGroups).forEach(c => drawSpec($('canvas', c), +c.dataset.seed));
+    drawTips();
     shownSounds.forEach(s => {
       if (!s.url || DUR.has(s.url)) return;
       DUR.set(s.url, 0);
