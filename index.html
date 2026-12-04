@@ -1707,6 +1707,53 @@ a.callout-link:hover::after{border-color:var(--border)}
     bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:0;background:none}
 }
 
+/* ===================== Overview: Similar Species (Figma "Overview" + "Overview Mobile") ===================== */
+.sim-list-section{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t b" "l l";align-items:center;column-gap:16px;row-gap:24px;padding:20px 0 80px}
+.sim-list-section .h5{grid-area:t;margin:0}
+.sim-list-section .sim-showall{grid-area:b}
+.sim-list-section .sim-showall[hidden]{display:none}
+.sim-list{grid-area:l;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 16px;margin:0;padding:0;list-style:none}
+.sim-row{display:flex;align-items:center;gap:10px;min-width:0;min-height:100px;box-sizing:border-box;padding:9px;overflow:hidden;background:var(--ui-focus-background);border:1px solid var(--border-ui);border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.sim-row[hidden]{display:none}
+.sim-row-link{flex:1;min-width:0;display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;border-radius:8px}
+.sim-row-img{flex:none;width:80px;height:80px;border-radius:8px;overflow:hidden;background:var(--bg-muted)}
+.sim-row-img img{display:block;width:100%;height:100%;object-fit:cover}
+.sim-row-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding-left:5px}
+.sim-row-t b{font-weight:var(--w-med);font-size:17px;line-height:24px;letter-spacing:.51px;color:var(--fg)}
+.sim-row-t i{font-family:var(--font-serif);font-style:italic;font-size:14px;line-height:18px;letter-spacing:.42px;color:var(--fg-accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sim-snd{position:relative;flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:33px;font-size:15px;color:var(--fg-accent)}
+.sim-snd::after{content:"";position:absolute;inset:-8px}   /* bigger tap target, same look */
+.sim-snd:hover{background:var(--bg-muted)}
+.sim-snd[aria-pressed="true"]{color:var(--primary-id)}
+.sim-snd i{--fa-style:900;font-weight:900}   /* solid volume / pause icon (the class alone isn't enough with audubon.org's Font Awesome setup, as with the Listen button) */
+@media (max-width:1023px){
+  /* Figma Overview Mobile: 16px from the last card to Show All (8px list padding + 8px gap); 58px from the button to the location card */
+  .sim-list-section{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "l" "b";justify-items:start;row-gap:8px;padding:20px 0 28px}
+  .sim-list{grid-template-columns:minmax(0,1fr);gap:12px;width:100%;padding:8px 0}
+}
+/* Similar Species list cards: the Bird Guide's compact card ("bars" view) styling and hover.
+   1px inside stroke (UI/subtle-border-ui → UI/subtle-border-accent on hover) + Nice Drop Shadow; the whole card is the link
+   (the sound button sits above it); focus ring around the card; grey behind the photo, family silhouette when there's none;
+   names wrap, scientific names stay on one line; sound: no fill, muted circle on hover and while playing. */
+.sim-row{position:relative;justify-content:space-between;gap:0;padding:10px;border:0;min-height:0;
+  box-shadow:inset 0 0 0 1px var(--ui-subtle-border-ui),0 4px 14px rgba(0,0,0,.05);overflow:clip}
+.sim-row:hover{box-shadow:inset 0 0 0 1px var(--ui-subtle-border-accent),0 4px 14px rgba(0,0,0,.05)}
+.sim-row-link{flex:1 0 0;min-width:1px;border-radius:0}
+.sim-row-link::after{content:"";position:absolute;inset:0;border-radius:16px}
+.sim-row-link:focus-visible{outline:none}
+.sim-row:has(.sim-row-link:focus-visible){outline:2px solid var(--ui-primary-id);outline-offset:2px}
+.sim-row-img{position:relative;background:#ccc}
+.sim-row-img .ph{position:absolute;inset:0;display:none;place-items:center;color:var(--ui-foreground-muted);background:var(--ui-background-accent)}
+.sim-row-img .ph svg{width:70%;fill:currentColor}
+.sim-row.noimg .sim-row-img .ph{display:grid}
+.sim-row-t{flex:1 0 0;min-width:1px;align-items:flex-start}
+.sim-row-t b{display:block;width:100%;overflow-wrap:break-word;word-break:break-word}
+.sim-row-t i{display:block;max-width:100%}
+.sim-snd{z-index:1;background:transparent;color:var(--ui-foreground-accent)}
+.sim-snd i{font-size:15px;--fa-style:900;font-weight:900}   /* solid volume / pause (Font Awesome Pro reads --fa-style) */
+.sim-snd:hover{background:var(--ui-background-muted);color:var(--ui-foreground-accent)}
+.sim-snd[aria-pressed="true"]{background:var(--ui-background-muted);color:var(--ui-foreground)}
+
 </style>
 <noscript><style>.is-loading [data-view].on{display:block!important}.api-status.loading{display:none!important}</style></noscript>
 <!-- Swiper (cards effect for Compare on phones), pinned -->
@@ -1867,6 +1914,18 @@ a.callout-link:hover::after{border-color:var(--border)}
         </div>
       </div>
 
+      <!-- Similar Species (Figma "Overview" / "Overview Mobile"): right after At a Glance; compact rows, 3 shown, "Show All N" -->
+      <section class="sim-list-section" aria-labelledby="simTitle" id="simSection">
+        <h2 class="h5" id="simTitle">Similar Species</h2>
+        <button class="btn btn-outline sim-showall" type="button" id="simShowAll" aria-expanded="false" aria-controls="simList">Show All 4</button>
+        <ul class="sim-list" id="simList">
+          <li class="sim-row"><a class="sim-row-link" href="#"><span class="sim-row-img"><img src="assets/similar-1.png" alt="" loading="lazy"></span><span class="sim-row-t"><b>Great Horned Owl</b><i>Bubo virginianus</i></span></a></li>
+          <li class="sim-row"><a class="sim-row-link" href="#"><span class="sim-row-img"><img src="assets/similar-2.png" alt="" loading="lazy"></span><span class="sim-row-t"><b>House Finch</b><i>Haemorhous mexicanus</i></span></a></li>
+          <li class="sim-row"><a class="sim-row-link" href="#"><span class="sim-row-img"><img src="assets/similar-3.png" alt="" loading="lazy"></span><span class="sim-row-t"><b>American Crow</b><i>Corvus brachyrhynchos</i></span></a></li>
+          <li class="sim-row"><a class="sim-row-link" href="#"><span class="sim-row-img"><img src="assets/similar-4.png" alt="" loading="lazy"></span><span class="sim-row-t"><b>Gray Catbird</b><i>Dumetella carolinensis</i></span></a></li>
+        </ul>
+      </section>
+
       <section class="location" id="location" aria-labelledby="locTitle">
         <div class="loc-text">
           <div class="loc-top">
@@ -1922,19 +1981,6 @@ a.callout-link:hover::after{border-color:var(--border)}
         <p class="ep-legal"><span>This site is protected by reCAPTCHA and the Google <a href="https://policies.google.com/privacy">Privacy Policy</a> and <a href="https://policies.google.com/terms">Terms of Service</a> apply. By submitting my mobile number I agree to receive text messages from Audubon at 42248 about how I can help birds, including donation requests. Message frequency varies. Message and data rates may apply. Text HELP for more information. Text STOP to stop receiving messages. Read our <a href="https://www.audubon.org/privacy-policy">Privacy Policy</a> and <a href="https://www.audubon.org/terms-use">Terms of Use</a>.</span></p>
       </section>
 
-      <section class="sim-section" aria-labelledby="simTitle" id="simSection">
-        <div class="sec-head"><h2 class="h5" id="simTitle">Similar Species</h2><a class="btn btn-outline" href="#" data-compare-all>Compare All</a></div>
-        <div class="sim-wrap">
-          <div class="hscroll" id="simScroll">
-            <a class="bird-card" href="#"><img src="assets/similar-1.png" alt="" loading="lazy"><div class="top"><span class="btn btn-cream">Compare</span></div><div class="info"><b>Great Horned Owl</b><em>Bubo virginianus</em></div></a>
-            <a class="bird-card" href="#"><img src="assets/similar-2.png" alt="" loading="lazy"><div class="top"><span class="btn btn-cream">Compare</span></div><div class="info"><b>House Finch</b><em>Haemorhous mexicanus</em></div></a>
-            <a class="bird-card" href="#"><img src="assets/similar-3.png" alt="" loading="lazy"><div class="top"><span class="btn btn-cream">Compare</span></div><div class="info"><b>American Crow</b><em>Corvus brachyrhynchos</em></div></a>
-            <a class="bird-card" href="#"><img src="assets/similar-4.png" alt="" loading="lazy"><div class="top"><span class="sound-mini"><i class="fa-solid fa-volume"></i></span></div><div class="info"><b>Gray Catbird</b><em>Dumetella carolinensis</em></div></a>
-          </div>
-          <button class="scroll-next" type="button" id="simNext" aria-label="Scroll to more species"><svg class="i"><use href="#i-scroll"/></svg></button>
-        </div>
-        <a class="btn btn-outline sim-more" href="#" style="display:none" data-compare-all>Compare All</a>
-      </section>
 
       <section class="proj-section" aria-labelledby="projTitle">
         <div class="intro"><h2 class="h5" id="projTitle">Featured Projects</h2><p class="body2" id="projIntro">One of the most brilliantly colored songbirds in the east, flaming orange and black, sharing the heraldic colors of the coat of arms of 17th-century Lord Baltimore.</p></div>
@@ -2089,7 +2135,12 @@ a.callout-link:hover::after{border-color:var(--border)}
       <section class="id-sim" id="idSimSection" aria-labelledby="idSimTitle">
         <div class="sec-head"><h2 class="h5" id="idSimTitle">Similar Species</h2><a class="btn btn-outline" href="#" data-compare-all>Compare All</a></div>
         <div class="sim-wrap">
-          <div class="hscroll" id="idSimScroll"></div>
+          <div class="hscroll" id="idSimScroll">
+            <a class="bird-card" href="#"><img src="assets/similar-1.png" alt="" loading="lazy"><div class="top"><span class="btn btn-cream">Compare</span></div><div class="info"><b>Great Horned Owl</b><em>Bubo virginianus</em></div></a>
+            <a class="bird-card" href="#"><img src="assets/similar-2.png" alt="" loading="lazy"><div class="top"><span class="btn btn-cream">Compare</span></div><div class="info"><b>House Finch</b><em>Haemorhous mexicanus</em></div></a>
+            <a class="bird-card" href="#"><img src="assets/similar-3.png" alt="" loading="lazy"><div class="top"><span class="btn btn-cream">Compare</span></div><div class="info"><b>American Crow</b><em>Corvus brachyrhynchos</em></div></a>
+            <a class="bird-card" href="#"><img src="assets/similar-4.png" alt="" loading="lazy"><div class="top"><span class="sound-mini"><i class="fa-solid fa-volume"></i></span></div><div class="info"><b>Gray Catbird</b><em>Dumetella carolinensis</em></div></a>
+          </div>
           <button class="scroll-next" type="button" id="idSimNext" aria-label="Scroll to more species"><svg class="i"><use href="#i-scroll"/></svg></button>
         </div>
         <a class="btn btn-outline sim-more" href="#" style="display:none" data-compare-all>Compare All</a>
@@ -2631,7 +2682,7 @@ a.callout-link:hover::after{border-color:var(--border)}
   const LOCATION_CALLOUT = $('#infoboxes .callout.id').cloneNode(true);   /* Figma placeholder location chip */
   const heroImg = $('#heroImg'), heroCap = $('#heroCap');
   const mosaic = $('#mosaic'), tabsEl = $('#galTabs');
-  const sim = $('#simScroll'), simNext = $('#simNext');
+  const sim = $('#simList'), simNext = $('#simNext');   /* Overview similar species list (no scroll arrow any more) */
   const dlg = $('#viewer'), vid = $('#viewerVid'), vImg = $('#viewerImg'), vCap = $('#viewerCap');
 
   function render(sp) {
@@ -2720,8 +2771,9 @@ a.callout-link:hover::after{border-color:var(--border)}
     /* similar species: each card opens that species */
     const sims = (Array.isArray(sp.bird_similar) ? sp.bird_similar : []).map(id => byId.get(String(id)))
       .filter((s, k, a) => s && s !== sp && a.indexOf(s) === k);
-    fill(sim, sims.map(s => simCard(s)));
-    sim.scrollLeft = 0;
+    simStop();
+    fill(sim, sims.map(s => simRow(s)));
+    setSimShowAll(false);
     $('#simSection').hidden = !sims.length;
 
     /* conservation, sound, explore */
@@ -2758,6 +2810,34 @@ a.callout-link:hover::after{border-color:var(--border)}
     epStatus.hidden = true;
     requestAnimationFrame(updateSimNext);
   }
+
+  /* Overview similar species (Figma "Bird List"): photo, name, scientific name, and a sound button for that bird */
+  function simRow(s) {
+    const m = mediaOf(s), p = m.photos[0], nm = clean(s.title), sc = clean(s.bird_sci_name), snd = m.sounds[0];
+    const ph = h('span', {class: 'ph', 'aria-hidden': 'true'}); ph.innerHTML = famSil(famOf(s));
+    return h('li', {class: p ? 'sim-row' : 'sim-row noimg'},
+      h('a', {class: 'sim-row-link', href: `?bird=${encodeURIComponent(s._slug)}`, 'data-bird': s._slug},
+        h('span', {class: 'sim-row-img'}, p && h('img', {src: sized(p.url, 160), alt: '', loading: 'lazy', decoding: 'async'}), ph),
+        h('span', {class: 'sim-row-t'}, h('b', {text: nm}), sc && h('i', {text: sc}))),
+      snd && snd.url && h('button', {class: 'sim-snd', type: 'button', 'data-snd': snd.url, 'aria-pressed': 'false', 'aria-label': `Play a ${nm} recording`}, h('i', {class: 'fa-solid fa-volume', 'aria-hidden': 'true'})));
+  }
+  /* three rows first; "Show All N" reveals the rest (and becomes "Show Fewer") */
+  const SIM_FIRST = 3;
+  function setSimShowAll(open) {
+    const btn = $('#simShowAll'), rows = $$('.sim-row', $('#simList')), n = rows.length;
+    rows.forEach((r, k) => { r.hidden = !open && k >= SIM_FIRST; });
+    btn.hidden = n <= SIM_FIRST;
+    btn.setAttribute('aria-expanded', String(!!open));
+    btn.textContent = open ? 'Show Fewer' : `Show All ${n}`;
+  }
+  /* one similar-species recording at a time */
+  const simAudio = new Audio();
+  let simPlaying = null;
+  function simStop() {
+    simAudio.pause();
+    if (simPlaying) { simPlaying.setAttribute('aria-pressed', 'false'); simPlaying.firstChild.className = 'fa-solid fa-volume'; simPlaying = null; }
+  }
+  simAudio.addEventListener('ended', simStop);
 
   function simCard(s, view) {
     const p = mediaOf(s).photos[0], nm = clean(s.title), sc = clean(s.bird_sci_name);
@@ -3096,12 +3176,12 @@ a.callout-link:hover::after{border-color:var(--border)}
   });
 
   /* ---------------- similar species ---------------- */
-  simNext.onclick = () => sim.scrollBy({left: 359, behavior: 'smooth'});
+  if (simNext) simNext.onclick = () => sim.scrollBy({left: 359, behavior: 'smooth'});
   const centerRow = $('#centerScroll'), centerNext = $('#centerNext');
   centerNext.onclick = () => centerRow.scrollBy({left: 251, behavior: 'smooth'});
   function updateSimNext() {
     updateBleed();
-    simNext.hidden = sim.scrollWidth - sim.clientWidth < 8;
+    if (simNext) simNext.hidden = sim.scrollWidth - sim.clientWidth < 8;
     centerNext.hidden = centerRow.scrollWidth - centerRow.clientWidth < 8;
     idSimNext.hidden = idSim.scrollWidth - idSim.clientWidth < 8;
   }
@@ -3111,7 +3191,7 @@ a.callout-link:hover::after{border-color:var(--border)}
     const desktop = matchMedia('(min-width:1024px)').matches, vw = document.documentElement.clientWidth;
     /* on the left, stop at the sidebar's left edge (the page is centered on wide screens), so the sidebar always covers the overflow */
     const shellLeft = Math.max(0, document.querySelector('.shell').getBoundingClientRect().left);
-    [sim, centerRow, idSim].forEach(row => {
+    [centerRow, idSim].forEach(row => {
       if (!desktop || !row.offsetParent) { row.style.removeProperty('--bleed-l'); row.style.removeProperty('--bleed-r'); return; }
       const r = row.parentElement.getBoundingClientRect();
       /* round down so a row can never come out wider than the page */
@@ -3125,6 +3205,23 @@ a.callout-link:hover::after{border-color:var(--border)}
     let lastW = document.documentElement.clientWidth;
     new ResizeObserver(() => { const w = document.documentElement.clientWidth; if (w !== lastW) { lastW = w; updateSimNext(); } }).observe(document.documentElement);
   }
+  $('#simShowAll').addEventListener('click', () => {
+    const open = $('#simShowAll').getAttribute('aria-expanded') !== 'true';
+    setSimShowAll(open);
+    if (open) { const r = $$('.sim-row', sim)[SIM_FIRST], a = r && $('a', r); if (a) a.focus(); }
+  });
+  setSimShowAll(false);
+  sim.addEventListener('click', e => {
+    const b = e.target.closest('.sim-snd');
+    if (!b) return;
+    e.preventDefault();
+    if (simPlaying === b) { simStop(); return; }
+    simStop();
+    if (typeof audio !== 'undefined' && audio.pause) audio.pause();
+    simAudio.src = b.dataset.snd;
+    simAudio.play().catch(simStop);
+    simPlaying = b; b.setAttribute('aria-pressed', 'true'); b.firstChild.className = 'fa-solid fa-pause';
+  });
   sim.addEventListener('click', e => {
     const a = e.target.closest('a[data-bird]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -4054,7 +4151,6 @@ a.callout-link:hover::after{border-color:var(--border)}
     renderId({name: 'Baltimore Oriole', slug: DEFAULT_BIRD, desc: '',
       photos: saved.slice().sort((a, b) => b.url.includes('_hero/') - a.url.includes('_hero/')),
       t: {size: ['sparrow', 'robin'], color: ['black', 'orange', 'yellow', 'white', 'green'], wing: ['rounded'], tail: ['rounded', 'square']}});
-    fill(idSim, $$('#simScroll > *').map(n => n.cloneNode(true)));
     /* Conservation / Sound / Explore: the saved oriole tags; the recordings are the Figma placeholders (no audio offline) */
     renderMore({name: 'Baltimore Oriole', slug: DEFAULT_BIRD, iucn: 'LC', pop: '9 Million', voices: ['Buzz', 'Chatter', 'Flute', 'Whistle'],
       sounds: [['Song', '00:45', 'song'], ['Clicks & calls', '00:45'], ['Ringing squeaks', '00:09'], ['Calls & clicks', '00:12'],
