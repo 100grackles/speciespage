@@ -1754,6 +1754,37 @@ a.callout-link:hover::after{border-color:var(--border)}
 .sim-snd:hover{background:var(--ui-background-muted);color:var(--ui-foreground-accent)}
 .sim-snd[aria-pressed="true"]{background:var(--ui-background-muted);color:var(--ui-foreground)}
 
+/* ===================== mobile nav (Figma "Mobile Nav": Initial / Minimized) ===================== */
+@media (max-width:1023px){
+  .bottombar .bb-pill{gap:0;padding:5px 6px;border:0;border-radius:59px;background:var(--ui-focus-background);
+    box-shadow:0 4px 35px rgba(61,27,27,.25);backdrop-filter:none;-webkit-backdrop-filter:none;
+    transition:padding .3s cubic-bezier(.2,.8,.2,1)}
+  /* items: 66×55 with label (Initial) → 40×40 circle (Minimized); 8.5px overlap → 6px gap */
+  .bottombar .bb-pill .bb-item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;
+    width:66px;height:55px;min-width:0;padding:0;border-radius:40px;color:var(--ui-foreground-muted);text-decoration:none;
+    transition:width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),margin .3s cubic-bezier(.2,.8,.2,1),background-color .2s}
+  .bottombar .bb-pill .bb-item + .bb-item{margin-left:-8.5px}
+  .bottombar .bb-ic{display:grid;place-items:center;width:30px;height:30px;margin-bottom:-2px;font-size:21px;line-height:1;transition:margin .3s}
+  .bottombar .bb-ic img{display:block;width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--bg-muted);outline:1px solid var(--border);outline-offset:-1px}
+  .bottombar .bb-lbl{display:block;max-height:17px;overflow:hidden;font-weight:var(--w-med);font-size:10px;line-height:12px;padding-top:3px;letter-spacing:.3px;
+    color:var(--ui-foreground-accent);white-space:nowrap;transition:opacity .2s,max-height .3s cubic-bezier(.2,.8,.2,1),padding .3s}
+  /* current page: the species tint (sidebar highlight) at 80%, accent label, solid icon. Off-nav pages highlight More */
+  .bottombar .bb-pill .bb-item[aria-current="page"],.bottombar .bb-pill .bb-more.is-current{background-color:color-mix(in srgb,var(--side-active) 80%,transparent)}
+  .bottombar .bb-item[aria-current="page"] .bb-lbl,.bottombar .bb-more.is-current .bb-lbl,
+  .bottombar .bb-item[aria-current="page"] .bb-ic,.bottombar .bb-more.is-current .bb-ic{color:var(--orange)}
+  .bottombar .bb-item[aria-current="page"] .bb-ic i,.bottombar .bb-more.is-current .bb-ic i{--fa-style:900;font-weight:900}
+  .bottombar .bb-item:focus-visible{outline:2px solid var(--ui-primary-id);outline-offset:-2px}
+  /* Minimized */
+  .bottombar.bb-min .bb-pill{padding:5px}
+  .bottombar.bb-min .bb-pill .bb-item{width:40px;height:40px}
+  .bottombar.bb-min .bb-pill .bb-item + .bb-item{margin-left:6px}
+  .bottombar.bb-min .bb-ic{margin-bottom:0}
+  .bottombar.bb-min .bb-lbl{opacity:0;max-height:0;padding-top:0}
+}
+@media (max-width:1023px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bottombar .bb-pill{box-shadow:0 4px 40px rgba(0,0,0,.7);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media (max-width:1023px){:root[data-theme="dark"] .bottombar .bb-pill{box-shadow:0 4px 40px rgba(0,0,0,.7);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media (max-width:1023px) and (prefers-reduced-motion:reduce){.bottombar .bb-pill,.bottombar .bb-pill .bb-item,.bottombar .bb-ic,.bottombar .bb-lbl{transition:none}}
+
 </style>
 <noscript><style>.is-loading [data-view].on{display:block!important}.api-status.loading{display:none!important}</style></noscript>
 <!-- Swiper (cards effect for Compare on phones), pinned -->
@@ -2388,12 +2419,13 @@ a.callout-link:hover::after{border-color:var(--border)}
 
     </div></main>
 
-    <nav class="bottombar" aria-label="Species shortcuts">
+    <nav class="bottombar" aria-label="Species pages">
       <div class="bb-pill">
-        <a class="bb-photo" href="#species" data-nav="species" aria-label="Overview"><img id="bbPhoto" src="https://media.audubon.org/nas_birdapi_hero/web_h_a1_4302_1_baltimore-oriole_shari_mccollough_kk-adult-male.jpg?width=80&amp;height=80&amp;auto=webp&amp;quality=80&amp;fit=crop" alt=""></a>
-        <button type="button" data-open-drawer aria-label="Species menu" aria-controls="sidebar" aria-expanded="false"><i class="fa-regular fa-list"></i></button>
-        <a href="#gallery" data-nav="gallery" aria-label="Gallery"><i class="fa-regular fa-camera"></i></a>
-        <a href="#sound" data-nav="sound" data-sound-item aria-label="Sounds"><i class="fa-regular fa-volume"></i></a>
+        <a class="bb-item bb-overview" href="#species" data-nav="species"><span class="bb-ic"><img id="bbPhoto" src="https://media.audubon.org/nas_birdapi_hero/web_h_a1_4302_1_baltimore-oriole_shari_mccollough_kk-adult-male.jpg?width=80&amp;height=80&amp;auto=webp&amp;quality=80&amp;fit=crop" alt=""></span><span class="bb-lbl">Overview</span></a>
+        <a class="bb-item" href="#identification" data-nav="identification"><span class="bb-ic"><i class="fa-regular fa-binoculars" aria-hidden="true"></i></span><span class="bb-lbl">ID</span></a>
+        <a class="bb-item" href="#gallery" data-nav="gallery"><span class="bb-ic"><i class="fa-regular fa-camera" aria-hidden="true"></i></span><span class="bb-lbl">Gallery</span></a>
+        <a class="bb-item" href="#sound" data-nav="sound" data-sound-item><span class="bb-ic"><i class="fa-regular fa-volume" aria-hidden="true"></i></span><span class="bb-lbl">Sounds</span></a>
+        <button class="bb-item bb-more" type="button" data-open-drawer aria-controls="sidebar" aria-expanded="false"><span class="bb-ic"><i class="fa-regular fa-list" aria-hidden="true"></i></span><span class="bb-lbl">More</span></button>
       </div>
     </nav>
   </div>
@@ -3489,12 +3521,27 @@ a.callout-link:hover::after{border-color:var(--border)}
     body.classList.toggle('view-gallery', view === 'gallery');
     body.classList.toggle('view-identification', view === 'identification');
     $$('[data-nav]').forEach(a => { if (a.dataset.nav === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    /* mobile nav: pages without their own item (Diet & Nesting, Conservation, Stories) highlight More */
+    const navMore = $('.bb-more'), inNav = $$('.bottombar [data-nav]').some(x => x.dataset.nav === view && getComputedStyle(x).display !== 'none');
+    if (navMore) { navMore.classList.toggle('is-current', !inNav); navMore.setAttribute('aria-label', inNav ? 'More pages' : `More pages (current page: ${(($('.side-link[data-nav="' + view + '"]') || {}).textContent || '').trim()})`); }
+    setNavMin(false);
     if (!hsh || hsh === 'species' || VIEWS.includes(hsh)) window.scrollTo(0, 0);
     else { const el = document.getElementById(hsh); if (el) el.scrollIntoView(); }
     if (view === 'identification') showFirstMark();
     if (view === 'sound') requestAnimationFrame(showSoundView);
     requestAnimationFrame(updateSimNext);
   }
+  /* mobile nav (Figma "Mobile Nav"): Initial at the top and when scrolling up; Minimized while scrolling down */
+  const bbBar = $('.bottombar');
+  let bbLastY = window.scrollY, bbMin = false;
+  function setNavMin(on) { if (on === bbMin) return; bbMin = on; bbBar.classList.toggle('bb-min', on); }
+  addEventListener('scroll', () => {
+    const y = Math.max(0, window.scrollY), dy = y - bbLastY;
+    if (y < 80) { setNavMin(false); bbLastY = y; return; }
+    if (Math.abs(dy) < 8) return;          /* ignore tiny jitters (and iOS bounce) */
+    setNavMin(dy > 0);
+    bbLastY = y;
+  }, {passive: true});
   /* view: open the species on that view (e.g. 'identification') instead of its summary */
   function selectSpecies(sp, push, view) {
     if (!sp) return;
