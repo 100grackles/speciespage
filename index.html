@@ -60,7 +60,6 @@
   --yellow:#feab01; --ink:#161b26;
   --az300:#a6cbed; --az400:#91afe8; --az500:#6b8de1; --az600:#4670d9;
 
-  
   /* ---- page aliases → Figma variables ---- */
   --bg:var(--ui-background); --bg-muted:var(--ui-background-muted); --bg-accent:var(--ui-background-accent); --surface:var(--ui-focus-background);
   --fg:var(--ui-foreground); --fg-accent:var(--ui-foreground-accent); --fg-muted:var(--ui-foreground-muted);
@@ -1833,6 +1832,23 @@ a.callout-link:hover::after{border-color:var(--border)}
   .qid-wing{order:5}
   .qid-tail{order:6}
 }
+/* phones: search state of the menu sheet (Figma "Mobile Nav Search"): full height, only the search field (and close) */
+@media (max-width:1023px){
+  .sheet-search .sidebar{top:0;max-height:none;height:100%}
+  .sheet-search .side-profile,.sheet-search .side-nav ul,.sheet-search .side-back{display:none}
+  .sheet-search .side-nav,.sheet-search .side-nav > div{gap:0}
+  /* the close button moves into the field, so the sheet's top padding drops to 10px and the field sits 20px from the top */
+  .sheet-search .sidebar{padding-top:10px}
+  .sheet-search .drawer-close{display:none}
+  .sheet-search .side-search{margin:9px 0 10px;height:52px;padding-top:0;padding-bottom:0;padding-right:9px;align-items:center}   /* 52px (border included), × centred */
+  .sheet-search .side-search-x{display:grid}
+}
+
+/* close button inside the search field (search state on phones only) */
+.side-search-x{display:none;place-items:center;flex:none;width:30px;height:30px;margin-left:auto;border-radius:40px;background:var(--ui-subtle-border-ui);color:var(--ui-foreground-muted);font-size:16px}
+.side-search-x:hover{background:var(--ui-subtle-border-accent)}
+.side-search-x:focus-visible{outline:2px solid var(--ui-primary-id);outline-offset:2px}
+
 </style>
 <noscript><style>.is-loading [data-view].on{display:block!important}.api-status.loading{display:none!important}</style></noscript>
 <!-- Swiper (cards effect for Compare on phones), pinned -->
@@ -1892,6 +1908,7 @@ a.callout-link:hover::after{border-color:var(--border)}
         <div class="side-search" role="search">
           <i class="fa-regular fa-magnifying-glass" aria-hidden="true"></i>
           <input id="searchInput" type="search" role="combobox" aria-label="Search species" aria-autocomplete="list" aria-expanded="false" aria-controls="searchList" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Search">
+          <button type="button" class="side-search-x" aria-label="Close menu"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
         </div>
         <ul>
           <li><a class="side-link" href="#species" data-nav="species"><i class="fa-regular fa-book"></i>Overview</a></li>
@@ -3601,7 +3618,7 @@ a.callout-link:hover::after{border-color:var(--border)}
   /* ---------------- species menu (drawer), opened from the bottom bar's list icon ---------------- */
   const sideEl = $('#sidebar');
   const drawerBtn = $('[data-open-drawer]');
-  const setDrawer = open => { if (typeof closeSearch === 'function' && !open) closeSearch(); body.classList.toggle('drawer-open', open); drawerBtn.setAttribute('aria-expanded', open); if (open && document.activeElement !== $('#searchInput')) $('.drawer-close').focus(); };
+  const setDrawer = open => { if (typeof closeSearch === 'function' && !open) { closeSearch(); if (typeof setSheetSearch === 'function') setSheetSearch(false, true); } body.classList.toggle('drawer-open', open); drawerBtn.setAttribute('aria-expanded', open); if (open && document.activeElement !== $('#searchInput')) $('.drawer-close').focus(); };
   drawerBtn.onclick = () => setDrawer(true);
   $$('[data-close-drawer]').forEach(el => el.onclick = () => { setDrawer(false); drawerBtn.focus(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setDrawer(false); });
@@ -3695,7 +3712,8 @@ a.callout-link:hover::after{border-color:var(--border)}
     pop.style.left = `${Math.max(margin, r.left)}px`;
     pop.style.width = `${Math.max(r.width, width)}px`;
     pop.style.top = `${r.bottom + gap}px`;
-    pop.style.maxHeight = `${Math.max(160, innerHeight - r.bottom - gap - margin)}px`;
+    const vv = window.visualViewport, bottom = vv ? vv.offsetTop + vv.height : innerHeight;   /* above the on-screen keyboard */
+    pop.style.maxHeight = `${Math.max(160, bottom - r.bottom - gap - margin)}px`;
   }
   function openSearch() {
     if (pop.hidden) { pop.hidden = false; input.setAttribute('aria-expanded', 'true'); }
@@ -3735,7 +3753,31 @@ a.callout-link:hover::after{border-color:var(--border)}
   list.addEventListener('mousemove', e => { const li = e.target.closest('li'); if (li) { const k = Array.from(list.children).indexOf(li); if (k !== active) setActive(k); } });
   list.addEventListener('click', e => { const li = e.target.closest('li'); const r = li && results[Array.from(list.children).indexOf(li)]; if (r) choose(r.e.sp); });
   document.addEventListener('pointerdown', e => { if (!pop.hidden && !pop.contains(e.target) && !field.contains(e.target)) closeSearch(); });
-  input.addEventListener('blur', () => { setTimeout(() => { if (document.activeElement !== input) closeSearch(); }, 0); });
+  input.addEventListener('blur', () => { setTimeout(() => { if (document.activeElement !== input) { closeSearch(); setSheetSearch(false); } }, 0); });
+  /* phones (Figma "Mobile Nav Search" 65476:28264): searching turns the menu sheet into a full-height search sheet.
+     The profile, links and Bird Guide link step aside, the field moves to the top, and the suggestions get the space
+     above the keyboard. The sheet's height animates both ways (measured, since "auto" can't be animated). */
+  const sheetMQ = matchMedia('(max-width:1023px)');
+  let sheetSearch = false;
+  function setSheetSearch(on, instant) {
+    if (on === sheetSearch || (on && !(sheetMQ.matches && body.classList.contains('drawer-open')))) return;
+    sheetSearch = on;
+    const sb = sideEl, from = sb.getBoundingClientRect().height;
+    body.classList.toggle('sheet-search', on);
+    sb.style.transition = ''; sb.style.height = '';
+    const to = sb.getBoundingClientRect().height;
+    if (instant || matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(to - from) < 2) { if (!pop.hidden) placePanel(); return; }
+    sb.style.height = `${from}px`; void sb.offsetHeight;
+    sb.style.transition = 'height .32s cubic-bezier(.2,.8,.2,1)'; sb.style.height = `${to}px`;
+    const t0 = performance.now();
+    (function follow() { if (!pop.hidden) placePanel(); if (performance.now() - t0 < 380) requestAnimationFrame(follow); })();   /* suggestions ride along */
+    setTimeout(() => { sb.style.transition = ''; sb.style.height = ''; if (!pop.hidden) placePanel(); }, 360);
+  }
+  input.addEventListener('focus', () => setSheetSearch(true));
+  const searchX = $('.side-search-x');
+  searchX.addEventListener('pointerdown', e => e.preventDefault());   /* keep focus (and the full-height sheet) until the tap lands */
+  searchX.addEventListener('click', () => { input.value = ''; setDrawer(false); drawerBtn.focus(); });
+  if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (!pop.hidden) placePanel(); });
   addEventListener('resize', () => { if (!pop.hidden) placePanel(); });
   sideEl.addEventListener('scroll', () => { if (!pop.hidden) placePanel(); }, {passive: true});
   /* "/" jumps to species search (opening the menu first on small screens) */
