@@ -1785,6 +1785,12 @@ a.callout-link:hover::after{border-color:var(--border)}
 @media (max-width:1023px){:root[data-theme="dark"] .bottombar .bb-pill{box-shadow:0 4px 40px rgba(0,0,0,.7);backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media (max-width:1023px) and (prefers-reduced-motion:reduce){.bottombar .bb-pill,.bottombar .bb-pill .bb-item,.bottombar .bb-ic,.bottombar .bb-lbl{transition:none}}
 
+/* iOS Safari: its page area already ends ~12–17pt above the floating address bar, so the nav only needs a 4px gap there
+   (elsewhere the page edge is the screen edge, so it keeps 10px). The home-indicator inset is still added when the bar is hidden. */
+@supports (-webkit-touch-callout:none){@media (max-width:1023px){
+  .bottombar{bottom:calc(4px + env(safe-area-inset-bottom,0px))}
+}}
+
 </style>
 <noscript><style>.is-loading [data-view].on{display:block!important}.api-status.loading{display:none!important}</style></noscript>
 <!-- Swiper (cards effect for Compare on phones), pinned -->
