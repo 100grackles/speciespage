@@ -593,7 +593,7 @@ button.side-link,button.ql{width:100%;text-align:left}
 }
 @media (max-width:1023px){
   .api-status{margin-top:8px}
-  .search-pop{top:calc(80px + env(safe-area-inset-top,0px));left:0;right:0;width:auto;z-index:45;padding:12px var(--pad) 16px;border-width:0 0 1px;border-radius:0 0 24px 24px}
+  .search-pop{top:calc(60px + env(safe-area-inset-top,0px));left:0;right:0;width:auto;z-index:45;padding:12px var(--pad) 16px;border-width:0 0 1px;border-radius:0 0 24px 24px}
   .search-list{max-height:calc(100vh - 290px);max-height:calc(100dvh - 290px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 }
 @media (prefers-reduced-motion:reduce){.spinner,.search-pop{animation:none}}
@@ -1400,7 +1400,7 @@ a.ex-row:hover h3{text-decoration:underline;text-underline-offset:3px}
 a.callout-link{color:inherit;text-decoration:none;cursor:pointer}
 a.callout-link:hover::after{border-color:var(--border)}
 .location{scroll-margin-top:24px}
-@media (max-width:1023px){.location{scroll-margin-top:96px}}
+@media (max-width:1023px){.location{scroll-margin-top:76px}}
 
 /* cream buttons (Compare on bird cards, Get the App on the promo) always sit on photos: keep the light-mode button in both modes */
 .btn-cream,.bird-card .btn-cream,.sim-compare{background:#fff9f0;color:#161b26}
@@ -1849,6 +1849,20 @@ a.callout-link:hover::after{border-color:var(--border)}
 .side-search-x:hover{background:var(--ui-subtle-border-accent)}
 .side-search-x:focus-visible{outline:2px solid var(--ui-primary-id);outline-offset:2px}
 
+/* the Audubon logo fills its 120×38 viewBox edge to edge; let its anti-aliased edges draw past the box instead of being clipped */
+.logo svg{overflow:visible}
+/* mobile header: a compact 60px bar with the logo, icons and Donate centred (no extra space on top), like audubon.org */
+@media (max-width:1023px){.mobilebar{height:60px;padding:0 20px}}
+/* mobile nav: labels fade instead of being clipped. Collapsing: the labels fade out first, then the items shrink.
+   Expanding: the items grow first, then the labels fade back in. */
+@media (max-width:1023px){
+  .bottombar .bb-lbl{transition:opacity .16s ease .24s,max-height .28s cubic-bezier(.2,.8,.2,1),padding .28s cubic-bezier(.2,.8,.2,1)}
+  .bottombar.bb-min .bb-lbl{transition:opacity .12s ease,max-height .28s cubic-bezier(.2,.8,.2,1) .12s,padding .28s cubic-bezier(.2,.8,.2,1) .12s}
+  .bottombar .bb-pill .bb-item{transition:width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),margin .3s cubic-bezier(.2,.8,.2,1),background-color .2s}
+  .bottombar.bb-min .bb-pill .bb-item{transition:width .3s cubic-bezier(.2,.8,.2,1) .12s,height .3s cubic-bezier(.2,.8,.2,1) .12s,margin .3s cubic-bezier(.2,.8,.2,1) .12s,background-color .2s}
+  .bottombar.bb-min .bb-pill{transition:padding .3s cubic-bezier(.2,.8,.2,1) .12s}
+}
+
 </style>
 <noscript><style>.is-loading [data-view].on{display:block!important}.api-status.loading{display:none!important}</style></noscript>
 <!-- Swiper (cards effect for Compare on phones), pinned -->
@@ -2052,7 +2066,7 @@ a.callout-link:hover::after{border-color:var(--border)}
         <div class="quicklinks">
           <a class="ql" href="#conservation"><span class="ic c-green"><i class="fa-solid fa-globe"></i></span><b>Conservation</b><p id="qlCons">Common but declining</p></a>
           <a class="ql" href="#gallery"><span class="ic c-azure"><i class="fa-solid fa-camera"></i></span><b>Photos</b><p id="qlPhotos">33 Photos &amp; 5 Videos</p></a>
-          <a class="ql" href="#identification"><span class="ic c-yellow"><i class="fa-solid fa-bird"></i></span><b>Identification</b><p id="qlId">5 Annotated Photos</p></a>
+          <a class="ql" href="#identification"><span class="ic c-yellow"><i class="fa-solid fa-binoculars"></i></span><b>Identification</b><p id="qlId">5 Annotated Photos</p></a>
           <a class="ql" href="#sound" data-sound-item><span class="ic c-purple"><i class="fa-solid fa-volume"></i></span><b>Sounds</b><p id="qlSound">12 Recordings</p></a>
           <a class="ql" href="#explore"><span class="ic c-neutral"><i class="fa-solid fa-newspaper"></i></span><b>Stories</b><p id="qlExplore">See the John James Audubon Plate</p></a>
         </div>
@@ -2105,7 +2119,7 @@ a.callout-link:hover::after{border-color:var(--border)}
         </div>
         <div class="sim-wrap where-wrap">
           <ul class="hscroll centers" id="centerScroll" aria-label="Audubon centers">
-            <li class="center"><span class="center-tag">Closest</span>
+            <li class="center">
               <div class="center-photo"><img src="https://media.audubon.org/2025-04/Aud_APA-2023_Great-Blue-Heron_P1_26999-6_Photo-Andrew-Garn.jpg?width=300&amp;height=300&amp;auto=webp&amp;quality=80&amp;fit=crop&amp;enable=upscale" alt="" loading="lazy"></div>
               <div class="center-txt">
                 <h3>Constitution Marsh Center &amp; Sanctuary</h3>
