@@ -1792,12 +1792,12 @@ a.callout-link:hover::after{border-color:var(--border)}
 }}
 
 /* ===================== Identification: Quick ID card (Figma "ID Update") ===================== */
-.qid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:990px;margin:16px 0 40px;border:1px solid var(--ui-subtle-border-accent);border-radius:16px;overflow:hidden}
+.qid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:990px;margin:16px 0 40px;border:0;box-shadow:inset 0 0 0 1px var(--ui-subtle-border-accent);border-radius:16px;overflow:hidden}
 .qid[hidden]{display:none}
-.qid-cell{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:30px}
+.qid-cell{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;padding:30px}
 .qid-cell:nth-child(n+3){border-top:1px solid var(--ui-subtle-border-ui)}
 .qid-t{display:flex;align-items:center;height:25px;font-weight:var(--w-med);font-size:12.5px;line-height:20px;letter-spacing:.5px;color:var(--ui-foreground-accent)}
-.qid-txt{display:flex;flex-direction:column;gap:9px;max-width:350px;padding-right:11px}
+.qid-txt{display:flex;flex-direction:column;gap:3px;max-width:350px;padding-right:11px}
 .qid-v{font-weight:var(--w-med);font-size:16px;line-height:20px;color:var(--ui-foreground)}
 .qid-v b{font-weight:var(--w-med)}
 .qid-v .bk{font-weight:var(--w-book)}
@@ -1807,15 +1807,18 @@ a.callout-link:hover::after{border-color:var(--border)}
 /* family tile (Figma 65469:28485): UI/foreground-accent tile, UI/focus-background silhouette, 16px corners */
 .qid-fam{display:grid;place-items:center;width:85px;height:85px;border-radius:16px;background:var(--ui-foreground-accent);color:var(--ui-focus-background)}
 .qid-fam svg{width:70.8px;height:70.8px;fill:currentColor}
-/* size: silhouettes in 49×75 slots, 11px apart; the bird's size sits on a rounded UI/id-muted tile;
-   a range gets one tile that covers and links its silhouettes. The bird's size is Icons/azure-foreground; others UI/foreground-muted. */
-.qid-size{position:relative;display:flex;align-items:flex-start;gap:11px;padding-bottom:0}
-.qid-size span{position:relative;z-index:1;flex:none;width:49px;height:75px;color:var(--ui-foreground-muted);opacity:1}
-.qid-size span.on{color:var(--icons-azure-foreground)}   /* Figma: the bird's size in Icons/azure-foreground */
-.qid-size svg{display:block;width:49px;height:68px}
-.qid-size-mark{position:absolute;top:0;z-index:0;height:75px;border-radius:16px;background:var(--ui-id-muted);overflow:hidden}
-/* 2px Icons/azure-foreground line along the tile's bottom edge (clipped by its rounded corners, as in Figma) */
+/* size (Figma ID Update): five equal 68.8×85 slots in a 344px row; the bird's size / range sits on one UI/id-muted tile
+   (rounded outer corners) with a 2px Icons/azure-foreground line along its bottom. That bird is Icons/azure-foreground;
+   the others are UI/foreground-muted at 70%. Names sit underneath, the bird's own in medium weight. */
+.qid-size,.qid-size-lbl{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:344px;max-width:100%}
+.qid-size span{position:relative;z-index:1;display:flex;justify-content:center;align-items:flex-start;aspect-ratio:68.8/85;color:var(--ui-foreground-muted);opacity:.7}
+.qid-size span.on{color:var(--icons-azure-foreground);opacity:1}
+.qid-size svg{display:block;width:71.2%;height:auto;aspect-ratio:49/68}
+.qid-size-mark{position:relative;z-index:0;border-radius:16px;background:var(--ui-id-muted);overflow:hidden}
 .qid-size-mark::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--icons-azure-foreground)}
+.qid-size-lbl{font-weight:var(--w-book);font-size:16px;line-height:17px;letter-spacing:.16px;color:var(--ui-foreground-muted);text-align:center}
+.qid-size-lbl > *{grid-row:1;min-width:0;white-space:nowrap}
+.qid-size-lbl b{font-weight:var(--w-med);color:var(--ui-foreground-accent)}
 .qid-sw{display:flex;align-items:center;gap:9px}
 .qid-sw span{flex:none;width:20px;height:20px;border-radius:20px;background:var(--c);border:.73px solid rgba(0,0,0,.4)}
 .qid-sw span:first-child{width:30px;height:30px}
@@ -1861,6 +1864,13 @@ a.callout-link:hover::after{border-color:var(--border)}
   .bottombar .bb-pill .bb-item{transition:width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),margin .3s cubic-bezier(.2,.8,.2,1),background-color .2s}
   .bottombar.bb-min .bb-pill .bb-item{transition:width .3s cubic-bezier(.2,.8,.2,1) .12s,height .3s cubic-bezier(.2,.8,.2,1) .12s,margin .3s cubic-bezier(.2,.8,.2,1) .12s,background-color .2s}
   .bottombar.bb-min .bb-pill{transition:padding .3s cubic-bezier(.2,.8,.2,1) .12s}
+}
+
+/* phones: the size row fills the cell (5 × 62px slots, same proportions); tile corners and names scale with it */
+@media (max-width:1023px){
+  .qid-size,.qid-size-lbl{width:100%}
+  .qid-size-mark{border-radius:14.4px}
+  .qid-size-lbl{font-size:14.4px;line-height:16px}
 }
 
 </style>
@@ -3177,13 +3187,18 @@ a.callout-link:hover::after{border-color:var(--border)}
     }
     if (t.size.length) {
       const names = [...SIZE_ORDER.filter(k => t.size.includes(k)), ...t.size.filter(k => !SIZE_ORDER.includes(k))].map(k => label('size', k));
-      /* a rounded tile behind the bird's silhouette; between sizes, one tile that covers and links both */
+      /* Figma ID Update: five equal slots; the bird's size (or range) sits on one tile with a 2px line along its bottom.
+         Underneath, a row of names: the bird's size spans its slots ("Sparrow to Robin"); the other sizes are named singly. */
       const onIdx = SIZE_ORDER.map((k, i) => t.size.includes(k) ? i : -1).filter(i => i >= 0);
-      const slot = 60, first = onIdx[0], last = onIdx[onIdx.length - 1];   /* 49px silhouette + 11px gap */
+      const first = onIdx.length ? onIdx[0] : -1, last = onIdx.length ? onIdx[onIdx.length - 1] : -2;
+      const col = (a, b) => `grid-column:${a + 1} / ${b + 2};grid-row:1`, inRange = i => i >= first && i <= last;
       const art = h('div', {class: 'qid-size', 'aria-hidden': 'true'},
-        onIdx.length ? h('i', {class: 'qid-size-mark', style: `left:${first * slot}px;width:${(last - first) * slot + 49}px`}) : null,
-        SIZE_ORDER.map(k => h('span', {class: t.size.includes(k) ? 'on' : ''}, svgUse(`i-size-${k}`))));
-      const main = names.length > 1 ? `<b>${esc(names[0])}</b> <span class="bk">to</span> <b>${esc(names[names.length - 1])}</b> <span class="bk">size</span>` : `<span class="bk">About the size of a </span><b>${esc(names[0])}</b>`;
+        onIdx.length ? h('i', {class: 'qid-size-mark', style: col(first, last)}) : null,
+        SIZE_ORDER.map((k, i) => h('span', {class: inRange(i) ? 'on' : '', style: col(i, i)}, svgUse(`i-size-${k}`))));
+      const lbls = h('div', {class: 'qid-size-lbl', 'aria-hidden': 'true'},
+        onIdx.length ? h('b', {style: col(first, last), text: first === last ? label('size', SIZE_ORDER[first]) : `${label('size', SIZE_ORDER[first])} to ${label('size', SIZE_ORDER[last])}`}) : null,
+        SIZE_ORDER.map((k, i) => inRange(i) ? null : h('span', {style: col(i, i), text: label('size', k)})));
+      const said = names.length > 1 ? `${names[0]} to ${names[names.length - 1]} size.` : `About the size of a ${names[0]}.`;
       const mn = parseFloat(sp.bird_min_height), mx = parseFloat(sp.bird_max_height);
       let sub = null;
       if (mn > 0 || mx > 0) {
@@ -3191,7 +3206,8 @@ a.callout-link:hover::after{border-color:var(--border)}
         const rng = (a, b) => a === b ? `${a}` : `${a}–${b}`;
         sub = h('div', {class: 'qid-sub', text: `Length: ${rng(inch(lo), inch(hi))} in (${rng(Math.round(lo), Math.round(hi))} cm)`});
       }
-      out.push(cell('qid-sizecell', 'Size', art, v(main), sub));
+      out.push(cell('qid-sizecell', 'Size', [art, lbls], h('span', {class: 'sr-only', text: said}), sub));
+
     }
     if (t.color.length) {
       const sw = h('div', {class: 'qid-sw', 'aria-hidden': 'true'}, t.color.map(k => h('span', {style: `--c:${(QID_COLORS[k] || [])[1] || SWATCH[k] || '#9a948c'}`})));
