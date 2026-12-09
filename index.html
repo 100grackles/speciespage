@@ -2052,6 +2052,10 @@ a.callout-link:hover::after{border-color:var(--border)}
 /* Sidebar, mobile menu + nav bar: unselected Guide Icons and the More icon in UI/foreground-accent (Figma "More Updates November" 64561:17419); the current page keeps the species accent + fill */
 .side-link .gi,.bottombar .bb-ic .gi,.bottombar .bb-ic .bb-list{color:var(--ui-foreground-accent)}
 .side-link[aria-current="page"] > .gi,.bottombar .bb-item[aria-current="page"] .bb-ic .gi,.bottombar .bb-more.is-current .bb-ic .bb-list{color:var(--orange)}
+/* Search field = a sidebar list item: magnifier centred in the same 27px icon column, placeholder lined up with the menu labels (x41 desktop / x44 mobile) */
+.side-search{gap:5px}
+.side-search > i{flex:none;width:27px;text-align:center}
+@media (max-width:1023px){.side-search{gap:8px}}
 /* One shared rail: desktop stacks the rows as before; on mobile both rows sit in a single
    horizontal scroller so they slide together instead of scrolling independently */
 .fs-rail{display:flex;flex-direction:column;gap:20px}
