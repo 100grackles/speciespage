@@ -2049,6 +2049,9 @@ a.callout-link:hover::after{border-color:var(--border)}
 /* Quick Links cards = Figma "Callout": white card, 1px inside edge UI/subtle-border-accent (20%); hover darkens it to UI/subtle-border (40%) as in "Callout Hover Style" */
 .ql{background:var(--ui-focus-background);box-shadow:inset 0 0 0 1px var(--ui-subtle-border-accent)}
 .ql:hover,.ql:focus-visible{box-shadow:inset 0 0 0 1px var(--ui-subtle-border)}
+/* Sidebar, mobile menu + nav bar: unselected Guide Icons and the More icon in UI/foreground-accent (Figma "More Updates November" 64561:17419); the current page keeps the species accent + fill */
+.side-link .gi,.bottombar .bb-ic .gi,.bottombar .bb-ic .bb-list{color:var(--ui-foreground-accent)}
+.side-link[aria-current="page"] > .gi,.bottombar .bb-item[aria-current="page"] .bb-ic .gi,.bottombar .bb-more.is-current .bb-ic .bb-list{color:var(--orange)}
 /* One shared rail: desktop stacks the rows as before; on mobile both rows sit in a single
    horizontal scroller so they slide together instead of scrolling independently */
 .fs-rail{display:flex;flex-direction:column;gap:20px}
